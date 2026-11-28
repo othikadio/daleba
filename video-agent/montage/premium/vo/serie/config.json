@@ -371,7 +371,7 @@
    "[white:bas] Pour/s toi/s qui/s coiffes/I des/s clients/B | [p:s_design:f=45,35,1.3] qui/s te/s choisissent/I pour/s ce/s que/s tu/s fais/s de/s mieux/B",
    "[p:s_creative:f=55,45,1.1] C'est/s exactement/I ça/s que/s je/s voulais/B",
    "[acc] Bon/s pour/s toi/B | [white] Bon/s pour/s celle/s ou/s celui/s qui/s te/s coiffe/I | [acc] Bon/s pour/s nous/s tous/B | [p:d_salon:f=50,40,1.05:focus] Je/s suis/s parce/s que/s nous/s sommes/I",
-   "[white] Kadio/B Nètwork=Network/I arrive/s dans/s ton/s secteur/B | [acc] Inscris-toi/G pour/s être/s averti/s en/s premier/I"
+   "[acc] Kadio/B Nètwork=Network/I arrive/s dans/s ton/s secteur/B | [white] Inscris-toi/G pour/s être/s averti/s en/s premier/I"
   ],
   "fx": [
    "FX.notevocale(V[1] - .1, (V[2] - .3) - (V[1] - .1), { top: 620 });",
