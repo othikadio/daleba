@@ -54,7 +54,7 @@ const FX = (function () {
     sfx(t, "sweep-small.wav", .3); };
   // Commentaires qui tombent
   X.commentaires = function (t, dur, o) { o = o || {}; const C = o.liste || [["kadiocoiffure", "Réserve en commentant RDV 👇"], ["client", "RDV"]];
-    C.forEach(function (c, i) { const s = el("fx fx-com", `<div class="av">${c[0][0].toUpperCase()}</div><div><div class="nm">${c[0]} · maintenant</div><div class="tx">${c[1]}</div></div><div class="ht">♥</div>`, `top:${(o.top || 140) + i * 170}px`);
+    C.forEach(function (c, i) { const s = el("fx fx-com", `<div class="av">${c[0][0].toUpperCase()}</div><div><div class="nm">${c[0]}${c[2] === undefined ? " · maintenant" : (c[2] ? " · " + c[2] : "")}</div><div class="tx">${c[1]}</div></div><div class="ht">♥</div>`, `top:${(o.top || 140) + i * 170}px`);
       const tt = t + i * .55; show(s, tt, t + dur); fin(s, tt, .45, { opacity: 0, y: -120 }, { opacity: 1, y: 0, ease: "back.out(1.8)" }); sfx(tt, "notif-positive.wav", .25); }); };
   // 10 Croquis : mot dessiné au crayon puis rempli
   X.croquis = function (t, dur, o) { o = o || {}; const s = el("fx fx-sketch", `<svg viewBox="0 0 1000 400" width="1000" height="400"><text x="500" y="290" text-anchor="middle">${o.mot || "propre"}</text></svg>`, o.top ? `top:${o.top}px` : "");

@@ -19,6 +19,7 @@ C.update({
  "serv_defri": dict(fond=PH + "d_fin.jpg", a="#a8864a", b="#e9cf9a", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "DÉFRISAGE"), ("B", "MISE EN PLIS"), ("I", "& boucles souples")], pill="Sur rendez-vous"),
  "serv_network": dict(fond=PH + "s_stitch.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "KADIO NETWORK"), ("B", "DISPONIBLE"), ("I", "Longueuil · St-Jérôme · Montréal")], pill="Réserve en 60 s"),
  "serv_lance": dict(fond=PH + "s_design.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "TWISTS SAMEDI ?"), ("B", "KADIO NETWORK"), ("I", "une seule appli pour réserver")], pill="Reçois l’avis de lancement"),
+ "serv_codes": dict(fond=PH + "s_creative.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "5 MESSAGES, 0 RÉPONSE ?"), ("B", "KADIO NETWORK"), ("I", "la bonne personne, près de chez toi")], pill="4,6 ★ · 78 avis"),
  "serv_coupe": dict(fond=PH + "s_coupe.jpg", a="#13294b", b="#9cc2ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE"), ("B", "& BARBE"), ("I", "nette & dessinée")], pill="50 $ · 60 $"),
 })
 n = sys.argv[1]; c = C[n]

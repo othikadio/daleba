@@ -331,5 +331,53 @@
    "FX.ecrans(V[8]+1.5, (V[9]+2.9) - (V[8]+1.5), [{\"t\": V[8]+1.5, \"h\": \"<div class=\\\"ap-h\\\">KADIO NETWORK</div><div class=\\\"ap-t\\\">Mon profil</div><div class=\\\"ap-row\\\" style=\\\"border:0\\\"><span style=\\\"width:86px;height:86px;border-radius:50%;background:#c9b07a;display:inline-flex;align-items:center;justify-content:center;font:900 40px ID;color:#0E0C09;flex:none\\\">A</span><div>A\\u00efcha K.<small>Certifi\\u00e9e Kadio \\u2605</small></div></div><div class=\\\"ap-s\\\" style=\\\"padding-top:20px\\\">Sp\\u00e9cialit\\u00e9s</div><div class=\\\"ap-chips\\\"><b class=\\\"on\\\">Twists</b><b class=\\\"on\\\">Locks</b><b>Nattes</b></div>\"}, {\"t\": V[9]-0.1, \"h\": \"<div class=\\\"ap-h\\\">KADIO NETWORK</div><div class=\\\"ap-t\\\">O\\u00f9 je travaille</div><div class=\\\"ap-row w1\\\">\\u2713 Au salon Kadio</div><div class=\\\"ap-row w2\\\">\\u2713 Chez moi</div><div class=\\\"ap-row w3\\\">\\u2713 \\u00c0 domicile</div>\", \"pops\": [[\".w1\", V[9]+0.3], [\".w2\", V[9]+0.6], [\".w3\", V[9]+0.9]]}, {\"t\": V[9]+1.5, \"h\": \"<div class=\\\"ap-h\\\">KADIO NETWORK</div><div class=\\\"ap-t\\\">Mes rendez-vous</div><div class=\\\"ap-row\\\">Sam \\u00b7 10 h<small style=\\\"margin-left:auto\\\">Twists \\u00b7 domicile</small></div><div class=\\\"ap-row\\\">Sam \\u00b7 14 h<small style=\\\"margin-left:auto\\\">Locks \\u00b7 salon</small></div><div class=\\\"ap-row\\\">Dim \\u00b7 11 h<small style=\\\"margin-left:auto\\\">Nattes \\u00b7 chez moi</small></div>\"}]);",
    "FX.ecrans(V[11]+2.4, (TE + .1) - (V[11]+2.4), [{\"t\": V[11]+2.4, \"h\": \"<div class=\\\"ap-h\\\">KADIO NETWORK</div><div class=\\\"ap-t\\\">Re\\u00e7ois l'avis de lancement</div><div class=\\\"ap-field\\\"><small>Ton secteur</small>Longueuil</div><div class=\\\"ap-field\\\"><small>Ton courriel</small>toi@courriel.com</div><div class=\\\"ap-btn b1\\\">M\\u2019inscrire</div>\", \"tap\": [266, 640], \"tt\": V[11]+3.6, \"on\": \".b1\"}, {\"t\": V[11]+4.1, \"h\": \"<div class=\\\"ap-h\\\">KADIO NETWORK</div><div class=\\\"ap-t\\\">C'est not\\u00e9 !</div><div class=\\\"ap-ok\\\"><i>\\u2713</i>On t\\u2019avertit d\\u00e8s que<br>KADIO Network<br>arrive dans ton secteur.</div>\"}]);"
   ]
+ },
+ "codes": {
+  "pal": [
+   "#5a4518",
+   "#1d160b",
+   "#000000",
+   "#B8922A",
+   "#f0d488",
+   "#7a5d16"
+  ],
+  "acci": "#e3bf5c",
+  "serif": "cormorant-garamond-latin-600-italic.woff2",
+  "mus": [
+   "m682",
+   0
+  ],
+  "end": [
+   "KADIO",
+   "Network."
+  ],
+  "prix": [
+   [
+    "Inscris-toi",
+    "averti en premier"
+   ],
+   [
+    "4 villes",
+    "au Québec"
+   ]
+  ],
+  "spec": [
+   "[p:s_creative:f=55,45,1.1] Chaque/s femme/s mérite/s de/s sortir/s du/s salon/s comme/s elle/s l'avait/s imaginé/I | [p:s_coupe:f=55,35,1.3:bw] Chaque/s coiffeur/s mérite/s qu'on/s voie/s son/s talent/B",
+   "[white:bas] T'aurais/s une/s place/s samedi/B",
+   "[acc] Cinq=5/G messages/s | [v:28897] trois=3/B vocaux/I | [white] et/s toujours/s pas/s de/s réponse/I",
+   "[v:16031:bw] Et/s toi/s qui/s coiffes/I ton/s talent/B est/s là/s | [acc] Mais/s personne/G ne/s te/s trouve/I",
+   "[p:neon_a:f=50,50,1.0] On/s connaît/s ça/I | [p:d_fin:f=50,40,1.1] À/s Longueuil/B nos/s clientes/s nous/s donnent/s | [acc:bas] quatre=4,6_★/G virgule=/x six=/x étoiles=/x sur/s soixante-dix-huit=78/B avis/I",
+   "[p:s_stitch:f=50,40,1.2] Alors/s on/s a/s réuni/s les/s meilleurs/B | [white] Pour/s toi/s la/s bonne/s personne/I | [p:s_locks:f=55,40,1.3] près/s de/s chez/s toi/B | [acc] sans/s courir/B après/I",
+   "[white:bas] Pour/s toi/s qui/s coiffes/I des/s clients/B | [p:s_design:f=45,35,1.3] qui/s te/s choisissent/I pour/s ce/s que/s tu/s fais/s de/s mieux/B",
+   "[p:s_creative:f=55,45,1.1] C'est/s exactement/I ça/s que/s je/s voulais/B",
+   "[acc] Bon/s pour/s toi/B | [white] Bon/s pour/s celle/s ou/s celui/s qui/s te/s coiffe/I | [acc] Bon/s pour/s nous/s tous/B | [p:d_salon:f=50,40,1.05:focus] Je/s suis/s parce/s que/s nous/s sommes/I",
+   "[white] Kadio/B Nètwork=Network/I arrive/s dans/s ton/s secteur/B | [acc] Inscris-toi/G pour/s être/s averti/s en/s premier/I"
+  ],
+  "fx": [
+   "FX.notevocale(V[1] - .1, (V[2] - .3) - (V[1] - .1), { top: 620 });",
+   "FX.commentaires(V[4] + 3.4, (V[5] - .2) - (V[4] + 3.4), { top: 200, liste: [[\"Marianne · avis Google ★★★★★\", \"Ça fait déjà un an que je vais à ce salon et je suis toujours aussi satisfaite !\", \"\"]] });",
+   "FX.mur(V[6] - .05, 2.0, { images: [\"photos/s_stitch.jpg\", \"photos/s_locks.jpg\", \"photos/s_creative.jpg\", \"photos/s_design.jpg\", \"photos/s_coupe.jpg\", \"photos/d_boucles.jpg\", \"photos/d_fin.jpg\", \"photos/b1.jpg\", \"photos/b2.jpg\", \"photos/b4.jpg\", \"photos/b6.jpg\", \"photos/b8.jpg\", \"photos/l1.jpg\", \"photos/l2.jpg\", \"photos/h_twists.jpg\", \"photos/h_locks.jpg\", \"photos/h_nattes.jpg\", \"photos/h_croises.jpg\"], n: 56, total: 0 }); (function(){ const c = document.querySelectorAll(\"#root .fx-count\"); c[c.length-1].style.display = \"none\"; })();",
+   "FX.cadran(V[9] + .1, 2.6, { libelles: [\"LONGUEUIL\", \"ST-JÉRÔME\", \"MONTRÉAL\", \"BROSSARD\"], cible: 0 }); (function(){ const d = document.querySelectorAll(\"#root .fx-dial\"); const k = d[d.length - 1]; k.style.top = \"60px\"; k.style.zoom = \".72\"; k.style.left = \"190px\"; })();"
+  ]
  }
 }
