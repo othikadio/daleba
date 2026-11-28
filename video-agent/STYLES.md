@@ -34,6 +34,13 @@ Fiche détaillée : `styles/montage-dynamique.md`.
    quelqu'un qui connaît ses cheveux, près de chez elle, le résultat voulu) et au coiffeur (être vu, clients qui le choisissent,
    agenda rempli, liberté, ce qu'il garde). Code « Vente » des Codes du Business : le client achète le résultat.
 
+10. **Lemo-Opuscar** (99 styles de films en code, 15 catégories — galerie : lemomo-ai.github.io/lemo-opuscar) :
+   bibliothèque dans `outils/lemo-opuscar` (non suivie par git ; `git clone https://github.com/lemomo-ai/lemo-opuscar.git` pour la récupérer),
+   paquets de base installés (`LEMO_OPUSCAR_HOME=$PWD sh plugin/skills/lemo-opuscar/scripts/setup.sh deps`),
+   ffmpeg 7 dans `/opt/ffmpeg7/bin` (lancer les rendus avec `PATH=/opt/ffmpeg7/bin:$PATH`).
+   Licence : les films faits avec sont à Kadio, usage commercial compris, sans mention.
+   Le skill lui-même s'installe par Kadio : `claude plugin marketplace add lemomo-ai/lemo-opuscar` puis `claude plugin install lemo-opuscar@lemolab`.
+
 Ce que Kadio n'aime pas : MODE HIVER, « Ligne Kadio », effets « Apple » A/B/C, voix designées artificielles,
 photos retouchées, trop d'effets sur le face caméra.
 
