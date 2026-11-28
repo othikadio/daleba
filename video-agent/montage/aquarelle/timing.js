@@ -1,0 +1,1 @@
+const TIMING = {"starts": [1.0, 4.8, 9.39, 13.71, 16.76], "durs": [2.41, 3.19, 2.93, 2.15, 1.82], "texts": ["Une natte… ça commence par une ligne.", "Une séparation, tracée à la main. Puis une autre.", "On croise. On serre. Chaque motif est unique.", "Et on termine par un contour net.", "Kadio Coiffure. À Longueuil."], "dur": 21.98};
