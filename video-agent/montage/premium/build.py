@@ -2540,4 +2540,97 @@ SC.forEach(function (s, i) { const E = "#e" + i, Rr = "#r" + i; show(E, s.t, s.e
 });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio, brut et monté", css, body, js, T, tuple(CF["mus"])))
+elif F == "barbvid":
+    # Vidéo barbier filmée : zooms, textes animés, illustrations dessinées, sound design, carte de fin
+    shutil.copy(os.path.join(R, "rushs", "barbvid.mp4"), os.path.join(D, "rush.mp4"))
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    VD = 12.45; TE = VD; T = round(TE + 3.6, 2)
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { background: #000; color: #fff; font-family: ID; --o: #ff7a1a; }
+#vw { position: absolute; inset: 0; overflow: hidden; transform-origin: 55% 30%; }
+#vw .v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#ill { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#ill path, #ill circle { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.grad:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 25%, rgba(0,0,0,0) 60%, rgba(0,0,0,.55)); }
+.tx { position: absolute; left: 60px; right: 60px; text-align: center; visibility: hidden; z-index: 20; }
+.tx .w { display: inline-block; margin: 0 .12em; }
+.B { font: 900 150px/0.92 ID; letter-spacing: -.05em; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+.S { font: 700 46px ID; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
+.I { font: italic 700 120px/1 SR; color: var(--o); text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+#card { position: absolute; inset: 0; visibility: hidden; z-index: 15; background: radial-gradient(120% 90% at 30% 20%, #2a1608 0%, #0b0705 60%, #000 100%); }
+.chip { position: absolute; padding: 14px 30px; border-radius: 999px; background: var(--o); color: #000; font: 900 44px ID; visibility: hidden; z-index: 21; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 30; }
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 40; background: radial-gradient(120% 90% at 30% 20%, #2a1608 0%, #0b0705 60%, #000 100%); }
+#end .k { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 900 140px/0.95 ID; letter-spacing: -.05em; }
+#end .k em { display: block; font: italic 700 150px SR; color: var(--o); }
+#end .pr { position: absolute; left: 90px; right: 90px; top: 930px; display: flex; gap: 24px; }
+#end .pr div { flex: 1; padding: 30px 0; border-radius: 28px; background: #fff; color: #000; text-align: center; font: 900 60px/1.1 ID; }
+#end .pr small { display: block; font: 700 28px ID; color: #6b3a10; }
+#end .a { position: absolute; left: 0; right: 0; top: 1220px; text-align: center; font: 700 38px/1.55 ID; color: rgba(255,255,255,.85); }
+#end .c { position: absolute; left: 50%; top: 1400px; transform: translateX(-50%); padding: 28px 56px; border-radius: 999px; background: var(--o); color: #000; font: 900 48px ID; white-space: nowrap; }
+"""
+    W = lambda s, cls: "".join(f'<span class="w {cls}">{e(x)}</span>' for x in s.split())
+    body = f"""<div id="vw" class="grad"><video id="rush" class="v clip" src="rush.mp4" muted playsinline data-start="0" data-duration="{VD}" data-track-index="0"></video>
+<svg id="ill" viewBox="0 0 1080 1920">
+ <path id="fade1" d="M380 610 Q 590 700 800 600" stroke="#ff7a1a" stroke-width="10" stroke-dasharray="26 18"/>
+ <path id="fade2" d="M390 660 Q 590 760 790 655" stroke="#fff" stroke-width="7" stroke-dasharray="14 16" opacity=".85"/>
+ <path id="arr" d="M300 900 C 330 800 380 720 430 660 M 400 668 L 432 655 L 438 690" stroke="#fff" stroke-width="8"/>
+ <circle id="ring" cx="590" cy="610" r="190" stroke="#ff7a1a" stroke-width="9"/>
+ <path id="sp1" d="M300 360 l0 70 M265 395 l70 0" stroke="#fff" stroke-width="9"/>
+ <path id="sp2" d="M860 520 l0 54 M833 547 l54 0" stroke="#ff7a1a" stroke-width="9"/>
+ <path id="sp3" d="M820 300 l0 40 M800 320 l40 0" stroke="#fff" stroke-width="7"/>
+</svg></div>
+<div id="card"></div>
+<div class="tx" id="t0" style="top:140px"><div class="S">{W("chez Kadio Coiffure", "")}</div></div>
+<div class="tx" id="t1" style="top:700px"><div class="B">{W("Le", "")}</div><div class="I" style="font-size:190px">{W("dégradé", "")}</div><div class="S">{W("en 10 secondes", "")}</div></div>
+<div class="tx" id="t2" style="top:1280px"><div class="S">{W("d'abord,", "")}</div><div class="B">{W("la tondeuse", "")}</div></div>
+<div class="chip" id="c0" style="left:150px;top:1560px">0</div><div class="chip" id="c1" style="left:440px;top:1560px">0,5</div><div class="chip" id="c2" style="left:770px;top:1560px">1</div>
+<div class="tx" id="t3" style="top:1300px"><div class="S">{W("du zéro à la peau", "")}</div><div class="I">{W("fondu", "")}</div></div>
+<div class="tx" id="t4" style="top:1380px"><div class="B" style="font-size:230px">{W("PROPRE.", "")}</div></div>
+<div class="tx" id="t5" style="top:1420px"><div class="S">{W("net, de chaque côté", "")}</div></div>
+<div id="flash"></div>
+<div id="end"><div class="k">Kadio Coiffure<em>Barbier.</em></div><div class="pr"><div>50 $<small>coupe</small></div><div>60 $<small>coupe + barbe</small></div></div>
+<div class="a">615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div><div class="c">Réserve ta place</div></div>"""
+    js = "const TE = " + str(TE) + ";\n" + """
+const draw = (sel, t, d) => { const el = document.querySelector(sel); if (!el) return; const L = el.getTotalLength ? el.getTotalLength() : 1500;
+  tl.set(sel, { strokeDashoffset: L, strokeDasharray: el.getAttribute("stroke-dasharray") ? null : L, opacity: 0 }, 0);
+  if (!el.getAttribute("stroke-dasharray")) { tl.fromTo(sel, { strokeDashoffset: L, opacity: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut", immediateRender: false }, t); }
+  else { tl.fromTo(sel, { opacity: 0, strokeDashoffset: 240 }, { opacity: 1, strokeDashoffset: 0, duration: d, ease: "power2.out", immediateRender: false }, t); tl.to(sel, { strokeDashoffset: -160, duration: 2, ease: "none" }, t + d); } };
+const pop = (sel, t, big) => { show(sel, t, null); fin(sel + " .w", t, big ? .3 : .2, { opacity: 0, scale: big ? 1.5 : 1.15, filter: big ? "blur(12px)" : "blur(0px)", y: big ? 0 : 20 }, { opacity: 1, scale: 1, filter: "blur(0px)", y: 0, stagger: .07, ease: "power3.out" }); };
+const out = (sel, t) => { tl.to(sel, { opacity: 0, y: -30, duration: .25, ease: "power2.in" }, t); tl.set(sel, { opacity: 1, y: 0 }, 0); tl.set(sel, { autoAlpha: 0 }, t + .26); };
+// 0–1 s : arrivée, zoom d'entrée
+tl.fromTo("#vw", { scale: 1.25 }, { scale: 1.0, duration: 1.0, ease: "power3.out", immediateRender: false }, 0);
+pop("#t0", .15, false); out("#t0", .95); cue(0, "whoosh-cine.wav", .3);
+// 1–3,3 s : la caméra est masquée -> carte titre animée
+show("#card", .98, 3.3); fin("#card", .98, .35, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(.98, "whoosh-fast.wav", .3);
+pop("#t1", 1.2, true); cue(1.2, "cut_hit_sub.wav", .35); out("#t1", 3.05);
+tl.to("#card", { clipPath: "inset(100% 0 0 0)", duration: .35, ease: "power4.inOut" }, 3.0); cue(3.0, "whoosh-fast.wav", .28);
+// 3,3–7,2 s : la tondeuse sur la nuque, zoom + ligne de dégradé dessinée + sabots
+tl.fromTo("#vw", { scale: 1.0 }, { scale: 1.38, duration: .5, ease: "power3.inOut", immediateRender: false }, 3.3);
+tl.to("#vw", { scale: 1.5, duration: 3.2, ease: "none" }, 3.8);
+pop("#t2", 3.5, false); out("#t2", 5.0); cue(3.4, "tondeuse.wav", .55); cue(5.2, "tondeuse.wav", .45);
+draw("#fade1", 4.0, .9); draw("#arr", 4.4, .6); cue(4.0, "sweep-small.wav", .25);
+[["#c0", 5.1], ["#c1", 5.5], ["#c2", 5.9]].forEach(function (c) { show(c[0], c[1], 7.1); fin(c[0], c[1], .3, { scale: 0 }, { scale: 1, ease: "back.out(2.4)" }); cue(c[1], "pop-bubble.wav", .25); });
+draw("#fade2", 5.4, .8); pop("#t3", 5.3, false); out("#t3", 7.05);
+tl.to("#fade1, #fade2, #arr", { opacity: 0, duration: .25 }, 7.0);
+// 7,2–9,2 s : le dégradé fini, cercle dessiné, recadrage
+tl.to("#vw", { scale: 1.12, duration: .45, ease: "power3.inOut" }, 7.2); cue(7.2, "whoosh-fast.wav", .25);
+tl.set("#vw", { transformOrigin: "52% 26%" }, 7.2);
+draw("#ring", 7.6, .7); cue(7.6, "sweep-small.wav", .2); tl.to("#ring", { opacity: 0, duration: .25 }, 9.0);
+// 9,2–12,5 s : le profil, flash + PROPRE. + étincelles + lente poussée
+tl.fromTo("#flash", { opacity: .7 }, { opacity: 0, duration: .35, immediateRender: false }, 9.6); tl.set("#flash", { opacity: 0 }, 0);
+tl.set("#vw", { transformOrigin: "65% 35%" }, 9.3); tl.to("#vw", { scale: 1.3, duration: 3.1, ease: "power1.inOut" }, 9.3);
+pop("#t4", 9.6, true); cue(9.6, "cut_hit_sub.wav", .45); cue(9.6, "bass.wav", .3); out("#t4", 11.2);
+draw("#sp1", 9.9, .3); draw("#sp2", 10.1, .3); draw("#sp3", 10.3, .3); cue(9.9, "sparkle.wav", .35);
+pop("#t5", 11.3, false); out("#t5", 12.3);
+// fin
+show("#end", TE, null); fin("#end", TE, .45, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(TE, "whoosh-cine.wav", .3);
+fin("#end .k", TE + .3, .5, { opacity: 0, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .3, "bass.wav", .35);
+fin("#end .pr div", TE + .9, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .15, ease: "back.out(2)" }); cue(TE + .9, "pop-bubble.wav", .22);
+fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.7, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio barbier, vidéo du salon", css, body, js, T, ("m288", 0)))
 print(F, "ok")
