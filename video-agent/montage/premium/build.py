@@ -2618,16 +2618,23 @@ fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE 
 elif F.startswith("sv_"):
     # Vidéo du salon, montage simple : zooms, 3–4 textes animés, sons, carte de fin (même manière que barbvid)
     import subprocess
+    Z3 = lambda o: [(0, 1.25, 1.0, 1.0, o), (4.0, 1.0, 1.25, 4.5, o), (9.0, 1.25, 1.05, 4.6, o)]
     SV = {
-     "locs": dict(col="#d2763a", mus=("m134", 0), z=[(0, 1.25, 1.0, 1.0, "50% 50%"), (5.5, 1.0, 1.3, 5.0, "50% 55%"), (11.5, 1.3, 1.1, 4.5, "55% 55%")],
-       tx=[(.2, 3.6, "S", "Départ de locks", "I", "instantané"), (4.2, 8.0, "S", "au crochet,", "B", "maille par maille"), (9.0, 12.5, "S", "", "I", "sans attendre des mois"), (13.2, 16.4, "B", "PRÊTES.", "", "")],
-       snd=[(4.2, "sweep-small.wav", .2), (9.0, "click.wav", .15)], end=("Locks", "instantanées."), prix=[("65 $", "entretien /mois"), ("Club", "Kadio")]),
-     "tresses": dict(col="#8e5cff", mus=("m744", 0), z=[(0, 1.25, 1.0, 1.0, "50% 40%"), (4.0, 1.0, 1.25, 4.5, "45% 45%"), (8.8, 1.25, 1.05, 4.0, "55% 45%")],
-       tx=[(.2, 3.6, "S", "Tresses", "I", "longues"), (4.2, 8.4, "S", "tressées", "B", "à la main"), (9.4, 12.6, "B", "NETTES.", "", "")],
-       snd=[(4.2, "sweep-small.wav", .2)], end=("Tresses", "longues."), prix=[("dès 39,99 $", "par mois"), ("Club", "Kadio")]),
-     "nattes": dict(col="#13b5a6", mus=("m31", 0), z=[(0, 1.25, 1.0, 1.0, "50% 35%"), (3.4, 1.0, 1.2, 1.6, "50% 35%"), (5.0, 1.2, 1.05, 2.8, "50% 35%")],
-       tx=[(.2, 3.3, "S", "Nattes", "I", "collées"), (4.1, 7.7, "B", "PROPRES.", "", "")],
-       snd=[(3.4, "whoosh-fast.wav", .25)], end=("Nattes", "collées."), prix=[("40 $", "dès"), ("Sur", "rendez-vous")]),
+     "locs": dict(col="#d2763a", mus=("m134", 0), z=Z3("50% 35%"),
+       tx=[(.2, 3.5, "S", "Tes locks", "I", "coiffées"), (4.2, 8.6, "S", "un style", "B", "pour chaque jour"), (9.6, 13.7, "B", "SUBLIMES.", "", "")],
+       snd=[], end=("Locks", "coiffées."), prix=[("65 $", "entretien /mois"), ("Club", "Kadio")]),
+     "tresses": dict(col="#8e5cff", mus=("m744", 0), z=Z3("55% 50%"),
+       tx=[(.2, 3.5, "S", "Tresses", "I", "stitch"), (4.2, 8.6, "S", "chaque ligne", "B", "tracée net"), (9.6, 13.7, "B", "PRÉCIS.", "", "")],
+       snd=[(4.2, "sweep-small.wav", .2)], end=("Tresses", "stitch."), prix=[("dès 39,99 $", "par mois"), ("Club", "Kadio")]),
+     "micro": dict(col="#e8b04a", mus=("m657", 0), z=Z3("55% 45%"),
+       tx=[(.2, 3.5, "S", "Microlocks", "I", "une à une"), (4.2, 8.6, "S", "de la", "B", "patience"), (9.6, 13.7, "B", "DU DÉTAIL.", "", "")],
+       snd=[(4.2, "sweep-small.wav", .2)], end=("Micro", "locks."), prix=[("Sur", "rendez-vous"), ("Club", "Kadio")]),
+     "nattes": dict(col="#13b5a6", mus=("m31", 0), z=[(0, 1.25, 1.0, 1.0, "50% 50%"), (4.4, 1.0, 1.25, 5.0, "50% 50%"), (10.2, 1.25, 1.05, 5.3, "50% 50%")],
+       tx=[(.2, 3.8, "S", "Nattes", "I", "collées"), (4.6, 9.6, "S", "serrées", "B", "à la main"), (10.6, 15.3, "B", "PROPRES.", "", "")],
+       snd=[(4.6, "sweep-small.wav", .2)], end=("Nattes", "collées."), prix=[("40 $", "dès"), ("Sur", "rendez-vous")]),
+     "design": dict(col="#ff3d6e", mus=("m989", 0), z=[(0, 1.25, 1.0, 1.0, "50% 40%"), (3.4, 1.0, 1.2, 2.8, "50% 40%"), (6.4, 1.2, 1.05, 3.0, "50% 40%")],
+       tx=[(.2, 3.1, "S", "Nattes", "I", "design"), (3.8, 9.2, "B", "ZIGZAG.", "", "")],
+       snd=[], end=("Nattes", "design."), prix=[("dès 60 $", "design croisé"), ("Sur", "rendez-vous")]),
     }
     K = F[3:]; C = SV[K]
     shutil.copy(os.path.join(R, "rushs", F + ".mp4"), os.path.join(D, "rush.mp4"))
