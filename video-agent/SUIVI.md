@@ -35,3 +35,9 @@
 - Série services 5 vidéos livrée (exports/kadio-serv_<nom>-publication.mp4, couverture incluse) — à valider puis publier.
   Effets de fin variés : commentaires (nattes), curseur (locks), touches RDV (coupe créative), note vocale (twists), carte app (coupe+barbe).
   Prononciation : « lock » au singulier sort « loque » → dire « mèche » ; « lok » ne suffit pas.
+
+## 1er déc. 2026 — publiés (Facebook, Instagram, TikTok, Google)
+- Barbier « Le dégradé en 10 secondes » (version simple, sans illustrations)
+- Départ de microlocs sur cheveux naturels · Préparation de pose de perruque · Réparation de microlocs · Nattes collées · Nattes collées design zigzag
+- Style retenu pour les vidéos filmées : vidéo entière (ne pas couper), titre au début + 2–4 pastilles « détails du travail », zoom lent, pas de gros mots ni d'illustrations.
+- À faire par Kadio : remettre en privé les 16 vidéos Drive ouvertes par lien.
