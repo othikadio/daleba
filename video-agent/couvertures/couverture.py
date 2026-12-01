@@ -30,6 +30,7 @@ C.update({
  "sv_perruque": dict(fond="fond_sv_perruque.jpg", a="#c86bd6", b="#ecb8f3", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "POSE DE PERRUQUE"), ("B", "FINITION"), ("I", "coupe sur mesure")], pill="Kadio Coiffure · Longueuil"),
  "sv_barbier": dict(fond="fond_sv_barbier.jpg", a="#e0a43c", b="#f5d08c", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE BARBIER"), ("B", "FINITIONS"), ("I", "contour net")], pill="Coupe 50 $"),
  "sv_dos": dict(fond="fond_sv_dos.jpg", a="#4a8fe0", b="#a9cbf5", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "LOCKS"), ("B", "VUE DE DOS"), ("I", "séparations bien carrées")], pill="Club locks 65 $/mois"),
+ "contrat": dict(fond=PH + "s_locks.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "PARTENAIRES"), ("B", "TON CONTRAT"), ("I", "expliqué point par point")], pill="Règles · paiement · niveaux"),
  "serv_coupe": dict(fond=PH + "s_coupe.jpg", a="#13294b", b="#9cc2ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE"), ("B", "& BARBE"), ("I", "nette & dessinée")], pill="50 $ · 60 $"),
 })
 n = sys.argv[1]; c = C[n]
