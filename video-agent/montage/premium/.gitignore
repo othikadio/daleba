@@ -55,3 +55,4 @@ vo/serie/jobs_codes.json
 /barbvid/
 rushs/*.mp4
 /sv_*/
+__pycache__/
