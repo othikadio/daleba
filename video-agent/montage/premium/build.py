@@ -2574,23 +2574,12 @@ elif F == "barbvid":
 """
     W = lambda s, cls: "".join(f'<span class="w {cls}">{e(x)}</span>' for x in s.split())
     body = f"""<div id="vw" class="grad"><video id="rush" class="v clip" src="rush.mp4" muted playsinline data-start="0" data-duration="{VD}" data-track-index="0"></video>
-<svg id="ill" viewBox="0 0 1080 1920">
- <path id="fade1" d="M380 610 Q 590 700 800 600" stroke="#ff7a1a" stroke-width="10" stroke-dasharray="26 18"/>
- <path id="fade2" d="M390 660 Q 590 760 790 655" stroke="#fff" stroke-width="7" stroke-dasharray="14 16" opacity=".85"/>
- <path id="arr" d="M300 900 C 330 800 380 720 430 660 M 400 668 L 432 655 L 438 690" stroke="#fff" stroke-width="8"/>
- <circle id="ring" cx="590" cy="610" r="190" stroke="#ff7a1a" stroke-width="9"/>
- <path id="sp1" d="M300 360 l0 70 M265 395 l70 0" stroke="#fff" stroke-width="9"/>
- <path id="sp2" d="M860 520 l0 54 M833 547 l54 0" stroke="#ff7a1a" stroke-width="9"/>
- <path id="sp3" d="M820 300 l0 40 M800 320 l40 0" stroke="#fff" stroke-width="7"/>
-</svg></div>
+</div>
 <div id="card"></div>
 <div class="tx" id="t0" style="top:140px"><div class="S">{W("chez Kadio Coiffure", "")}</div></div>
 <div class="tx" id="t1" style="top:700px"><div class="B">{W("Le", "")}</div><div class="I" style="font-size:190px">{W("dégradé", "")}</div><div class="S">{W("en 10 secondes", "")}</div></div>
 <div class="tx" id="t2" style="top:1280px"><div class="S">{W("d'abord,", "")}</div><div class="B">{W("la tondeuse", "")}</div></div>
-<div class="chip" id="c0" style="left:150px;top:1560px">0</div><div class="chip" id="c1" style="left:440px;top:1560px">0,5</div><div class="chip" id="c2" style="left:770px;top:1560px">1</div>
-<div class="tx" id="t3" style="top:1300px"><div class="S">{W("du zéro à la peau", "")}</div><div class="I">{W("fondu", "")}</div></div>
 <div class="tx" id="t4" style="top:1380px"><div class="B" style="font-size:230px">{W("PROPRE.", "")}</div></div>
-<div class="tx" id="t5" style="top:1420px"><div class="S">{W("net, de chaque côté", "")}</div></div>
 <div id="flash"></div>
 <div id="end"><div class="k">Kadio Coiffure<em>Barbier.</em></div><div class="pr"><div>50 $<small>coupe</small></div><div>60 $<small>coupe + barbe</small></div></div>
 <div class="a">615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div><div class="c">Réserve ta place</div></div>"""
@@ -2611,21 +2600,14 @@ tl.to("#card", { clipPath: "inset(100% 0 0 0)", duration: .35, ease: "power4.inO
 // 3,3–7,2 s : la tondeuse sur la nuque, zoom + ligne de dégradé dessinée + sabots
 tl.fromTo("#vw", { scale: 1.0 }, { scale: 1.38, duration: .5, ease: "power3.inOut", immediateRender: false }, 3.3);
 tl.to("#vw", { scale: 1.5, duration: 3.2, ease: "none" }, 3.8);
-pop("#t2", 3.5, false); out("#t2", 5.0); cue(3.4, "tondeuse.wav", .55); cue(5.2, "tondeuse.wav", .45);
-draw("#fade1", 4.0, .9); draw("#arr", 4.4, .6); cue(4.0, "sweep-small.wav", .25);
-[["#c0", 5.1], ["#c1", 5.5], ["#c2", 5.9]].forEach(function (c) { show(c[0], c[1], 7.1); fin(c[0], c[1], .3, { scale: 0 }, { scale: 1, ease: "back.out(2.4)" }); cue(c[1], "pop-bubble.wav", .25); });
-draw("#fade2", 5.4, .8); pop("#t3", 5.3, false); out("#t3", 7.05);
-tl.to("#fade1, #fade2, #arr", { opacity: 0, duration: .25 }, 7.0);
+pop("#t2", 3.5, false); out("#t2", 6.6); cue(3.4, "tondeuse.wav", .55); cue(5.2, "tondeuse.wav", .45);
 // 7,2–9,2 s : le dégradé fini, cercle dessiné, recadrage
 tl.to("#vw", { scale: 1.12, duration: .45, ease: "power3.inOut" }, 7.2); cue(7.2, "whoosh-fast.wav", .25);
 tl.set("#vw", { transformOrigin: "52% 26%" }, 7.2);
-draw("#ring", 7.6, .7); cue(7.6, "sweep-small.wav", .2); tl.to("#ring", { opacity: 0, duration: .25 }, 9.0);
 // 9,2–12,5 s : le profil, flash + PROPRE. + étincelles + lente poussée
 tl.fromTo("#flash", { opacity: .7 }, { opacity: 0, duration: .35, immediateRender: false }, 9.6); tl.set("#flash", { opacity: 0 }, 0);
 tl.set("#vw", { transformOrigin: "65% 35%" }, 9.3); tl.to("#vw", { scale: 1.3, duration: 3.1, ease: "power1.inOut" }, 9.3);
-pop("#t4", 9.6, true); cue(9.6, "cut_hit_sub.wav", .45); cue(9.6, "bass.wav", .3); out("#t4", 11.2);
-draw("#sp1", 9.9, .3); draw("#sp2", 10.1, .3); draw("#sp3", 10.3, .3); cue(9.9, "sparkle.wav", .35);
-pop("#t5", 11.3, false); out("#t5", 12.3);
+pop("#t4", 9.6, true); cue(9.6, "cut_hit_sub.wav", .45); cue(9.6, "bass.wav", .3); out("#t4", 12.2);
 // fin
 show("#end", TE, null); fin("#end", TE, .45, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(TE, "whoosh-cine.wav", .3);
 fin("#end .k", TE + .3, .5, { opacity: 0, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .3, "bass.wav", .35);
