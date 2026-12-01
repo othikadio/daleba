@@ -2634,6 +2634,18 @@ elif F.startswith("sv_"):
      "design": dict(col="#ff3d6e", mus=("m989", 0), o="50% 40%",
        tx=[(.2, 4.0, "S", "Nattes collées", "I", "design zigzag"), (4.8, 9.1, "D", "Motif tracé à la main")],
        end=("Nattes", "design."), prix=[("dès 60 $", "design croisé"), ("Sur", "rendez-vous")]),
+     "entretien": dict(col="#3fae6a", mus=("m839", 0), o="50% 45%",
+       tx=[(.2, 4.2, "S", "Entretien", "I", "de microlocs"), (10, 15, "D", "Racine par racine"), (24, 29, "D", "Des sections qui restent nettes"), (40, 45, "D", "Outil fin, geste précis"), (56, 61, "D", "Des microlocs solides")],
+       end=("Entretien", "microlocs."), prix=[("Sur", "rendez-vous"), ("Club", "Kadio")]),
+     "perruque": dict(col="#c86bd6", mus=("m130", 0), o="50% 40%",
+       tx=[(.2, 4.2, "S", "Pose de perruque", "I", "la finition"), (6, 10.5, "D", "Coupe sur mesure autour du visage"), (14.2, 18.8, "D", "Baby hair coiffés")],
+       end=("Finition", "perruque."), prix=[("Sur", "rendez-vous"), ("Kadio", "Coiffure")]),
+     "barbier": dict(col="#e0a43c", mus=("m288", 0), o="55% 35%",
+       tx=[(.2, 4.2, "S", "Coupe barbier", "I", "les finitions"), (5.5, 10, "D", "Contour net à la tondeuse")],
+       end=("Coupe", "barbier."), prix=[("50 $", "coupe"), ("60 $", "coupe + barbe")]),
+     "dos": dict(col="#4a8fe0", mus=("m501", 0), o="50% 40%",
+       tx=[(.2, 4.2, "S", "Locks", "I", "vue de dos"), (5.2, 10.4, "D", "Des séparations bien carrées")],
+       end=("Tes", "locks."), prix=[("65 $/mois", "Club locks"), ("Sur", "rendez-vous")]),
     }
     K = F[3:]; C = SV[K]
     shutil.copy(os.path.join(R, "rushs", F + ".mp4"), os.path.join(D, "rush.mp4"))
