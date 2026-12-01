@@ -2615,4 +2615,65 @@ fin("#end .pr div", TE + .9, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stag
 fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.7, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio barbier, vidéo du salon", css, body, js, T, ("m288", 0)))
+elif F.startswith("sv_"):
+    # Vidéo du salon, montage simple : zooms, 3–4 textes animés, sons, carte de fin (même manière que barbvid)
+    import subprocess
+    SV = {
+     "locs": dict(col="#d2763a", mus=("m134", 0), z=[(0, 1.25, 1.0, 1.0, "50% 50%"), (5.5, 1.0, 1.3, 5.0, "50% 55%"), (11.5, 1.3, 1.1, 4.5, "55% 55%")],
+       tx=[(.2, 3.6, "S", "Départ de locks", "I", "instantané"), (4.2, 8.0, "S", "au crochet,", "B", "maille par maille"), (9.0, 12.5, "S", "", "I", "sans attendre des mois"), (13.2, 16.4, "B", "PRÊTES.", "", "")],
+       snd=[(4.2, "sweep-small.wav", .2), (9.0, "click.wav", .15)], end=("Locks", "instantanées."), prix=[("65 $", "entretien /mois"), ("Club", "Kadio")]),
+     "tresses": dict(col="#8e5cff", mus=("m744", 0), z=[(0, 1.25, 1.0, 1.0, "50% 40%"), (4.0, 1.0, 1.25, 4.5, "45% 45%"), (8.8, 1.25, 1.05, 4.0, "55% 45%")],
+       tx=[(.2, 3.6, "S", "Tresses", "I", "longues"), (4.2, 8.4, "S", "tressées", "B", "à la main"), (9.4, 12.6, "B", "NETTES.", "", "")],
+       snd=[(4.2, "sweep-small.wav", .2)], end=("Tresses", "longues."), prix=[("dès 39,99 $", "par mois"), ("Club", "Kadio")]),
+     "nattes": dict(col="#13b5a6", mus=("m31", 0), z=[(0, 1.25, 1.0, 1.0, "50% 35%"), (3.4, 1.0, 1.2, 1.6, "50% 35%"), (5.0, 1.2, 1.05, 2.8, "50% 35%")],
+       tx=[(.2, 3.3, "S", "Nattes", "I", "collées"), (4.1, 7.7, "B", "PROPRES.", "", "")],
+       snd=[(3.4, "whoosh-fast.wav", .25)], end=("Nattes", "collées."), prix=[("40 $", "dès"), ("Sur", "rendez-vous")]),
+    }
+    K = F[3:]; C = SV[K]
+    shutil.copy(os.path.join(R, "rushs", F + ".mp4"), os.path.join(D, "rush.mp4"))
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    VD = round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(D, "rush.mp4")]).strip()) - .05, 2)
+    TE = VD; T = round(TE + 3.6, 2)
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { background: #000; color: #fff; font-family: ID; --o: %s; }
+#vw { position: absolute; inset: 0; overflow: hidden; }
+#vw .v { position: absolute; inset: 0; width: 100%%; height: 100%%; object-fit: cover; }
+#vw:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,0) 25%%, rgba(0,0,0,0) 55%%, rgba(0,0,0,.6)); }
+.tx { position: absolute; left: 60px; right: 60px; top: 1300px; text-align: center; visibility: hidden; z-index: 20; }
+.tx .w { display: inline-block; margin: 0 .12em; }
+.B { font: 900 150px/0.92 ID; letter-spacing: -.05em; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+.S { font: 700 50px ID; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
+.I { font: italic 700 130px/1 SR; color: var(--o); text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 40; background: radial-gradient(120%% 90%% at 30%% 20%%, #1d1d1d 0%%, #0b0b0b 60%%, #000 100%%); }
+#end .k { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 900 140px/0.95 ID; letter-spacing: -.05em; }
+#end .k em { display: block; font: italic 700 140px SR; color: var(--o); }
+#end .pr { position: absolute; left: 90px; right: 90px; top: 930px; display: flex; gap: 24px; }
+#end .pr div { flex: 1; padding: 30px 0; border-radius: 28px; background: #fff; color: #000; text-align: center; font: 900 56px/1.1 ID; }
+#end .pr small { display: block; font: 700 28px ID; color: #555; }
+#end .a { position: absolute; left: 0; right: 0; top: 1220px; text-align: center; font: 700 38px/1.55 ID; color: rgba(255,255,255,.85); }
+#end .c { position: absolute; left: 50%%; top: 1400px; transform: translateX(-50%%); padding: 28px 56px; border-radius: 999px; background: var(--o); color: #000; font: 900 48px ID; white-space: nowrap; }
+""" % C["col"]
+    Wd = lambda s: "".join(f'<span class="w">{e(x)}</span>' for x in s.split())
+    body = f'<div id="vw"><video id="rush" class="v clip" src="rush.mp4" muted playsinline data-start="0" data-duration="{VD}" data-track-index="0"></video></div>'
+    for i, (a, b, c1, s1, c2, s2) in enumerate(C["tx"]):
+        body += f'<div class="tx" id="t{i}">' + (f'<div class="{c1}">{Wd(s1)}</div>' if s1 else "") + (f'<div class="{c2}">{Wd(s2)}</div>' if s2 else "") + "</div>"
+    body += f'''<div id="end"><div class="k">{e(C["end"][0])}<em>{e(C["end"][1])}</em></div><div class="pr">{"".join(f"<div>{e(p)}<small>{e(q)}</small></div>" for p, q in C["prix"])}</div>
+<div class="a">615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div><div class="c">Réserve ta place</div></div>'''
+    js = "const TE = " + str(TE) + ", Z = " + json.dumps(C["z"]) + ", TX = " + json.dumps(C["tx"]) + ", SND = " + json.dumps(C["snd"]) + ";\n" + """
+Z.forEach(function (z, i) { tl.set("#vw", { transformOrigin: z[4] }, z[0]); tl.fromTo("#vw", { scale: z[1] }, { scale: z[2], duration: z[3], ease: i === 0 ? "power3.out" : "power2.inOut", immediateRender: false }, z[0]); if (i) cue(z[0], "whoosh-fast.wav", .18); });
+tl.set("#vw", { scale: Z[0][1] }, 0); cue(0, "whoosh-cine.wav", .28);
+TX.forEach(function (x, i) { const p = "#t" + i, big = x[2] === "B" && !x[4]; show(p, x[0], x[1]);
+  fin(p + " .w", x[0], big ? .3 : .22, { opacity: 0, scale: big ? 1.5 : 1.15, filter: big ? "blur(12px)" : "blur(0px)", y: big ? 0 : 20 }, { opacity: 1, scale: 1, filter: "blur(0px)", y: 0, stagger: .07, ease: "power3.out" });
+  tl.to(p, { opacity: 0, y: -30, duration: .25, ease: "power2.in" }, x[1] - .25); tl.set(p, { opacity: 1, y: 0 }, 0);
+  cue(x[0], big ? "cut_hit_sub.wav" : "click.wav", big ? .42 : .14); if (big) cue(x[0], "bass.wav", .28); });
+SND.forEach(function (s) { cue(s[0], s[1], s[2]); });
+show("#end", TE, null); fin("#end", TE, .45, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(TE, "whoosh-cine.wav", .3);
+fin("#end .k", TE + .3, .5, { opacity: 0, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .3, "bass.wav", .35);
+fin("#end .pr div", TE + .9, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .15, ease: "back.out(2)" }); cue(TE + .9, "pop-bubble.wav", .22);
+fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.7, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio, vidéo du salon", css, body, js, T, C["mus"]))
 print(F, "ok")
