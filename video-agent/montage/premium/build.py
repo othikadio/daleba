@@ -2703,4 +2703,196 @@ fin("#end .pr div", TE + .9, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stag
 fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.7, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio, vidéo du salon", css, body, js, T, C["mus"]))
+elif F == "contrat":
+    # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
+    import soundfile as sf, subprocess, difflib, re
+    sys.path.insert(0, R); from contrat_spec import PAGES, CHAPS
+    VD = os.path.join(R, "vo", "contrat")
+    LINES = [l if isinstance(l, str) else l[0] for p in PAGES for l in p["lines"]]
+    norm = lambda w: re.sub(r"[^\w'-]", "", w.lower().replace("’", "'"))
+    WJ = os.path.join(VD, "words.json")
+    allw = json.load(open(WJ)) if os.path.exists(WJ) else []
+    for i in range(len(allw), len(LINES)):
+        tmp = os.path.join(VD, f"_w{i}"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(VD, f"c_{i}.wav"), "-ar", "16000", "-ac", "1", tmp + ".wav"], check=True)
+        subprocess.run(["whisper-cli", "-m", "/root/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin", "-l", "fr", "-ml", "1", "-sow", "-oj", "-of", tmp, "-np", "-t", "4", "-f", tmp + ".wav"], capture_output=True)
+        j = json.load(open(tmp + ".json")); allw.append([[s["text"].strip(), s["offsets"]["from"] / 1000] for s in j["transcription"] if s["text"].strip()])
+        os.remove(tmp + ".wav"); os.remove(tmp + ".json"); json.dump(allw, open(WJ, "w"), ensure_ascii=False)
+    def times(i, toks, dur):
+        W = allw[i]; a = [norm(x) for x in toks]; b = [norm(w) for w, _ in W]; out = [None] * len(a)
+        for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+            for q in range(blk.size): out[blk.a + q] = W[blk.b + q][1]
+        known = [(-1, 0.0)] + [(q, v) for q, v in enumerate(out) if v is not None] + [(len(a), dur)]
+        for q in range(len(out)):
+            if out[q] is None:
+                p = max(x for x in known if x[0] < q); n = min(x for x in known if x[0] > q)
+                out[q] = p[1] + (n[1] - p[1]) * (q - p[0]) / (n[0] - p[0])
+        for q in range(1, len(out)): out[q] = max(out[q], out[q - 1])
+        return out
+    # --- minutage ---
+    LEAD, GAP, CHAPD = .25, .32, 2.2
+    t, li, vo, pg, caps = 0.6, 0, [], [], []
+    for p in PAGES:
+        P = dict(p); P["chap_t"] = None
+        if p.get("chap"): P["chap_t"] = t; t += CHAPD
+        P["t"] = t; P["lt"] = []
+        for l in p["lines"]:
+            src = os.path.join(VD, f"c_{li}.wav"); shutil.copy(src, os.path.join(D, f"v_{li}.wav")); d = sf.info(src).duration
+            t0 = round(t + LEAD, 2); vo.append({"t": t0, "file": f"v_{li}.wav"}); P["lt"].append(t0)
+            toks = LINES[li].split(); tt = times(li, toks, d); ch, cur = [], []
+            for k, w in enumerate(toks):
+                cur.append((w, round(t0 + tt[k], 2)))
+                if len(cur) >= 6 or (w[-1] in ".,:;?!" and len(cur) >= 3) or k == len(toks) - 1: ch.append(cur); cur = []
+            for k, c in enumerate(ch): caps.append(dict(w=c, a=c[0][1] - .05, b=(ch[k + 1][0][1] - .05) if k + 1 < len(ch) else round(t0 + d + .15, 2)))
+            t += LEAD + d + GAP; li += 1
+        t += .35; P["end"] = round(t, 2); pg.append(P)
+    T = round(t + 1.2, 2)
+    json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    # --- musique en boucle (fondu enchaîné) pour couvrir toute la durée ---
+    ML = os.path.join(R, "music", "contrat_loop.mp3")
+    if not os.path.exists(ML) or float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ML])) < T + 2:
+        src = os.path.join(R, "..", "..", "bibliotheque", "musiques", "m682.mp3"); n = int(T // 80) + 2
+        fc = "".join(f"[{k}:a]atrim=0:88,asetpts=PTS-STARTPTS[a{k}];" for k in range(n))
+        fc += "[a0]" + "".join(f"[a{k}]acrossfade=d=6[x{k}];[x{k}]" for k in range(1, n - 1)) + f"[a{n - 1}]acrossfade=d=6[out]" if n > 1 else "[a0]anull[out]"
+        subprocess.run(["ffmpeg", "-v", "error", "-y"] + sum([["-i", src] for _ in range(n)], []) + ["-filter_complex", fc, "-map", "[out]", "-b:a", "192k", ML], check=True)
+    GO, CR, RED = "#B8922A", "#F3EBDD", "#E0533D"
+    css = f"""
+@font-face {{ font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }}
+@font-face {{ font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }}
+@font-face {{ font-family: CI; src: url(fonts/cormorant-garamond-latin-600-italic.woff2); font-weight: 600; font-style: italic; }}
+#root {{ --bg: #0E0C09; --fg: {CR}; font-family: ID; }}
+#glow {{ position: absolute; width: 1700px; height: 1700px; left: -300px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(184,146,42,.22), rgba(184,146,42,.05) 45%, transparent 70%); }}
+#top {{ position: absolute; left: 70px; right: 70px; top: 80px; z-index: 30; }}
+#top .brand {{ font: 900 30px ID; letter-spacing: .4em; color: {GO}; }}
+#top .brand span {{ color: rgba(243,235,221,.5); font-weight: 700; letter-spacing: .25em; }}
+#bar {{ display: flex; gap: 8px; margin-top: 26px; }}
+#bar i {{ flex: 1; height: 6px; border-radius: 3px; background: rgba(243,235,221,.12); position: relative; overflow: hidden; }}
+#bar i b {{ position: absolute; inset: 0; background: {GO}; transform: scaleX(0); transform-origin: 0 50%; }}
+.cl {{ position: absolute; left: 0; top: 64px; font: 700 34px ID; color: rgba(243,235,221,.75); visibility: hidden; white-space: nowrap; }}
+.cl em {{ font: italic 600 40px CI; color: {GO}; margin-right: 14px; }}
+.chap {{ position: absolute; inset: 0; z-index: 40; visibility: hidden; background: radial-gradient(110% 80% at 50% 40%, #2a2112 0%, #0E0C09 70%); }}
+.chap .n {{ position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: italic 600 420px/1 CI; color: {GO}; }}
+.chap .s {{ position: absolute; left: 60px; right: 60px; top: 1060px; text-align: center; font: 900 110px/1 ID; letter-spacing: -.04em; }}
+.chap .c {{ position: absolute; left: 0; right: 0; top: 500px; text-align: center; font: 700 32px ID; letter-spacing: .35em; color: rgba(243,235,221,.55); }}
+.pg {{ position: absolute; left: 70px; right: 70px; top: 290px; height: 1140px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 26px; visibility: hidden; z-index: 10; }}
+.b {{ opacity: 0; width: 100%; display: flex; justify-content: center; }}
+.logo {{ font: 900 64px ID; letter-spacing: .5em; color: {GO}; margin-bottom: 30px; padding-left: .5em; }}
+.h {{ font: italic 600 120px/1 CI; text-align: center; }}
+.H {{ font: italic 600 150px/1 CI; color: {GO}; text-align: center; }}
+.warn .H {{ font-size: 118px; }}
+.k {{ font: 700 32px ID; letter-spacing: .22em; text-transform: uppercase; color: {GO}; text-align: center; }}
+.big {{ text-align: center; }}
+.big .v {{ font: 900 220px/1 ID; letter-spacing: -.05em; color: {GO}; }}
+.big .l {{ font: 700 46px/1.2 ID; color: rgba(243,235,221,.85); margin-top: 10px; }}
+.li {{ width: 100%; display: flex; align-items: center; gap: 30px; padding: 24px 34px; border-radius: 28px; background: rgba(243,235,221,.05); border: 2px solid rgba(184,146,42,.32); }}
+.li .m {{ flex: none; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 900 38px ID; }}
+.li .m.ok {{ background: {GO}; color: #0E0C09; }}
+.li .m.no {{ background: {RED}; color: #fff; }}
+.li .m.n {{ border: 3px solid {GO}; color: {GO}; }}
+.li .s {{ font: 700 46px/1.18 ID; }}
+.warn .li {{ border-color: rgba(224,83,61,.45); }}
+.col {{ width: 100%; padding: 30px 34px; border-radius: 32px; border: 2px solid rgba(184,146,42,.4); background: rgba(243,235,221,.04); }}
+.col .a {{ display: inline-block; padding: 10px 26px; border-radius: 999px; background: {GO}; color: #0E0C09; font: 900 34px ID; letter-spacing: .2em; margin-bottom: 20px; }}
+.col .it {{ font: 700 50px/1.35 ID; }}
+.col .it:before {{ content: "— "; color: {GO}; }}
+.duo {{ width: 100%; display: flex; gap: 26px; }}
+.duo div {{ flex: 1; padding: 34px 0 30px; border-radius: 32px; text-align: center; border: 2px solid {GO}; }}
+.duo div:first-child {{ background: {GO}; color: #0E0C09; }}
+.duo .v {{ font: 900 140px/1 ID; letter-spacing: -.05em; }}
+.duo .l {{ font: 700 38px ID; margin-top: 8px; }}
+.step {{ width: 100%; display: flex; align-items: center; gap: 30px; padding: 26px 34px; border-radius: 28px; background: rgba(243,235,221,.05); border: 2px solid rgba(184,146,42,.32); }}
+.step .n {{ flex: none; width: 92px; height: 92px; border-radius: 50%; background: {GO}; color: #0E0C09; display: flex; align-items: center; justify-content: center; font: 900 52px ID; }}
+.step .s {{ font: 700 48px/1.15 ID; }}
+.step .l {{ font: 700 32px/1.25 ID; color: rgba(243,235,221,.6); margin-top: 6px; }}
+.grid {{ width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }}
+.grid div {{ padding: 60px 0; border-radius: 30px; text-align: center; font: italic 600 76px CI; color: {GO}; border: 2px solid rgba(184,146,42,.4); background: rgba(243,235,221,.04); }}
+.tab {{ width: 100%; border-radius: 30px; overflow: hidden; border: 2px solid rgba(184,146,42,.4); }}
+.tab .r {{ display: grid; grid-template-columns: 1.2fr 1fr 1fr; padding: 22px 30px; font: 700 46px ID; border-top: 1px solid rgba(184,146,42,.25); }}
+.tab .r span:not(:first-child) {{ text-align: center; }}
+.tab .r.hd {{ font: 700 28px ID; letter-spacing: .12em; text-transform: uppercase; color: {GO}; border: 0; background: rgba(184,146,42,.12); }}
+.tab .r span:nth-child(2) {{ color: {GO}; }}
+.calc {{ width: 100%; border-radius: 32px; border: 2px solid rgba(184,146,42,.4); background: rgba(243,235,221,.04); padding: 20px 40px; }}
+.calc .r {{ display: flex; justify-content: space-between; padding: 22px 0; font: 700 50px ID; border-bottom: 1px solid rgba(184,146,42,.2); opacity: 0; }}
+.calc .r:last-child {{ border: 0; }}
+.calc .r.tot {{ font-weight: 900; font-size: 60px; }}
+.calc .r.me {{ color: {GO}; font-weight: 900; font-size: 64px; }}
+.calc .r.dim {{ color: rgba(243,235,221,.55); }}
+.cert {{ width: 760px; padding: 44px; border-radius: 36px; background: linear-gradient(140deg, #2b2214, #15110b); border: 3px solid {GO}; display: flex; gap: 40px; align-items: center; }}
+.cert .q {{ flex: none; width: 210px; height: 210px; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; padding: 12px; background: {CR}; border-radius: 16px; }}
+.cert .q i {{ background: #0E0C09; border-radius: 2px; }} .cert .q i.o {{ background: transparent; }}
+.cert .t1 {{ font: 900 30px ID; letter-spacing: .35em; color: {GO}; }}
+.cert .t2 {{ font: italic 600 64px/1 CI; margin: 14px 0; }}
+.cert .t3 {{ font: 700 26px ID; letter-spacing: .08em; color: rgba(243,235,221,.6); }}
+.mode, .lvl {{ width: 100%; display: flex; align-items: center; gap: 30px; padding: 26px 34px; border-radius: 28px; background: rgba(243,235,221,.05); border: 2px solid rgba(184,146,42,.32); }}
+.mode .n, .lvl .n {{ flex: none; width: 92px; height: 92px; border-radius: 24px; border: 3px solid {GO}; color: {GO}; display: flex; align-items: center; justify-content: center; font: italic 600 64px CI; }}
+.lvl .n {{ border-radius: 50%; }}
+.lvl:nth-child(n+3) .n {{ background: {GO}; color: #0E0C09; }}
+.mode .s, .lvl .s {{ font: 900 52px/1.1 ID; }}
+.mode .l, .lvl .l {{ font: 700 32px/1.3 ID; color: rgba(243,235,221,.6); margin-top: 6px; }}
+.cap {{ position: absolute; left: 60px; right: 60px; top: 1520px; text-align: center; visibility: hidden; z-index: 30; font: 700 58px/1.25 ID; }}
+.cap .w {{ margin: 0 .13em; opacity: .28; }}
+.cap .w.g {{ color: {GO}; }}
+"""
+    def blk(b):
+        k = b["t"]
+        if k == "logo": return '<div class="logo">KADIO</div>'
+        if k in ("h", "H", "k"): return f'<div class="{k}">{e(b["s"])}</div>'
+        if k == "big": return f'<div class="big"><div class="v">{e(b["v"])}</div><div class="l">{e(b["l"])}</div></div>'
+        if k == "li": return f'<div class="li"><div class="m {b["m"]}">{ {"ok": "✓", "no": "✕", "n": "•"}[b["m"]] }</div><div class="s">{e(b["s"])}</div></div>'
+        if k == "col": return f'<div class="col"><div class="a">{e(b["a"])}</div>' + "".join(f'<div class="it">{e(x)}</div>' for x in b["items"]) + "</div>"
+        if k == "duo": return '<div class="duo">' + "".join(f'<div><div class="v">{e(v)}</div><div class="l">{e(l)}</div></div>' for v, l in (b["a"], b["b"])) + "</div>"
+        if k == "step": return f'<div class="step"><div class="n">{b["n"]}</div><div><div class="s">{e(b["s"])}</div>' + (f'<div class="l">{e(b["l"])}</div>' if b.get("l") else "") + "</div></div>"
+        if k in ("mode", "lvl"): return f'<div class="{k}"><div class="n">{b["n"]}</div><div><div class="s">{e(b["s"])}</div><div class="l">{e(b["l"])}</div></div></div>'
+        if k == "grid": return '<div class="grid">' + "".join(f"<div>{e(x)}</div>" for x in b["items"]) + "</div>"
+        if k == "tab": return '<div class="tab"><div class="r hd"><span>Distance aller</span><span>Membre Club</span><span>Non-membre</span></div>' + "".join(
+            f'<div class="r"><span>{a}</span><span>{m}</span><span>{n}</span></div>' for a, m, n in [("0 – 5 km", "8 $", "15 $"), ("6 – 10 km", "12 $", "20 $"), ("11 – 20 km", "18 $", "30 $"), ("21 – 30 km", "25 $", "40 $"), ("31 km +", "entente", "entente")]) + "</div>"
+        if k == "calc": return '<div class="calc">' + "".join(f'<div class="r {c}" data-at="{at}"><span>{a}</span><span>{v}</span></div>' for a, v, c, at in [
+            ("Prix affiché HT", "100,00 $", "", 0), ("TPS 5 %", "5,00 $", "dim", 1), ("TVQ 9,975 %", "9,98 $", "dim", 1), ("Le client paie", "114,98 $", "tot", 1),
+            ("Toi · 75 %", "75,00 $", "me", 2), ("Kadio · 25 %", "25,00 $", "", 2), ("Taxes mises de côté", "14,98 $", "dim", 2)]) + "</div>"
+        if k == "cert":
+            rng = np.random.default_rng(3); q = "".join('<i class="o"></i>' if rng.random() < .45 and not ((r < 3 or r > 5) and (c < 3 or c > 5) and not (r > 5 and c > 5)) else "<i></i>" for r in range(9) for c in range(9))
+            return f'<div class="cert"><div class="q">{q}</div><div><div class="t1">KADIO</div><div class="t2">Partenaire certifié</div><div class="t3">KADIO-CERT-XXXXXXXX</div></div></div>'
+    body = '<div id="glow"></div><div id="top"><div class="brand">KADIO <span>· CONTRAT PARTENAIRE</span></div><div id="bar">' + "".join("<i><b></b></i>" for _ in CHAPS) + "</div>"
+    body += "".join(f'<div class="cl" id="cl{n}"><em>{n:02d}</em>{e(c)}</div>' for n, c in enumerate(CHAPS, 1)) + "</div>"
+    BT = []
+    for j, P in enumerate(pg):
+        if P.get("chap"):
+            n = P["chap"]; body += f'<div class="chap" id="ch{j}"><div class="c">CHAPITRE</div><div class="n">{n:02d}</div><div class="s">{e(CHAPS[n - 1])}</div></div>'
+        body += f'<div class="pg{" warn" if P.get("warn") else ""}" id="p{j}">' + "".join(f'<div class="b" id="p{j}b{q}">{blk(b)}</div>' for q, b in enumerate(P["blocks"])) + "</div>"
+        BT.append([P["lt"][b.get("at", 0)] - (.15 if b.get("at", 0) == 0 else .05) + (.12 * sum(1 for x in P["blocks"][:q] if x.get("at", 0) == b.get("at", 0))) for q, b in enumerate(P["blocks"])])
+    GOLDW = re.compile(r"(\d|%|\$|Kadio|KADIO)")
+    for c, C in enumerate(caps):
+        body += f'<div class="cap" id="c{c}">' + "".join(f'<span class="w{" g" if GOLDW.search(w) else ""}" id="c{c}w{k}">{e(w)}</span>' for k, (w, _) in enumerate(C["w"])) + "</div>"
+    PG = [dict(t=P["t"], end=P["end"], ch=P.get("chap"), ct=P["chap_t"], lt=P["lt"], bt=BT[j]) for j, P in enumerate(pg)]
+    CP = [dict(a=round(C["a"], 2), b=round(C["b"], 2), w=[x[1] for x in C["w"]]) for C in caps]
+    js = "const PG = " + json.dumps(PG) + ", CP = " + json.dumps(CP) + ", NCH = " + str(len(CHAPS)) + ";\n" + """
+kb("#glow", 0, T, { x: -200, y: 0 }, { x: 300, y: 500 });
+fin("#top", .1, .6, { opacity: 0, y: -20 }, { opacity: 1, y: 0, ease: "power2.out" });
+let curCh = 0, chStart = {};
+PG.forEach(function (p, j) { if (p.ch) chStart[p.ch] = p.ct; });
+for (let n = 1; n <= NCH; n++) { const a = chStart[n], b = chStart[n + 1] != null ? chStart[n + 1] : PG[PG.length - 1].t;
+  if (a == null) continue; show("#cl" + n, a + 2.0, n < NCH ? b : PG[PG.length - 1].t);
+  fin("#cl" + n, a + 2.0, .4, { opacity: 0, x: -20 }, { opacity: 1, x: 0, ease: "power2.out" });
+  kb("#bar i:nth-child(" + n + ") b", a + 1.0, b - a - 1.0, { scaleX: 0 }, { scaleX: 1 }); }
+PG.forEach(function (p, j) {
+  if (p.ch) { const c = "#ch" + j; show(c, p.ct, p.t + .05);
+    fin(c, p.ct, .45, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "power4.inOut" }); cue(p.ct, "whoosh-cine.wav", .26);
+    fin(c + " .c", p.ct + .3, .4, { opacity: 0, letterSpacing: "0.8em" }, { opacity: 1, letterSpacing: "0.35em", ease: "power2.out" });
+    fin(c + " .n", p.ct + .35, .6, { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(p.ct + .35, "bass.wav", .3);
+    fin(c + " .s", p.ct + .65, .5, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power3.out" });
+    tl.to(c, { opacity: 0, scale: .96, duration: .3, ease: "power2.in" }, p.t - .3); tl.set(c, { opacity: 1, scale: 1 }, 0); }
+  const s = "#p" + j; show(s, p.t, p.end);
+  if (j) tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .25, immediateRender: false }, p.t);
+  tl.to(s, { opacity: 0, y: -30, duration: .25, ease: "power2.in" }, p.end - .25); tl.set(s, { opacity: 1, y: 0 }, 0);
+  p.bt.forEach(function (bt, q) { const b = s + "b" + q;
+    fin(b, Math.max(p.t, bt), .45, { opacity: 0, y: 46, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out" });
+    cue(Math.max(p.t, bt), "pop-bubble.wav", .07);
+    document.querySelectorAll(b + " .calc .r").forEach(function (r, z) { const at = p.lt[+r.dataset.at] + z * .18;
+      tl.fromTo(r, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .35, ease: "power3.out", immediateRender: false }, at); tl.set(r, { opacity: 0 }, 0); cue(at, "type-click.wav", .1); });
+    const bv = document.querySelector(b + " .big .v"); if (bv) cue(Math.max(p.t, bt), "cut_hit_sub.wav", .14);
+  });
+});
+CP.forEach(function (c, i) { const s = "#c" + i; show(s, c.a, c.b);
+  c.w.forEach(function (t, k) { tl.fromTo(s + "w" + k, { opacity: .28 }, { opacity: 1, duration: .12, immediateRender: false }, t); tl.set(s + "w" + k, { opacity: .28 }, 0); }); });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio, contrat partenaire", css, body, js, T, ("contrat_loop", 0)))
 print(F, "ok")
