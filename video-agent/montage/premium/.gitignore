@@ -56,3 +56,4 @@ vo/serie/jobs_codes.json
 rushs/*.mp4
 /sv_*/
 __pycache__/
+/contrat/
