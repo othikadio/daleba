@@ -2618,29 +2618,34 @@ fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE 
 elif F.startswith("sv_"):
     # Vidéo du salon, montage simple : zooms, 3–4 textes animés, sons, carte de fin (même manière que barbvid)
     import subprocess
-    Z3 = lambda o: [(0, 1.25, 1.0, 1.0, o), (4.0, 1.0, 1.25, 4.5, o), (9.0, 1.25, 1.05, 4.6, o)]
     SV = {
-     "locs": dict(col="#d2763a", mus=("m134", 0), z=Z3("50% 35%"),
-       tx=[(.2, 3.5, "S", "Tes locks", "I", "coiffées"), (4.2, 8.6, "S", "un style", "B", "pour chaque jour"), (9.6, 13.7, "B", "SUBLIMES.", "", "")],
-       snd=[], end=("Locks", "coiffées."), prix=[("65 $", "entretien /mois"), ("Club", "Kadio")]),
-     "tresses": dict(col="#8e5cff", mus=("m744", 0), z=Z3("55% 50%"),
-       tx=[(.2, 3.5, "S", "Tresses", "I", "stitch"), (4.2, 8.6, "S", "chaque ligne", "B", "tracée net"), (9.6, 13.7, "B", "PRÉCIS.", "", "")],
-       snd=[(4.2, "sweep-small.wav", .2)], end=("Tresses", "stitch."), prix=[("dès 39,99 $", "par mois"), ("Club", "Kadio")]),
-     "micro": dict(col="#e8b04a", mus=("m657", 0), z=Z3("55% 45%"),
-       tx=[(.2, 3.5, "S", "Microlocks", "I", "une à une"), (4.2, 8.6, "S", "de la", "B", "patience"), (9.6, 13.7, "B", "DU DÉTAIL.", "", "")],
-       snd=[(4.2, "sweep-small.wav", .2)], end=("Micro", "locks."), prix=[("Sur", "rendez-vous"), ("Club", "Kadio")]),
-     "nattes": dict(col="#13b5a6", mus=("m31", 0), z=[(0, 1.25, 1.0, 1.0, "50% 50%"), (4.4, 1.0, 1.25, 5.0, "50% 50%"), (10.2, 1.25, 1.05, 5.3, "50% 50%")],
-       tx=[(.2, 3.8, "S", "Nattes", "I", "collées"), (4.6, 9.6, "S", "serrées", "B", "à la main"), (10.6, 15.3, "B", "PROPRES.", "", "")],
-       snd=[(4.6, "sweep-small.wav", .2)], end=("Nattes", "collées."), prix=[("40 $", "dès"), ("Sur", "rendez-vous")]),
-     "design": dict(col="#ff3d6e", mus=("m989", 0), z=[(0, 1.25, 1.0, 1.0, "50% 40%"), (3.4, 1.0, 1.2, 2.8, "50% 40%"), (6.4, 1.2, 1.05, 3.0, "50% 40%")],
-       tx=[(.2, 3.1, "S", "Nattes", "I", "design"), (3.8, 9.2, "B", "ZIGZAG.", "", "")],
-       snd=[], end=("Nattes", "design."), prix=[("dès 60 $", "design croisé"), ("Sur", "rendez-vous")]),
+     "locs": dict(col="#d2763a", mus=("m134", 0), o="50% 35%",
+       tx=[(.2, 4.2, "S", "Départ de microlocs", "I", "sur cheveux naturels"), (9, 14, "D", "Sections fines et régulières"), (22, 27, "D", "Sur tes propres cheveux"), (32, 37.5, "D", "Coiffées et prêtes")],
+       end=("Départ de", "microlocs."), prix=[("Sur", "rendez-vous"), ("Club", "Kadio")]),
+     "tresses": dict(col="#8e5cff", mus=("m744", 0), o="55% 50%",
+       tx=[(.2, 4.2, "S", "Préparation", "I", "pose de perruque"), (8, 13, "D", "Nattes à plat, bien serrées"), (18, 23, "D", "Une base plate et propre"), (25, 29.5, "D", "Prête pour la perruque")],
+       end=("Pose de", "perruque."), prix=[("Sur", "rendez-vous"), ("Kadio", "Coiffure")]),
+     "micro": dict(col="#e8b04a", mus=("m657", 0), o="55% 45%",
+       tx=[(.2, 4.2, "S", "Réparation", "I", "de microlocs"), (8, 13, "D", "Racine par racine"), (19, 24, "D", "Outil fin, geste précis"), (30, 35, "D", "On reprend chaque microloc"), (39, 44.5, "D", "Solides jusqu'à la racine")],
+       end=("Réparation", "microlocs."), prix=[("Sur", "rendez-vous"), ("Club", "Kadio")]),
+     "nattes": dict(col="#13b5a6", mus=("m31", 0), o="50% 50%",
+       tx=[(.2, 4.2, "S", "Nattes", "I", "collées"), (5.5, 9.5, "D", "Séparations nettes"), (10.5, 15.2, "D", "Tressées serrées à la main")],
+       end=("Nattes", "collées."), prix=[("40 $", "dès"), ("Sur", "rendez-vous")]),
+     "design": dict(col="#ff3d6e", mus=("m989", 0), o="50% 40%",
+       tx=[(.2, 4.0, "S", "Nattes collées", "I", "design zigzag"), (4.8, 9.1, "D", "Motif tracé à la main")],
+       end=("Nattes", "design."), prix=[("dès 60 $", "design croisé"), ("Sur", "rendez-vous")]),
     }
     K = F[3:]; C = SV[K]
     shutil.copy(os.path.join(R, "rushs", F + ".mp4"), os.path.join(D, "rush.mp4"))
     json.dump([], open(os.path.join(D, "vo.json"), "w"))
     VD = round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(D, "rush.mp4")]).strip()) - .05, 2)
     TE = VD; T = round(TE + 3.6, 2)
+    if "z" not in C:
+        zz, t0, k = [(0, 1.18, 1.0, 1.2, C["o"])], 1.2, 0
+        while t0 < VD - .5:
+            d = min(7.0, VD - t0); a0, a1 = (1.0, 1.12) if k % 2 == 0 else (1.12, 1.0); zz.append((round(t0, 2), a0, a1, round(d, 2), C["o"])); t0 += d; k += 1
+        C["z"] = zz
+    C.setdefault("snd", [])
     css = """
 @font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
 @font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
@@ -2654,6 +2659,8 @@ elif F.startswith("sv_"):
 .B { font: 900 150px/0.92 ID; letter-spacing: -.05em; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
 .S { font: 700 50px ID; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
 .I { font: italic 700 130px/1 SR; color: var(--o); text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+.D { display: inline-block; padding: 18px 34px; border-radius: 999px; background: rgba(0,0,0,.55); border: 2px solid var(--o); font: 700 46px ID; }
+.D .w { margin: 0 .1em; }
 #end { position: absolute; inset: 0; visibility: hidden; z-index: 40; background: radial-gradient(120%% 90%% at 30%% 20%%, #1d1d1d 0%%, #0b0b0b 60%%, #000 100%%); }
 #end .k { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 900 140px/0.95 ID; letter-spacing: -.05em; }
 #end .k em { display: block; font: italic 700 140px SR; color: var(--o); }
@@ -2665,17 +2672,18 @@ elif F.startswith("sv_"):
 """ % C["col"]
     Wd = lambda s: "".join(f'<span class="w">{e(x)}</span>' for x in s.split())
     body = f'<div id="vw"><video id="rush" class="v clip" src="rush.mp4" muted playsinline data-start="0" data-duration="{VD}" data-track-index="0"></video></div>'
+    C["tx"] = [x if len(x) == 6 else (x[0], x[1], x[2], x[3], "", "") for x in C["tx"]]
     for i, (a, b, c1, s1, c2, s2) in enumerate(C["tx"]):
-        body += f'<div class="tx" id="t{i}">' + (f'<div class="{c1}">{Wd(s1)}</div>' if s1 else "") + (f'<div class="{c2}">{Wd(s2)}</div>' if s2 else "") + "</div>"
+        body += f'<div class="tx" id="t{i}"' + (' style="top:1480px"' if c1 == "D" else "") + '>' + (f'<div class="{c1}">{Wd(s1)}</div>' if s1 else "") + (f'<div class="{c2}">{Wd(s2)}</div>' if s2 else "") + "</div>"
     body += f'''<div id="end"><div class="k">{e(C["end"][0])}<em>{e(C["end"][1])}</em></div><div class="pr">{"".join(f"<div>{e(p)}<small>{e(q)}</small></div>" for p, q in C["prix"])}</div>
 <div class="a">615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div><div class="c">Réserve ta place</div></div>'''
     js = "const TE = " + str(TE) + ", Z = " + json.dumps(C["z"]) + ", TX = " + json.dumps(C["tx"]) + ", SND = " + json.dumps(C["snd"]) + ";\n" + """
-Z.forEach(function (z, i) { tl.set("#vw", { transformOrigin: z[4] }, z[0]); tl.fromTo("#vw", { scale: z[1] }, { scale: z[2], duration: z[3], ease: i === 0 ? "power3.out" : "power2.inOut", immediateRender: false }, z[0]); if (i) cue(z[0], "whoosh-fast.wav", .18); });
+Z.forEach(function (z, i) { tl.set("#vw", { transformOrigin: z[4] }, z[0]); tl.fromTo("#vw", { scale: z[1] }, { scale: z[2], duration: z[3], ease: i === 0 ? "power3.out" : "sine.inOut", immediateRender: false }, z[0]); });
 tl.set("#vw", { scale: Z[0][1] }, 0); cue(0, "whoosh-cine.wav", .28);
 TX.forEach(function (x, i) { const p = "#t" + i, big = x[2] === "B" && !x[4]; show(p, x[0], x[1]);
   fin(p + " .w", x[0], big ? .3 : .22, { opacity: 0, scale: big ? 1.5 : 1.15, filter: big ? "blur(12px)" : "blur(0px)", y: big ? 0 : 20 }, { opacity: 1, scale: 1, filter: "blur(0px)", y: 0, stagger: .07, ease: "power3.out" });
   tl.to(p, { opacity: 0, y: -30, duration: .25, ease: "power2.in" }, x[1] - .25); tl.set(p, { opacity: 1, y: 0 }, 0);
-  cue(x[0], big ? "cut_hit_sub.wav" : "click.wav", big ? .42 : .14); if (big) cue(x[0], "bass.wav", .28); });
+  cue(x[0], x[2] === "D" ? "pop-bubble.wav" : "whoosh-fast.wav", x[2] === "D" ? .16 : .2); });
 SND.forEach(function (s) { cue(s[0], s[1], s[2]); });
 show("#end", TE, null); fin("#end", TE, .45, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(TE, "whoosh-cine.wav", .3);
 fin("#end .k", TE + .3, .5, { opacity: 0, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .3, "bass.wav", .35);

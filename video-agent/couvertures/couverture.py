@@ -21,11 +21,11 @@ C.update({
  "serv_lance": dict(fond=PH + "s_design.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "TWISTS SAMEDI ?"), ("B", "KADIO NETWORK"), ("I", "une seule appli pour réserver")], pill="Reçois l’avis de lancement"),
  "serv_codes": dict(fond=PH + "s_creative.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "5 MESSAGES, 0 RÉPONSE ?"), ("B", "KADIO NETWORK"), ("I", "la bonne personne, près de chez toi")], pill="4,6 ★ · 78 avis"),
  "barbvid": dict(fond="fond_barbvid.jpg", a="#ff7a1a", b="#ffb27a", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "LE DÉGRADÉ"), ("B", "EN 10 SECONDES"), ("I", "du zéro à la peau")], pill="Coupe 50 $"),
- "sv_locs": dict(fond="fond_sv_locs.jpg", a="#d2763a", b="#f0a36b", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "TES LOCKS"), ("B", "COIFFÉES"), ("I", "un style pour chaque jour")], pill="Entretien 65 $ / mois"),
- "sv_tresses": dict(fond="fond_sv_tresses.jpg", a="#8e5cff", b="#c9b3ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "TRESSES"), ("B", "STITCH"), ("I", "chaque ligne tracée net")], pill="Kadio Coiffure · Longueuil"),
- "sv_micro": dict(fond="fond_sv_micro.jpg", a="#c9962e", b="#f3d48a", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "MICROLOCKS"), ("B", "UNE À UNE"), ("I", "de la patience, du détail")], pill="Sur rendez-vous"),
- "sv_nattes": dict(fond="fond_sv_nattes.jpg", a="#13b5a6", b="#8ff0e6", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "NATTES"), ("B", "COLLÉES"), ("I", "serrées à la main")], pill="Dès 40 $"),
- "sv_design": dict(fond="fond_sv_design.jpg", a="#ff3d6e", b="#ffa3b8", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "NATTES DESIGN"), ("B", "ZIGZAG"), ("I", "pour lui")], pill="Dès 60 $"),
+ "sv_locs": dict(fond="fond_sv_locs.jpg", a="#d2763a", b="#f0a36b", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "DÉPART DE"), ("B", "MICROLOCS"), ("I", "sur cheveux naturels")], pill="Kadio Coiffure · Longueuil"),
+ "sv_tresses": dict(fond="fond_sv_tresses.jpg", a="#8e5cff", b="#c9b3ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "PRÉPARATION"), ("B", "POSE PERRUQUE"), ("I", "le avant, base plate")], pill="Kadio Coiffure · Longueuil"),
+ "sv_micro": dict(fond="fond_sv_micro.jpg", a="#c9962e", b="#f3d48a", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "RÉPARATION DE"), ("B", "MICROLOCS"), ("I", "racine par racine")], pill="Sur rendez-vous"),
+ "sv_nattes": dict(fond="fond_sv_nattes.jpg", a="#13b5a6", b="#8ff0e6", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "NATTES"), ("B", "COLLÉES"), ("I", "le processus, en détail")], pill="Dès 40 $"),
+ "sv_design": dict(fond="fond_sv_design.jpg", a="#ff3d6e", b="#ffa3b8", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "NATTES COLLÉES"), ("B", "ZIGZAG"), ("I", "motif tracé à la main")], pill="Dès 60 $"),
  "serv_coupe": dict(fond=PH + "s_coupe.jpg", a="#13294b", b="#9cc2ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE"), ("B", "& BARBE"), ("I", "nette & dessinée")], pill="50 $ · 60 $"),
 })
 n = sys.argv[1]; c = C[n]
