@@ -3189,6 +3189,103 @@ const B4 = M.b4[0]; [["#d1", 1], ["#d3", 3], ["#d4", 4], ["#d5", 5]].forEach(fun
 const B5 = M.b5[0]; fin("#sc5 .badge", B5 + .5, .55, { scale: 2.2, opacity: 0, rotation: -25 }, { scale: 1, opacity: 1, rotation: 0, ease: "back.out(1.8)" }); cue(B5 + .9, "cut_hit_sub.wav", .35); cue(B5 + 1.0, "sparkle.wav", .3);
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio Network, démo", css, body, js, T, ("m32", 0)))
+elif F == "kadiotv":
+    # « Kadio TV » : un animateur présente les œuvres du salon, présent sur chaque scène. Fonds colorés différents, écran TV, bandeau, cercles de démonstration.
+    import subprocess
+    KD = os.path.join(R, "..", "kadiotv"); L = json.load(open(os.path.join(KD, "lignes.json")))
+    probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
+    os.makedirs(os.path.join(D, "w"), exist_ok=True)
+    for f in ("knotless.png", "stitch.png", "swirl.png", "barrel.png", "cut1.jpg", "cut2.jpg", "cut4.jpg", "locks.mp4"):
+        src = os.path.join(KD, "src", f)
+        if f.endswith(".mp4"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", "scale=-2:1080,fps=30", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", os.path.join(D, "w", f)], check=True)
+        else: shutil.copy(src, os.path.join(D, "w", f))
+    host_vid = os.path.exists(os.path.join(KD, "vid", "h1.mp4"))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(KD, "img", "host.png"), "-vf", "chromakey=0x00FF00:0.16:0.06,despill=type=green", os.path.join(D, "host.png")], check=True)
+    # scènes : (clé, fond[3], média, position, titre, sous-titre, puce, cercle(x,y,r) en % du cadre)
+    SC = [("h0", ("#ffb070", "#ff7a3d", "#8a2a0c"), None, "", "Kadio TV", "Les œuvres du salon", "Longueuil", None),
+          ("h1", ("#5b7bff", "#1a2cff", "#071040"), "knotless.png", "50% 40%", "Knotless + boucles", "Tresses sans nœud", "Sur rendez-vous", (55, 78, 30)),
+          ("h2", ("#3fe0d0", "#13a89e", "#063c3a"), "stitch.png", "55% 50%", "Nattes collées", "Lignes nettes", "dès 40 $", (55, 45, 22)),
+          ("h3", ("#c79bff", "#8e5cff", "#2a0f5a"), "swirl.png", "50% 50%", "Motif tracé main", "Nattes design", "dès 60 $", (52, 55, 24)),
+          ("h4", ("#ffb070", "#e0601f", "#5a1e08"), "barrel.png", "50% 40%", "Barrel twists", "+ dégradé + raie", "dès 55 $", (48, 38, 26)),
+          ("h5", ("#7be08a", "#1f9e4a", "#0a3a1a"), "cut1.jpg", "50% 35%", "Coupe + contour", "Ligne au rasoir", "50 $ · 60 $ barbe", (52, 33, 16)),
+          ("h6", ("#ff8fc0", "#d6336c", "#4a0a24"), "locks.mp4", "30% 45%", "Mèches bordeaux", "Couleur sur mesure", "Sur rendez-vous", (30, 45, 22)),
+          ("h7", ("#f5d36a", "#e0a020", "#5a3a00"), None, "", "Réserve ta place", "Kadio Coiffure", "514 919-5970", None)]
+    M, vo, t = {}, [], .4
+    for k, *_ in SC:
+        shutil.copy(os.path.join(KD, "vo", k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
+        vo.append(dict(file=k + ".wav", t=round(t + .3, 2))); M[k] = (round(t, 2), round(d + .9, 2), round(t + .3, 2), round(d, 2)); t += d + .9
+    T = round(t + .6, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: CI; src: url(fonts/cormorant-garamond-latin-600-italic.woff2); font-weight: 600; font-style: italic; }
+#root { background: #1a2cff; color: #fff; font-family: ID; }
+#bg { position: absolute; inset: 0; }
+#bg:after { content: ""; position: absolute; left: -20%; right: -20%; bottom: -12%; height: 45%; background: radial-gradient(60% 50% at 50% 100%, rgba(255,255,255,.3), transparent 70%); filter: blur(30px); }
+.tv { position: absolute; left: 60px; top: 160px; width: 960px; height: 1080px; border-radius: 48px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 40px 100px rgba(0,0,0,.35); visibility: hidden; background: #111; z-index: 5; }
+.tv img, .tv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tv .live { position: absolute; left: 26px; top: 24px; padding: 10px 20px; border-radius: 999px; background: #ff2d55; font: 900 26px ID; letter-spacing: .12em; display: flex; gap: 10px; align-items: center; z-index: 3; }
+.tv .live i { width: 14px; height: 14px; border-radius: 50%; background: #fff; display: inline-block; }
+.ring { position: absolute; border-radius: 50%; border: 9px solid #fff; box-shadow: 0 0 30px rgba(255,255,255,.8), inset 0 0 30px rgba(255,255,255,.5); z-index: 4; visibility: hidden; }
+#host { position: absolute; right: -60px; top: 860px; width: 720px; z-index: 20; transform-origin: 50% 100%; }
+#host img, #host video { width: 100%; display: block; }
+.lt { position: absolute; left: 40px; top: 1300px; width: 560px; z-index: 25; visibility: hidden; }
+.lt .tag { display: inline-block; padding: 10px 18px; border-radius: 12px; background: #fff; color: var(--c); font: 900 24px ID; letter-spacing: .2em; }
+.lt .t1 { margin-top: 14px; font: 900 72px/0.98 ID; letter-spacing: -.03em; text-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.lt .t2 { font: italic 600 54px/1.1 CI; opacity: .95; }
+.lt .pr { display: inline-block; margin-top: 18px; padding: 16px 28px; border-radius: 999px; background: #fff; color: var(--c); font: 900 40px ID; box-shadow: 0 14px 40px rgba(0,0,0,.2); }
+.cap { position: absolute; left: 40px; width: 600px; top: 1700px; font: 800 44px/1.2 ID; z-index: 26; visibility: hidden; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.cap .cw { display: inline-block; margin-right: .22em; opacity: .4; }
+#title { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; z-index: 6; visibility: hidden; }
+#title .k { font: 900 150px/0.9 ID; letter-spacing: -.05em; } #title .k em { font: italic 600 160px CI; letter-spacing: 0; color: #fff3c4; }
+#title .s { margin-top: 24px; display: inline-block; padding: 16px 32px; border-radius: 999px; background: rgba(255,255,255,.22); border: 2px solid rgba(255,255,255,.5); font: 900 40px ID; letter-spacing: .14em; }
+#outro { position: absolute; left: 60px; right: 60px; top: 260px; z-index: 6; visibility: hidden; }
+#outro .card { padding: 50px 46px; border-radius: 44px; background: rgba(255,255,255,.2); border: 3px solid rgba(255,255,255,.5); backdrop-filter: blur(24px); }
+#outro .h { font: 900 96px/0.95 ID; letter-spacing: -.04em; } #outro .h em { display: block; font: italic 600 100px CI; color: #fff3c4; letter-spacing: 0; }
+#outro .l { margin-top: 26px; font: 800 44px/1.5 ID; }
+#outro .btn { display: inline-block; margin-top: 30px; padding: 26px 48px; border-radius: 999px; background: #fff; color: #b06a00; font: 900 50px ID; }
+"""
+    def media(k, f, pos):
+        if not f: return ""
+        if f.endswith(".mp4"): return f'<video id="m{k}" src="w/{f}" muted playsinline data-start="{M[k][0]}" data-duration="{M[k][1]}" data-track-index="1" style="object-position:{pos}"></video>'
+        if k == "h5": return "".join(f'<img id="m{k}{j}" src="w/{x}" style="object-position:{pos}">' for j, x in enumerate(("cut1.jpg", "cut2.jpg", "cut4.jpg")))
+        return f'<img id="m{k}" src="w/{f}" style="object-position:{pos}">'
+    body = '<div id="bg"></div>'
+    for k, col, f, pos, t1, t2, pr, ring in SC:
+        if f:
+            body += f'<div class="tv" id="tv{k}"><div class="live"><i></i>EN DIRECT</div>{media(k, f, pos)}'
+            if ring: body += f'<div class="ring" id="r{k}" style="left:{ring[0] - ring[2] / 2 * 1.0}%;top:{ring[1] - ring[2] * 960 / 1080 / 2}%;width:{ring[2]}%;height:{ring[2] * 960 / 1080}%"></div>'
+            body += "</div>"
+        if k not in ("h0", "h7"):
+            body += f'<div class="lt" id="lt{k}" style="--c:{col[2]}"><div class="tag">KADIO TV</div><div class="t1">{e(t1)}</div><div class="t2">{e(t2)}</div><div class="pr">{e(pr)}</div></div>'
+    body += '<div id="title"><div class="k">Kadio<em>TV</em></div><div class="s">LES ŒUVRES DU SALON</div></div>'
+    body += '<div id="outro"><div class="card"><div class="h">Réserve<em>ta place.</em></div><div class="l">Kadio Coiffure<br>615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div><div class="btn">Réserver</div></div></div>'
+    body += ('<div id="host"><video id="hv" src="host.webm" muted playsinline></video></div>' if host_vid else '<div id="host"><img src="host.png"></div>')
+    body += "".join(f'<div class="cap" id="c{k}">' + "".join(f'<span class="cw">{e(w)}</span>' for w in L[k].split()) + "</div>" for k, *_ in SC)
+    js = "const SC = " + json.dumps([[k, c] for k, c, *_ in SC]) + ", M = " + json.dumps(M) + ";\n" + """
+SC.forEach(function (s, i) { const k = s[0], c = s[1], m = M[k], t0 = m[0], t1 = m[0] + m[1];
+  tl.set("#bg", { background: "radial-gradient(120% 80% at 40% 25%, " + c[0] + " 0%, " + c[1] + " 45%, " + c[2] + " 100%)" }, i ? t0 : 0);
+  if (document.querySelector("#tv" + k)) { show("#tv" + k, t0, t1); fin("#tv" + k, t0, .5, { y: -80, opacity: 0, rotation: -2, scale: .94 }, { y: 0, opacity: 1, rotation: 0, scale: 1, ease: "power3.out" });
+    document.querySelectorAll("#tv" + k + " img").forEach(function (im, j, all) { const n = all.length, a = t0 + m[1] * j / n, b = t0 + m[1] * (j + 1) / n; show(im, a, b);
+      tl.fromTo(im, { scale: 1.02 }, { scale: 1.12, duration: b - a, ease: "none", immediateRender: false }, a); if (j) cue(a, "shutter.wav", .2); });
+    const r = "#r" + k; if (document.querySelector(r)) { show(r, m[2] + m[3] * .45, t1 - .2); fin(r, m[2] + m[3] * .45, .45, { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(1.6)" });
+      tl.to(r, { scale: 1.08, duration: .35, yoyo: true, repeat: 3, ease: "sine.inOut" }, m[2] + m[3] * .45 + .5); cue(m[2] + m[3] * .45, "pop-long.wav", .2); } }
+  if (document.querySelector("#lt" + k)) { show("#lt" + k, t0 + .2, t1); fin("#lt" + k + " > div", t0 + .2, .4, { opacity: 0, x: -60 }, { opacity: 1, x: 0, stagger: .1, ease: "power3.out" }); cue(t0 + .5, "pop-bubble.wav", .18); }
+  cue(t0, i ? "whoosh-fast.wav" : "whoosh-cine.wav", .22);
+  // animateur : petit saut à chaque scène, hochements pendant qu'il parle
+  if (i) tl.fromTo("#host", { y: 0 }, { keyframes: [{ y: -26, rotation: -1.5 }, { y: 0, rotation: 0 }], duration: .45, ease: "power2.out", immediateRender: false }, t0);
+  for (let x = m[2]; x < m[2] + m[3] - .3; x += .55) tl.fromTo("#host", { scale: 1 }, { keyframes: [{ scale: 1.012, rotation: (x * 7 % 2) - 1 }, { scale: 1, rotation: 0 }], duration: .5, ease: "sine.inOut", immediateRender: false }, x);
+  // sous-titres karaoké
+  const cp = "#c" + k; show(cp, m[2], t1); const ws = document.querySelectorAll(cp + " .cw");
+  ws.forEach(function (w, j) { tl.set(w, { opacity: .4 }, 0); tl.to(w, { opacity: 1, duration: .08 }, m[2] + m[3] * j / ws.length); });
+});
+fin("#host", .05, .7, { x: 700 }, { x: 0, ease: "power4.out" });
+const H0 = M.h0; show("#title", H0[0], H0[0] + H0[1]); fin("#title .k", H0[0] + .2, .6, { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(H0[0] + .2, "bass.wav", .35);
+fin("#title .s", H0[0] + .7, .45, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "back.out(2)" });
+const H7 = M.h7; show("#outro", H7[0], null); fin("#outro .card", H7[0] + .1, .55, { opacity: 0, y: 60, scale: .95 }, { opacity: 1, y: 0, scale: 1, ease: "power3.out" });
+fin("#outro .btn", H7[0] + 1.0, .45, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(H7[0] + 1.0, "pop-hard.wav", .25);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio TV", css, body, js, T, ("m31", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re
