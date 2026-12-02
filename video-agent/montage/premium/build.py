@@ -2703,6 +2703,115 @@ fin("#end .pr div", TE + .9, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stag
 fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.7, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio, vidéo du salon", css, body, js, T, C["mus"]))
+elif F == "mur":
+    # Mise en scène animée « Le mur » (Kadio Network, recrutement partenaires) : scènes générées + dialogues + cartes
+    import subprocess
+    MD = os.path.join(R, "..", "mur")
+    shutil.copytree(os.path.join(MD, "img"), os.path.join(D, "img"), dirs_exist_ok=True)
+    VO = json.load(open(os.path.join(MD, "vo", "choix.json")))  # {"l1": "l1_7.wav", ...}
+    for f in VO.values(): shutil.copy(os.path.join(MD, "vo", f), D)
+    dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(D, f)]).strip())
+    # scènes : (id, image, début, fin, zoom de, à, origine)
+    SC = [("a", "s1", 0, 3.7, 1.0, 1.1, "50% 45%"), ("b", "s2", 3.7, 7.1, 1.08, 1.0, "65% 35%"), ("c", "s3", 7.1, 10.2, 1.0, 1.14, "45% 30%"),
+          ("d0", "s1", 10.2, 11.0, 1.1, 1.12, "50% 60%"), ("d", "s4", 11.0, 14.6, 1.04, 1.12, "50% 55%"), ("e", "s5", 14.6, 17.8, 1.15, 1.0, "45% 40%"),
+          ("f", "s6", 17.8, 22.0, 1.0, 1.12, "60% 55%"), ("g", "s7", 22.0, 25.2, 1.0, 1.16, "45% 30%"), ("h", "s8", 25.2, 30.4, 1.08, 1.0, "60% 50%"),
+          ("i", "s9", 30.4, 36.2, 1.0, 1.1, "55% 55%"), ("j", "s9", 36.2, 38.6, 1.75, 1.9, "24% 30%")]
+    T = 43.6
+    L1 = .45; L2 = 3.9; L3 = 31.5; L4 = L3 + dur(VO["l3"]) + .35
+    vo = [dict(file=VO["l1"], t=L1), dict(file=VO["l2"], t=L2), dict(file=VO["l3"], t=L3), dict(file=VO["l4"], t=L4)]
+    json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    # sous-titres façon référence : courts, au centre, en majuscules
+    SUB = [(L1, L1 + dur(VO["l1"]) + .2, "Regarde… juste deux minutes."), (L2, L2 + 1.25, "Encore tes cheveux ?"), (L2 + 1.25, L2 + dur(VO["l2"]) + .25, "Ça paye pas, ça."),
+           (L3, L3 + dur(VO["l3"]) + .2, "C'est quoi, ça ?"), (L4, L4 + dur(VO["l4"]) + .4, "Ma première cliente.")]
+    NAR = [(18.3, 21.8, "23 h. Elle coiffe tout le quartier…"), (20.0, 21.8, "…gratuitement."), (22.3, 25.0, "Et si ton talent avait une adresse ?"),
+           (36.5, 38.5, "Prends ta vie en main.")]
+    # musique : émotion (614) puis espoir (32) à partir du téléphone
+    mus = os.path.join(R, "music", "mur_mus.mp3")
+    LIB = os.path.join(R, "..", "..", "bibliotheque", "musiques")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(LIB, "m614.mp3"), "-i", os.path.join(LIB, "m32.mp3"), "-filter_complex",
+                    "[0]atrim=0:23,asetpts=N/SR/TB[a];[1]atrim=0:30,asetpts=N/SR/TB[b];[a][b]acrossfade=d=2.2:c1=tri:c2=tri", "-b:a", "192k", mus], check=True)
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: CI; src: url(fonts/cormorant-garamond-latin-600-italic.woff2); font-weight: 600; font-style: italic; }
+#root { background: #000; color: #fff; font-family: ID; }
+.sc { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.sc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#sd { z-index: 3; } #sd0 { z-index: 2; }
+.cool { position: absolute; inset: 0; background: rgba(20,40,90,.0); mix-blend-mode: multiply; z-index: 20; pointer-events: none; }
+.sub { position: absolute; left: 70px; right: 70px; top: 1150px; text-align: center; font: 900 66px/1.12 ID; text-transform: uppercase; letter-spacing: -.01em;
+  text-shadow: 0 0 22px rgba(0,0,0,.75), 0 4px 14px rgba(0,0,0,.9); visibility: hidden; z-index: 30; }
+.nar { position: absolute; left: 70px; right: 70px; top: 1290px; text-align: center; font: italic 600 74px/1.1 CI; color: #f3d48a;
+  text-shadow: 0 0 26px rgba(0,0,0,.8), 0 3px 10px rgba(0,0,0,.9); visibility: hidden; z-index: 30; }
+.nar .w, .sub .w { display: inline-block; margin: 0 .12em; }
+#ui { position: absolute; left: 160px; top: 260px; width: 760px; height: 1400px; border-radius: 70px; background: #0e0c09; border: 10px solid #1f1c17; box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 0 2px #3a3326; overflow: hidden; visibility: hidden; z-index: 15; }
+#ui .top { padding: 70px 54px 28px; font: 900 30px ID; letter-spacing: .34em; color: #B8922A; }
+#ui .ttl { padding: 0 54px; font: 900 76px/1 ID; letter-spacing: -.03em; color: #f3ebdd; }
+#ui .ttl em { display: block; font: italic 600 80px/1.1 CI; color: #d9b45a; }
+#ui .row { margin: 22px 54px 0; padding: 26px 30px; border-radius: 26px; background: #1b1812; border: 2px solid #2f2a20; display: flex; align-items: center; gap: 22px; font: 700 36px ID; color: #f3ebdd; }
+#ui .row b { width: 56px; height: 56px; border-radius: 50%; background: #B8922A; color: #0e0c09; display: grid; place-items: center; font: 900 30px ID; flex: none; }
+#ui .btn { margin: 46px 54px 0; padding: 32px; border-radius: 999px; background: #B8922A; color: #0e0c09; text-align: center; font: 900 42px ID; }
+#notif { position: absolute; left: 60px; right: 60px; top: 120px; padding: 30px 34px; border-radius: 40px; background: rgba(28,26,22,.88); backdrop-filter: blur(20px);
+  display: flex; gap: 26px; align-items: center; visibility: hidden; z-index: 35; box-shadow: 0 20px 60px rgba(0,0,0,.5); border: 2px solid rgba(184,146,42,.6); }
+#notif .ic { width: 96px; height: 96px; border-radius: 24px; background: #B8922A; color: #0e0c09; display: grid; place-items: center; font: 900 54px ID; flex: none; }
+#notif .t1 { font: 700 28px ID; color: #c9bfae; letter-spacing: .02em; } #notif .t2 { font: 900 42px ID; color: #fff; margin-top: 4px; } #notif .t3 { font: 700 32px ID; color: #e6d7b3; margin-top: 2px; }
+.pill { position: absolute; left: 50%; transform: translateX(-50%); padding: 20px 44px; border-radius: 999px; background: rgba(10,9,7,.72); border: 3px solid #B8922A; font: 900 54px ID; white-space: nowrap; visibility: hidden; z-index: 30; }
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 50; background: radial-gradient(90% 60% at 50% 42%, #2a2111 0%, #0e0c09 62%, #070605 100%); }
+#end .k { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font: 900 40px ID; letter-spacing: .5em; color: #B8922A; }
+#end .h { position: absolute; left: 60px; right: 60px; top: 560px; text-align: center; font: 900 128px/0.95 ID; letter-spacing: -.045em; color: #f3ebdd; }
+#end .h em { display: block; font: italic 600 140px/1.05 CI; color: #d9b45a; letter-spacing: 0; }
+#end .tags { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font: 700 36px ID; letter-spacing: .14em; color: #c9bfae; }
+#end .c { position: absolute; left: 50%; top: 1160px; transform: translateX(-50%); padding: 32px 62px; border-radius: 999px; background: #B8922A; color: #0e0c09; font: 900 54px ID; white-space: nowrap; }
+#end .a { position: absolute; left: 0; right: 0; top: 1340px; text-align: center; font: 700 34px/1.6 ID; color: rgba(243,235,221,.75); }
+"""
+    Wd = lambda s: " ".join(f'<span class="w">{e(x)}</span>' for x in s.split())
+    body = "".join(f'<div class="sc" id="s{k}"><img src="img/{im}.png"></div>' for k, im, *_ in SC)
+    body += '<div class="cool"></div>'
+    body += """<div id="ui"><div class="top">KADIO NETWORK</div><div class="ttl">Deviens<em>partenaire</em></div>
+<div class="row"><b>1</b>Formation en 4 modules</div><div class="row"><b>2</b>Certificat avec code QR</div><div class="row"><b>3</b>Tes réservations dans l'appli</div><div class="row"><b>4</b>Paiement dans l'appli</div><div class="btn">Je postule</div></div>"""
+    body += '<div id="notif"><div class="ic">K</div><div><div class="t1">KADIO NETWORK · maintenant</div><div class="t2">Nouvelle réservation</div><div class="t3">Tresses · samedi 10 h</div></div></div>'
+    body += "".join(f'<div class="pill" id="p{i}" style="top:{1180 + i * 130}px">{e(s)}</div>' for i, s in enumerate(["Formée.", "Certifiée.", "Payée dans l'appli."]))
+    body += "".join(f'<div class="sub" id="u{i}">{Wd(s)}</div>' for i, (a, b, s) in enumerate(SUB))
+    body += "".join(f'<div class="nar" id="n{i}"' + (' style="top:1390px"' if i == 1 else "") + f'>{Wd(s)}</div>' for i, (a, b, s) in enumerate(NAR))
+    body += """<div id="end"><div class="k">KADIO NETWORK</div><div class="h">Deviens<em>partenaire.</em></div>
+<div class="tags">COIFFEUSES · COIFFEURS · BARBIERS</div><div class="c">Commente PARTENAIRE</div><div class="a">Formation · certification · réservations<br>Longueuil · kadiocoiffure.com</div></div>"""
+    TE = 38.6
+    js = "const SC = " + json.dumps(SC) + ", SUB = " + json.dumps(SUB) + ", NAR = " + json.dumps(NAR) + ", TE = " + str(TE) + ";\n" + """
+SC.forEach(function (s) { const p = "#s" + s[0]; show(p, s[2], s[3] + (s[0] === "d0" ? 1.2 : 0)); tl.set(p + " img", { transformOrigin: s[6] }, 0);
+  kb(p + " img", s[2], s[3] - s[2] + (s[0] === "d0" ? 1.2 : 0), { scale: s[4] }, { scale: s[5] }); });
+// cuts doux : petit fondu au noir sur les changements de lieu
+[[17.8, .35], [25.2, .3]].forEach(function (c) { fin("#s" + (c[0] === 17.8 ? "f" : "h"), c[0], c[1], { opacity: 0 }, { opacity: 1 }); });
+// le mur : monte en trois coups depuis la table, avec secousses
+tl.set("#sd", { clipPath: "inset(100% 0 0 0)" }, 0);
+[[11.0, 68], [11.6, 36], [12.2, 0]].forEach(function (w, i) { tl.to("#sd", { clipPath: "inset(" + w[1] + "% 0 0 0)", duration: .28, ease: "power4.out" }, w[0]);
+  tl.fromTo("#sd img", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8 }, { x: 11, y: -6 }, { x: -6, y: 4 }, { x: 0, y: 0 }], duration: .32, immediateRender: false }, w[0] + .2);
+  cue(w[0] + .18, "pierre.wav", .9 - i * .1); cue(w[0] + .18, "cut_hit_sub.wav", .35); });
+tl.fromTo(".cool", { backgroundColor: "rgba(20,40,90,0)" }, { backgroundColor: "rgba(30,55,120,.32)", duration: 1.2, immediateRender: false }, 11.0);
+tl.to(".cool", { backgroundColor: "rgba(20,40,90,0)", duration: .4 }, 17.8);
+cue(7.1, "woosh-air.wav", .2); cue(14.6, "whoosh-cine.wav", .22); cue(17.8, "woosh-air.wav", .18);
+// écran Kadio Network
+show("#ui", 23.0, 25.2); fin("#ui", 23.0, .6, { y: 900, rotation: 6, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, ease: "power4.out" }); cue(23.0, "whoosh-fast.wav", .25);
+fin("#ui .row", 23.5, .35, { opacity: 0, x: 60 }, { opacity: 1, x: 0, stagger: .22, ease: "power3.out" }); [0,1,2,3].forEach(function (i) { cue(23.5 + i * .22, "pop-bubble.wav", .14); });
+fin("#ui .btn", 24.5, .4, { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.4)" }); cue(24.5, "click.wav", .3);
+// salon : trois mots
+[0,1,2].forEach(function (i) { const t = 26.0 + i * 1.1; show("#p" + i, t, 30.2); fin("#p" + i, t, .4, { opacity: 0, y: 40, scale: .8 }, { opacity: 1, y: 0, scale: 1, ease: "back.out(2)" }); cue(t, "pop-long.wav", .2); });
+cue(25.2, "sparkle.wav", .2);
+// notification
+show("#notif", 30.9, 36.0); fin("#notif", 30.9, .55, { y: -320 }, { y: 0, ease: "back.out(1.6)" }); tl.to("#notif", { y: -320, duration: .4, ease: "power2.in" }, 35.6);
+cue(30.6, "vibre.wav", .8); cue(30.9, "notif-positive.wav", .45);
+fin("#si img", 30.6, .5, { x: 0 }, { keyframes: [{ x: -5 }, { x: 5 }, { x: -3 }, { x: 0 }], ease: "none" });
+// sous-titres et narration
+function words(p, a, b) { show(p, a, b); fin(p + " .w", a, .22, { opacity: 0, y: 16, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, stagger: .06, ease: "power3.out" }); tl.to(p, { opacity: 0, duration: .2 }, b - .2); tl.set(p, { opacity: 1 }, 0); }
+SUB.forEach(function (s, i) { words("#u" + i, s[0], s[1]); });
+NAR.forEach(function (s, i) { words("#n" + i, s[0], s[1]); });
+// carte de fin
+show("#end", TE, null); fin("#end", TE, .6, { opacity: 0 }, { opacity: 1, ease: "power2.out" }); cue(TE, "whoosh-cine.wav", .3);
+fin("#end .k", TE + .3, .5, { opacity: 0, letterSpacing: "1em" }, { opacity: 1, letterSpacing: ".5em", ease: "power3.out" });
+fin("#end .h", TE + .55, .6, { opacity: 0, scale: 1.18, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .55, "bass.wav", .4);
+fin("#end .tags", TE + 1.3, .5, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fin("#end .c", TE + 1.7, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(TE + 1.7, "pop-hard.wav", .25);
+fin("#end .a", TE + 2.2, .5, { opacity: 0 }, { opacity: 1 });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio Network, Le mur", css, body, js, T, ("mur_mus", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re
