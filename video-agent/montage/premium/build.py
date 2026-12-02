@@ -2823,8 +2823,8 @@ elif F == "mur2":
     probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
     dur = lambda k: probe(os.path.join(D, CH[k]))
     # séquence : (clé, durée, [(réplique, décalage)], sous-titres)
-    SEQ = [("v01", None, [("e1", .15), ("l1", 5.0)]), ("v02", None, [("e2", .3), ("l2", 2.7)]), ("v03", None, []), ("v04", None, [("e3", 1.3)]),
-           ("v05", None, [("n1", .25), ("e4", 4.4)]), ("v06", None, [("e5", .3), ("e6", None)]), ("form", 6.2, [("f1", .5), ("e7", None)]),
+    SEQ = [("v01", None, [("e1", .05), ("l1", 5.65)]), ("v02", None, [("e2", .3), ("l2", 2.7)]), ("v03", None, []), ("v04", None, [("e3", 1.3)]),
+           ("v05", None, [("n1", .25), ("e4", 4.4)]), ("v06", None, [("e5", .1), ("e6", None)]), ("form", 6.2, [("f1", 1.6), ("e7", None)]),
            ("cert", 4.6, [("f2", .35), ("e8", None)]), ("v09", None, [("c1", .9), ("e9", None)]), ("v10", None, [("l3", 1.1), ("e10", None), ("l4", None)]),
            ("v11", None, [])]
     TXT = {"e1": "Regarde, juste deux minutes… c'est une formation pour devenir coiffeuse partenaire.", "l1": "Encore tes cheveux ? Ça paye pas, ça.",
@@ -2840,10 +2840,14 @@ elif F == "mur2":
         for ln, off in lines:
             off = cur + .3 if off is None else off; a = round(t + off, 2); L = dur(ln)
             vo.append(dict(file=CH[ln], t=a)); cur = off + L
-            words = TXT[ln].split(); chunks = [words[i:i + 5] for i in range(0, len(words), 5)]
+            words = TXT[ln].split(); chunks, cc = [], []
+            for w_ in words:
+                cc.append(w_)
+                if len(cc) >= 5 or (w_[-1] in "?!.…," and len(cc) >= 2): chunks.append(cc); cc = []
+            if cc: chunks.append(cc)
             for j, c in enumerate(chunks):
                 s0 = a + L * j / len(chunks); s1 = a + L * (j + 1) / len(chunks) + (.25 if j == len(chunks) - 1 else 0)
-                subs.append((round(s0, 2), round(s1, 2), " ".join(c), ln[0]))
+                subs.append((round(s0, 2), round(s1, 2), " ".join(c), ln[0], k in ("form", "cert")))
         t = round(t + d, 2)
     TE = t; T = round(TE + 5.2, 2)
     json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
@@ -2897,7 +2901,7 @@ elif F == "mur2":
     body += f"""<div class="md" id="mcert"><div class="bg"></div><div class="card" style="top:330px;text-align:center"><div class="k">CERTIFICAT KADIO</div><div class="h">Coiffeuse <em>certifiée</em></div>
 <div class="qr">{qr}</div><div class="cid">KADIO-CERT-7F3A21C9</div></div></div>"""
     body += '<div id="notif"><div class="ic">K</div><div><div class="t1">KADIO NETWORK · maintenant</div><div class="t2">Nouvelle réservation</div><div class="t3">Tresses · samedi 10 h</div></div></div>'
-    body += "".join(f'<div class="sub {who[c[3]]}" id="u{i}">{Wd(c[2])}</div>' for i, c in enumerate(subs))
+    body += "".join(f'<div class="sub {who[c[3]]}" id="u{i}"' + (' style="top:1720px"' if c[4] else '') + f'>{Wd(c[2])}</div>' for i, c in enumerate(subs))
     body += f'<div class="nar" id="nar">{Wd("Prends ta vie en main.")}</div>'
     body += """<div id="end"><div class="k">KADIO NETWORK</div><div class="h">Deviens<em>partenaire.</em></div>
 <div class="tags">COIFFEUSES · COIFFEURS · BARBIERS</div><div class="c">Commente PARTENAIRE</div><div class="a">Formation · certification · réservations<br>Longueuil · kadiocoiffure.com</div></div>"""
