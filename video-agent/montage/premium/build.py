@@ -3168,7 +3168,7 @@ KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = m[0] + m[1], c = PA
   document.querySelectorAll(cp + " .cw").forEach(function (w, j) { tl.set(w, { opacity: .35 }, 0); tl.to(w, { opacity: 1, duration: .08 }, m[2] + m[3] * j / n); });
   fin(sc + " .row2, " + sc + " .big, " + sc + " .slot, " + sc + " .stars, " + sc + " .qrbox, " + sc + " .paybtn", t0 + .3, .3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: .14, ease: "back.out(1.8)" });
 });
-fin("#phone", 0, .7, { y: 1300, rotation: 8 }, { y: 0, rotation: 0, ease: "power4.out" });
+fin("#phone", .05, .7, { y: 1300, rotation: 8 }, { y: 0, rotation: 0, ease: "power4.out" });
 fin("#sc0 .badge", .6, .55, { scale: 0 }, { scale: 1, ease: "back.out(2)" }); cue(.6, "sparkle.wav", .3);
 // doigt : position relative à l'écran (phone left = 150, top = 330)
 function tap(x, y, t, s) { tl.set("#finger", { x: x - 55, y: y - 55 }, t - .45); show("#finger", t - .45, t + .45);
@@ -3176,15 +3176,15 @@ function tap(x, y, t, s) { tl.set("#finger", { x: x - 55, y: y - 55 }, t - .45);
   tl.set("#ripple", { x: x - 55, y: y - 55 }, t); show("#ripple", t, t + .5); fin("#ripple", t, .45, { scale: .5, opacity: 1 }, { scale: 2.2, opacity: 0, ease: "power2.out" }); cue(t, s || "click.wav", .35); }
 // b1 : notification puis touche la première réservation
 const B1 = M.b1[0]; fin("#sc1 .ibn", B1 + .9, .45, { y: -200, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.6)" }); cue(B1 + .9, "notif-positive.wav", .35);
-tl.to("#sc1 .ibn", { y: -200, opacity: 0, duration: .3 }, B1 + 2.6); tap(540, 330 + 420, B1 + 3.0); tl.to("#sc1 .row2:nth-of-type(1)", { scale: 1.04, duration: .15, yoyo: true, repeat: 1 }, B1 + 3.0);
+tl.to("#sc1 .ibn", { y: -200, opacity: 0, duration: .3 }, B1 + 2.6); tap(540, 330 + 340, B1 + 3.0); tl.to("#sc1 .row2:nth-of-type(1)", { scale: 1.04, duration: .15, yoyo: true, repeat: 1 }, B1 + 3.0);
 // b2 : touche « Payer le dépôt » → payé
-const B2 = M.b2[0]; tap(540, 330 + 800, B2 + 2.2); fin("#pay .paid", B2 + 2.25, .3, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(B2 + 2.3, "chime.wav", .3);
+const B2 = M.b2[0]; tap(540, 330 + 675, B2 + 2.2); fin("#pay .paid", B2 + 2.25, .3, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(B2 + 2.3, "chime.wav", .3);
 // b3 : scan du code puis paiement
 const B3 = M.b3[0]; tl.fromTo("#sc3 .scan", { y: 0 }, { y: 330, duration: .7, ease: "sine.inOut", yoyo: true, repeat: 2, immediateRender: false }, B3 + .6); cue(B3 + .7, "shutter.wav", .25);
 cue(B3 + 2.8, "notif-positive.wav", .3); tl.to("#sc3 .row2:nth-of-type(2)", { scale: 1.05, duration: .2, yoyo: true, repeat: 1 }, M.b3[2] + M.b3[3] * .7);
 // b4 : on active les jours un par un
 const B4 = M.b4[0]; [["#d1", 1], ["#d3", 3], ["#d4", 4], ["#d5", 5]].forEach(function (d, j) { const tt = B4 + 1.0 + j * .55, x = 150 + 46 + 10 + (d[1] + .5) * ((780 - 92) / 7);
-  tap(x, 330 + 440, tt, "pop-bubble.wav"); tl.set(d[0], { background: "#fff", color: "var(--acc)", borderColor: "#fff" }, tt); });
+  tap(x, 330 + 380, tt, "pop-bubble.wav"); tl.set(d[0], { background: "#fff", color: "var(--acc)", borderColor: "#fff" }, tt); });
 // b5 : badge tamponné, étoiles
 const B5 = M.b5[0]; fin("#sc5 .badge", B5 + .5, .55, { scale: 2.2, opacity: 0, rotation: -25 }, { scale: 1, opacity: 1, rotation: 0, ease: "back.out(1.8)" }); cue(B5 + .9, "cut_hit_sub.wav", .35); cue(B5 + 1.0, "sparkle.wav", .3);
 """
