@@ -91,3 +91,19 @@
 #end { background: radial-gradient(120% 80% at 50% 30%, #ff9a4d 0%, #ff6a2b 40%, #b8321a 100%); }
 #end .k { color: #fff; } #end .h { color: #fff; } #end .h em { color: #ffe7a6; } #end .tags { color: rgba(255,255,255,.9); }
 #end .c { background: #fff; color: #c2410c; box-shadow: 0 20px 60px rgba(0,0,0,.25); } #end .a { color: rgba(255,255,255,.9); }
+/* démo appli (netdemo) */
+.dm #phone { top: 330px; height: 1150px; }
+.dm .ben { top: 110px; } .dm .ben .h1 { font-size: 66px; } .dm .ben .h2 { font-size: 56px; }
+#cap { position: absolute; left: 70px; right: 70px; top: 1540px; text-align: center; font: 700 46px/1.25 ID; color: #fff; z-index: 31; text-shadow: 0 4px 20px rgba(0,0,0,.25); }
+#cap .cw { display: inline-block; margin: 0 .1em; opacity: .35; }
+#finger { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 -6px 0 rgba(0,0,0,.08); z-index: 40; visibility: hidden; left: 0; top: 0; }
+#ripple { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 6px solid #fff; z-index: 39; visibility: hidden; left: 0; top: 0; }
+.ibn { position: absolute; left: 24px; right: 24px; top: 70px; padding: 20px 22px; border-radius: 26px; background: #fff; color: #111; display: flex; gap: 16px; align-items: center; font: 800 30px ID; z-index: 6; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+.ibn i { width: 64px; height: 64px; border-radius: 16px; background: var(--acc, #1a2cff); color: #fff; display: grid; place-items: center; font: 900 32px ID; font-style: normal; flex: none; }
+.ibn small { display: block; font: 700 24px ID; color: #555; }
+.paybtn { margin-top: 40px; padding: 34px; border-radius: 999px; background: #fff; color: var(--acc, #0f8f86); text-align: center; font: 900 42px ID; position: relative; }
+.paid { position: absolute; inset: 0; border-radius: 999px; background: #1a7a3a; color: #fff; display: grid; place-items: center; font: 900 42px ID; opacity: 0; }
+.qrbox { position: relative; width: 380px; height: 380px; margin: 10px auto 20px; padding: 24px; border-radius: 34px; background: #fff; overflow: hidden; }
+.qrbox .g { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; width: 100%; height: 100%; }
+.qrbox .g i { background: #111; border-radius: 2px; } .qrbox .g i.o { background: transparent; }
+.qrbox .scan { position: absolute; left: 0; right: 0; height: 8px; top: 20px; background: var(--acc, #e0601f); box-shadow: 0 0 30px var(--acc, #e0601f); }

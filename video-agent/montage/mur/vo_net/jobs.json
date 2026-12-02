@@ -1,0 +1,50 @@
+[
+ {
+  "text": "Kadio Network, c'est l'appli qui relie les coiffeuses, les coiffeurs et les barbiers aux clients près de chez eux.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo_net/n0.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Les clients trouvent ton profil… et réservent en ligne, directement dans ton agenda.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo_net/n1.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "En réservant, ils paient un dépôt de vingt pour cent. Ils s'engagent vraiment.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo_net/n2.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Le jour du rendez-vous, tu scannes leur code, et ils paient dans l'appli. Pas d'argent comptant… et cent pour cent des pourboires sont pour toi.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo_net/n3.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Tu choisis tes jours et tes heures. C'est toi qui gères ton horaire.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo_net/n4.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Et avant de commencer, Kadio te forme et te certifie. Ton badge rassure les clients.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo_net/n5.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.05
+ }
+]

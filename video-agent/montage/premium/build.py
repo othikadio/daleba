@@ -3121,6 +3121,74 @@ fin("#end .tags", TE + 1.1, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fi
 fin("#end .a", TE + 1.8, .45, { opacity: 0 }, { opacity: 1 });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio Network, Le mur", css, body, js, T, ("mur4_mus", 0)))
+elif F == "netdemo":
+    # Aperçu : section « l'appli Kadio Network » — narrateur + texte + démonstration dans l'appli, style Verre premium coloré
+    import subprocess, random
+    MD = os.path.join(R, "..", "mur", "vo_net"); TX = json.load(open(os.path.join(MD, "textes.json")))
+    probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
+    K = ["s0", "b1", "b2", "b3", "b4", "b5"]; M, vo, t = {}, [], .3
+    for i, k in enumerate(K):
+        shutil.copy(os.path.join(MD, f"n{i}.wav"), D); d = probe(os.path.join(D, f"n{i}.wav"))
+        vo.append(dict(file=f"n{i}.wav", t=round(t + .25, 2))); M[k] = (round(t, 2), round(d + .7, 2), round(t + .25, 2), round(d, 2)); t += d + .7
+    T = round(t + .5, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    css = open(os.path.join(R, "mur_css.css")).read()
+    rnd = random.Random(5); qr = "".join('<i></i>' if (r in (0, 10) or c in (0, 10) or rnd.random() > .5) else '<i class="o"></i>' for r in range(11) for c in range(11))
+    Wd = lambda s: " ".join(f'<span class="w">{e(x)}</span>' for x in s.split())
+    S0 = '<div class="scr" id="sc0" style="display:grid;place-items:center"><div style="text-align:center"><div class="badge" style="margin:0 auto">K</div><div class="top" style="margin-top:30px;font-size:34px">KADIO NETWORK</div><div class="bigs" style="margin-top:16px">Coiffeuses · coiffeurs · barbiers</div></div></div>'
+    S1 = """<div class="scr" id="sc1"><div class="ibn"><i>K</i><div>Nouvelle réservation<small>Tresses knotless · sam. 10 h</small></div></div><div class="top">KADIO NETWORK</div><div class="tt">Mon agenda</div>
+<div class="row2"><div class="av">A</div><div>Tresses knotless<small>Sam. 10 h · 2,1 km</small></div><div class="ok">Confirmée</div></div>
+<div class="row2"><div class="av">J</div><div>Coupe + barbe<small>Dim. 14 h · 3,4 km</small></div><div class="ok">Confirmée</div></div>
+<div class="row2"><div class="av">M</div><div>Retwist locks<small>Mar. 18 h · 1,2 km</small></div><div class="ok">Confirmée</div></div></div>"""
+    S2 = """<div class="scr" id="sc2"><div class="top">CÔTÉ CLIENT</div><div class="tt">Tresses knotless<br>samedi 10 h</div>
+<div class="big">20 %</div><div class="bigs">dépôt à la réservation</div><div class="paybtn" id="pay">Payer le dépôt<div class="paid">✓ Dépôt payé</div></div></div>"""
+    S3 = f"""<div class="scr" id="sc3"><div class="top">CHECK-IN</div><div class="tt">Scanne le code</div><div class="qrbox"><div class="g">{qr}</div><div class="scan"></div></div>
+<div class="row2"><div class="av">$</div><div>Service payé dans l'appli<small>Aucun argent comptant</small></div></div>
+<div class="row2"><div class="av">♥</div><div>Pourboire<small>100 % pour toi</small></div></div></div>"""
+    S4 = """<div class="scr" id="sc4"><div class="top">DISPONIBILITÉS</div><div class="tt">Ton horaire,<br>tes règles</div>
+<div class="days"><b>L</b><b id="d1">M</b><b>M</b><b id="d3">J</b><b id="d4">V</b><b id="d5">S</b><b>D</b></div>
+<div class="slot"><span>Mardi</span><span>17 h – 21 h</span></div><div class="slot"><span>Samedi</span><span>9 h – 16 h</span></div></div>"""
+    S5 = """<div class="scr" id="sc5"><div class="top">MON PROFIL</div><div class="tt">Partenaire certifié·e</div>
+<div class="badge">K</div><div class="stars">★★★★★</div><div class="bigs" style="margin-top:14px">Formation Kadio · 4 modules<br>Certificat avec code QR</div></div>"""
+    BEN = {"s0": ("Kadio Network", "c'est quoi ?"), "b1": ("Des clients près de chez toi", "réservent en ligne"), "b2": ("Le dépôt est payé", "à la réservation"),
+           "b3": ("Payé·e dans l'appli", "100 % de tes pourboires"), "b4": ("Ton horaire,", "tes disponibilités"), "b5": ("Formé·e et certifié·e", "par Kadio")}
+    body = '<div class="dm" style="position:absolute;inset:0"><div id="appbg" style="visibility:visible"></div>'
+    body += f'<div id="phone" style="visibility:visible"><div class="notch"></div>{S0}{S1}{S2}{S3}{S4}{S5}</div>'
+    body += "".join(f'<div class="ben" id="h{k}"><div class="h1">{e(a)}</div><div class="h2">{e(b)}</div></div>' for k, (a, b) in BEN.items())
+    body += "".join(f'<div id="cap{i}" class="capx" style="position:absolute;left:70px;right:70px;top:1540px;text-align:center;font:700 46px/1.25 ID;color:#fff;z-index:31;visibility:hidden">' + " ".join(f'<span class="cw" style="display:inline-block;margin:0 .1em;opacity:.35">{e(w)}</span>' for w in tx.split()) + "</div>" for i, tx in enumerate(TX))
+    body += '<div id="ripple"></div><div id="finger"></div></div>'
+    js = "const M = " + json.dumps(M) + ", KS = " + json.dumps(K) + ";\n" + """
+const PAL = { s0: ["#3b5bff", "#1a2cff", "#05081c", "#1a2cff"], b1: ["#3b5bff", "#1a2cff", "#071040", "#1a2cff"], b2: ["#3fe0d0", "#13a89e", "#063c3a", "#0f8f86"],
+  b3: ["#ffb070", "#ff7a3d", "#7a2a10", "#e0601f"], b4: ["#c79bff", "#8e5cff", "#2a0f5a", "#7a3fff"], b5: ["#f5b942", "#d18512", "#4a2c00", "#a8650a"] };
+KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = m[0] + m[1], c = PAL[k], sc = k === "s0" ? "#sc0" : "#sc" + k[1];
+  tl.set("#appbg", { background: "radial-gradient(120% 80% at 50% 30%, " + c[0] + " 0%, " + c[1] + " 45%, " + c[2] + " 100%)" }, t0); tl.set("#phone", { "--acc": c[3] }, t0);
+  show(sc, t0, t1); fin(sc, t0, .35, { x: 220, opacity: 0 }, { x: 0, opacity: 1, ease: "power3.out" }); cue(t0, i ? "swoosh-wind.wav" : "whoosh-cine.wav", .18);
+  show("#h" + k, t0 + .1, t1); fin("#h" + k + " > div", t0 + .1, .4, { opacity: 0, y: -24 }, { opacity: 1, y: 0, stagger: .12, ease: "power3.out" });
+  // sous-titres karaoké
+  const cp = "#cap" + i; show(cp, m[2], t1); const n = document.querySelectorAll(cp + " .cw").length;
+  document.querySelectorAll(cp + " .cw").forEach(function (w, j) { tl.set(w, { opacity: .35 }, 0); tl.to(w, { opacity: 1, duration: .08 }, m[2] + m[3] * j / n); });
+  fin(sc + " .row2, " + sc + " .big, " + sc + " .slot, " + sc + " .stars, " + sc + " .qrbox, " + sc + " .paybtn", t0 + .3, .3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: .14, ease: "back.out(1.8)" });
+});
+fin("#phone", 0, .7, { y: 1300, rotation: 8 }, { y: 0, rotation: 0, ease: "power4.out" });
+fin("#sc0 .badge", .6, .55, { scale: 0 }, { scale: 1, ease: "back.out(2)" }); cue(.6, "sparkle.wav", .3);
+// doigt : position relative à l'écran (phone left = 150, top = 330)
+function tap(x, y, t, s) { tl.set("#finger", { x: x - 55, y: y - 55 }, t - .45); show("#finger", t - .45, t + .45);
+  fin("#finger", t - .45, .35, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, ease: "power2.out" }); tl.to("#finger", { scale: .82, duration: .08 }, t); tl.to("#finger", { scale: 1, duration: .12 }, t + .08);
+  tl.set("#ripple", { x: x - 55, y: y - 55 }, t); show("#ripple", t, t + .5); fin("#ripple", t, .45, { scale: .5, opacity: 1 }, { scale: 2.2, opacity: 0, ease: "power2.out" }); cue(t, s || "click.wav", .35); }
+// b1 : notification puis touche la première réservation
+const B1 = M.b1[0]; fin("#sc1 .ibn", B1 + .9, .45, { y: -200, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.6)" }); cue(B1 + .9, "notif-positive.wav", .35);
+tl.to("#sc1 .ibn", { y: -200, opacity: 0, duration: .3 }, B1 + 2.6); tap(540, 330 + 420, B1 + 3.0); tl.to("#sc1 .row2:nth-of-type(1)", { scale: 1.04, duration: .15, yoyo: true, repeat: 1 }, B1 + 3.0);
+// b2 : touche « Payer le dépôt » → payé
+const B2 = M.b2[0]; tap(540, 330 + 800, B2 + 2.2); fin("#pay .paid", B2 + 2.25, .3, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(B2 + 2.3, "chime.wav", .3);
+// b3 : scan du code puis paiement
+const B3 = M.b3[0]; tl.fromTo("#sc3 .scan", { y: 0 }, { y: 330, duration: .7, ease: "sine.inOut", yoyo: true, repeat: 2, immediateRender: false }, B3 + .6); cue(B3 + .7, "shutter.wav", .25);
+cue(B3 + 2.8, "notif-positive.wav", .3); tl.to("#sc3 .row2:nth-of-type(2)", { scale: 1.05, duration: .2, yoyo: true, repeat: 1 }, M.b3[2] + M.b3[3] * .7);
+// b4 : on active les jours un par un
+const B4 = M.b4[0]; [["#d1", 1], ["#d3", 3], ["#d4", 4], ["#d5", 5]].forEach(function (d, j) { const tt = B4 + 1.0 + j * .55, x = 150 + 46 + 10 + (d[1] + .5) * ((780 - 92) / 7);
+  tap(x, 330 + 440, tt, "pop-bubble.wav"); tl.set(d[0], { background: "#fff", color: "var(--acc)", borderColor: "#fff" }, tt); });
+// b5 : badge tamponné, étoiles
+const B5 = M.b5[0]; fin("#sc5 .badge", B5 + .5, .55, { scale: 2.2, opacity: 0, rotation: -25 }, { scale: 1, opacity: 1, rotation: 0, ease: "back.out(1.8)" }); cue(B5 + .9, "cut_hit_sub.wav", .35); cue(B5 + 1.0, "sparkle.wav", .3);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio Network, démo", css, body, js, T, ("m32", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re
