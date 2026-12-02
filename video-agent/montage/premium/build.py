@@ -2713,7 +2713,7 @@ elif F == "mur":
     dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(D, f)]).strip())
     # scènes : (id, image, début, fin, zoom de, à, origine)
     SC = [("a", "s1", 0, 3.7, 1.0, 1.1, "50% 45%"), ("b", "s2", 3.7, 7.1, 1.08, 1.0, "65% 35%"), ("c", "s3", 7.1, 10.2, 1.0, 1.14, "45% 30%"),
-          ("d0", "s1", 10.2, 11.0, 1.1, 1.12, "50% 60%"), ("d", "s4", 11.0, 14.6, 1.04, 1.12, "50% 55%"), ("e", "s5", 14.6, 17.8, 1.15, 1.0, "45% 40%"),
+          ("d", "s4", 10.2, 14.6, 1.0, 1.0, "50% 55%"), ("e", "s5", 14.6, 17.8, 1.15, 1.0, "45% 40%"),
           ("f", "s6", 17.8, 22.0, 1.0, 1.12, "60% 55%"), ("g", "s7", 22.0, 25.2, 1.0, 1.16, "45% 30%"), ("h", "s8", 25.2, 30.4, 1.08, 1.0, "60% 50%"),
           ("i", "s9", 30.4, 36.2, 1.0, 1.1, "55% 55%"), ("j", "s9", 36.2, 38.6, 1.75, 1.9, "24% 30%")]
     T = 43.6
@@ -2743,6 +2743,7 @@ elif F == "mur":
   text-shadow: 0 0 22px rgba(0,0,0,.75), 0 4px 14px rgba(0,0,0,.9); visibility: hidden; z-index: 30; }
 .nar { position: absolute; left: 70px; right: 70px; top: 1290px; text-align: center; font: italic 600 74px/1.1 CI; color: #f3d48a;
   text-shadow: 0 0 26px rgba(0,0,0,.8), 0 3px 10px rgba(0,0,0,.9); visibility: hidden; z-index: 30; }
+#n2 { top: 1700px; }
 .nar .w, .sub .w { display: inline-block; margin: 0 .12em; }
 #ui { position: absolute; left: 160px; top: 260px; width: 760px; height: 1400px; border-radius: 70px; background: #0e0c09; border: 10px solid #1f1c17; box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 0 2px #3a3326; overflow: hidden; visibility: hidden; z-index: 15; }
 #ui .top { padding: 70px 54px 28px; font: 900 30px ID; letter-spacing: .34em; color: #B8922A; }
@@ -2777,13 +2778,13 @@ elif F == "mur":
 <div class="tags">COIFFEUSES · COIFFEURS · BARBIERS</div><div class="c">Commente PARTENAIRE</div><div class="a">Formation · certification · réservations<br>Longueuil · kadiocoiffure.com</div></div>"""
     TE = 38.6
     js = "const SC = " + json.dumps(SC) + ", SUB = " + json.dumps(SUB) + ", NAR = " + json.dumps(NAR) + ", TE = " + str(TE) + ";\n" + """
-SC.forEach(function (s) { const p = "#s" + s[0]; show(p, s[2], s[3] + (s[0] === "d0" ? 1.2 : 0)); tl.set(p + " img", { transformOrigin: s[6] }, 0);
-  kb(p + " img", s[2], s[3] - s[2] + (s[0] === "d0" ? 1.2 : 0), { scale: s[4] }, { scale: s[5] }); });
+SC.forEach(function (s) { const p = "#s" + s[0]; show(p, s[2], s[3]); tl.set(p + " img", { transformOrigin: s[6] }, 0);
+  kb(p + " img", s[2], s[3] - s[2], { scale: s[4] }, { scale: s[5] }); });
 // cuts doux : petit fondu au noir sur les changements de lieu
 [[17.8, .35], [25.2, .3]].forEach(function (c) { fin("#s" + (c[0] === 17.8 ? "f" : "h"), c[0], c[1], { opacity: 0 }, { opacity: 1 }); });
 // le mur : monte en trois coups depuis la table, avec secousses
-tl.set("#sd", { clipPath: "inset(100% 0 0 0)" }, 0);
-[[11.0, 68], [11.6, 36], [12.2, 0]].forEach(function (w, i) { tl.to("#sd", { clipPath: "inset(" + w[1] + "% 0 0 0)", duration: .28, ease: "power4.out" }, w[0]);
+tl.set("#sd", { transformOrigin: "50% 60%", scale: 1.32 }, 0); tl.to("#sd", { scale: 1.12, duration: 1.4, ease: "power2.out" }, 14.6 - 4.4 + 2.6);
+[[10.3, 1.32], [11.0, 1.22], [11.7, 1.12]].forEach(function (w, i) { tl.to("#sd", { scale: w[1], duration: .22, ease: "power4.out" }, w[0]);
   tl.fromTo("#sd img", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8 }, { x: 11, y: -6 }, { x: -6, y: 4 }, { x: 0, y: 0 }], duration: .32, immediateRender: false }, w[0] + .2);
   cue(w[0] + .18, "pierre.wav", .9 - i * .1); cue(w[0] + .18, "cut_hit_sub.wav", .35); });
 tl.fromTo(".cool", { backgroundColor: "rgba(20,40,90,0)" }, { backgroundColor: "rgba(30,55,120,.32)", duration: 1.2, immediateRender: false }, 11.0);
