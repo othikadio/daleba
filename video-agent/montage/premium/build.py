@@ -3203,12 +3203,12 @@ elif F == "kadiotv":
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(KD, "img", "host.png"), "-vf", "chromakey=0x00FF00:0.16:0.06,despill=type=green", os.path.join(D, "host.png")], check=True)
     # scènes : (clé, fond[3], média, position, titre, sous-titre, puce, cercle(x,y,r) en % du cadre)
     SC = [("h0", ("#ffb070", "#ff7a3d", "#8a2a0c"), None, "", "Kadio TV", "Les œuvres du salon", "Longueuil", None),
-          ("h1", ("#5b7bff", "#1a2cff", "#071040"), "knotless.png", "50% 40%", "Knotless + boucles", "Tresses sans nœud", "Sur rendez-vous", (55, 78, 30)),
+          ("h1", ("#5b7bff", "#1a2cff", "#071040"), "knotless.png", "50% 40%", "Knotless + boucles", "Tresses sans nœud", "Sur rendez-vous", (33, 80, 26)),
           ("h2", ("#3fe0d0", "#13a89e", "#063c3a"), "stitch.png", "55% 50%", "Nattes collées", "Lignes nettes", "dès 40 $", (55, 45, 22)),
           ("h3", ("#c79bff", "#8e5cff", "#2a0f5a"), "swirl.png", "50% 50%", "Motif tracé main", "Nattes design", "dès 60 $", (52, 55, 24)),
           ("h4", ("#ffb070", "#e0601f", "#5a1e08"), "barrel.png", "50% 40%", "Barrel twists", "+ dégradé + raie", "dès 55 $", (48, 38, 26)),
           ("h5", ("#7be08a", "#1f9e4a", "#0a3a1a"), "cut1.jpg", "50% 35%", "Coupe + contour", "Ligne au rasoir", "50 $ · 60 $ barbe", (52, 33, 16)),
-          ("h6", ("#ff8fc0", "#d6336c", "#4a0a24"), "locks.mp4", "30% 45%", "Mèches bordeaux", "Couleur sur mesure", "Sur rendez-vous", (30, 45, 22)),
+          ("h6", ("#ff8fc0", "#d6336c", "#4a0a24"), "locks.mp4", "30% 45%", "Mèches bordeaux", "Couleur sur mesure", "Sur rendez-vous", (66, 42, 24)),
           ("h7", ("#f5d36a", "#e0a020", "#5a3a00"), None, "", "Réserve ta place", "Kadio Coiffure", "514 919-5970", None)]
     M, vo, t = {}, [], .4
     for k, *_ in SC:
@@ -3222,19 +3222,19 @@ elif F == "kadiotv":
 #root { background: #1a2cff; color: #fff; font-family: ID; }
 #bg { position: absolute; inset: 0; }
 #bg:after { content: ""; position: absolute; left: -20%; right: -20%; bottom: -12%; height: 45%; background: radial-gradient(60% 50% at 50% 100%, rgba(255,255,255,.3), transparent 70%); filter: blur(30px); }
-.tv { position: absolute; left: 60px; top: 160px; width: 960px; height: 1080px; border-radius: 48px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 40px 100px rgba(0,0,0,.35); visibility: hidden; background: #111; z-index: 5; }
+.tv { position: absolute; left: 60px; top: 140px; width: 960px; height: 1040px; border-radius: 48px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 40px 100px rgba(0,0,0,.35); visibility: hidden; background: #111; z-index: 5; }
 .tv img, .tv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tv .live { position: absolute; left: 26px; top: 24px; padding: 10px 20px; border-radius: 999px; background: #ff2d55; font: 900 26px ID; letter-spacing: .12em; display: flex; gap: 10px; align-items: center; z-index: 3; }
 .tv .live i { width: 14px; height: 14px; border-radius: 50%; background: #fff; display: inline-block; }
 .ring { position: absolute; border-radius: 50%; border: 9px solid #fff; box-shadow: 0 0 30px rgba(255,255,255,.8), inset 0 0 30px rgba(255,255,255,.5); z-index: 4; visibility: hidden; }
-#host { position: absolute; right: -60px; top: 860px; width: 720px; z-index: 20; transform-origin: 50% 100%; }
+#host { position: absolute; right: -70px; top: 1040px; width: 640px; z-index: 20; transform-origin: 50% 100%; }
 #host img, #host video { width: 100%; display: block; }
-.lt { position: absolute; left: 40px; top: 1300px; width: 560px; z-index: 25; visibility: hidden; }
+.lt { position: absolute; left: 40px; top: 1250px; width: 500px; z-index: 25; visibility: hidden; }
 .lt .tag { display: inline-block; padding: 10px 18px; border-radius: 12px; background: #fff; color: var(--c); font: 900 24px ID; letter-spacing: .2em; }
 .lt .t1 { margin-top: 14px; font: 900 72px/0.98 ID; letter-spacing: -.03em; text-shadow: 0 6px 24px rgba(0,0,0,.25); }
 .lt .t2 { font: italic 600 54px/1.1 CI; opacity: .95; }
 .lt .pr { display: inline-block; margin-top: 18px; padding: 16px 28px; border-radius: 999px; background: #fff; color: var(--c); font: 900 40px ID; box-shadow: 0 14px 40px rgba(0,0,0,.2); }
-.cap { position: absolute; left: 40px; width: 600px; top: 1700px; font: 800 44px/1.2 ID; z-index: 26; visibility: hidden; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.cap { position: absolute; left: 40px; width: 470px; top: 1660px; font: 800 42px/1.2 ID; z-index: 26; visibility: hidden; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
 .cap .cw { display: inline-block; margin-right: .22em; opacity: .4; }
 #title { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; z-index: 6; visibility: hidden; }
 #title .k { font: 900 150px/0.9 ID; letter-spacing: -.05em; } #title .k em { font: italic 600 160px CI; letter-spacing: 0; color: #fff3c4; }
