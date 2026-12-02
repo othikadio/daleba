@@ -67,3 +67,27 @@
 .days { gap: 12px; } .days b { font-size: 34px; border-radius: 22px; } .slot { font-size: 38px; padding: 24px 28px; margin-top: 20px; }
 .badge { width: 300px; height: 300px; font-size: 150px; } .stars { font-size: 56px; }
 .ben { top: 1530px; } .ben .h1 { font-size: 70px; } .ben .h2 { font-size: 60px; }
+/* v5 : style « Verre premium » — fonds colorés différents, téléphone et cartes en verre */
+#appbg { background: radial-gradient(120% 80% at 50% 30%, #3b5bff 0%, #1a2cff 45%, #05081c 100%); }
+#appbg:after { content: ""; position: absolute; left: -20%; right: -20%; bottom: -10%; height: 45%; background: radial-gradient(60% 50% at 50% 100%, rgba(255,255,255,.28), transparent 70%); filter: blur(30px); }
+#phone { background: rgba(255,255,255,.12); backdrop-filter: blur(30px); border: 3px solid rgba(255,255,255,.35); box-shadow: 0 50px 140px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.15); }
+#phone .notch { background: rgba(0,0,0,.55); }
+.scr { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02)); }
+.scr .top { color: rgba(255,255,255,.85); } .scr .tt { color: #fff; }
+.row2 { background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.28); color: #fff; backdrop-filter: blur(20px); }
+.row2 small { color: rgba(255,255,255,.75); }
+.row2 .av { background: #fff; color: var(--acc, #1a2cff); }
+.row2 .ok { background: #fff; color: #1a7a3a; }
+.big { color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.25); } .bigs { color: rgba(255,255,255,.88); }
+.days b { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); color: rgba(255,255,255,.8); }
+.days b.on { background: #fff; color: var(--acc, #1a2cff); border-color: #fff; }
+.slot { background: rgba(255,255,255,.16); color: #fff; }
+.badge { background: radial-gradient(circle at 35% 30%, #fff, #ffe7a6 55%, #e8b04a); color: #6b4a00; box-shadow: 0 0 80px rgba(255,255,255,.45); }
+.stars { color: #fff; }
+.ben .h1 { color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.25); } .ben .h2 { color: #fff; opacity: .92; }
+#q { color: #fff; } #q em { color: #ffe7a6; }
+#notif { background: rgba(255,255,255,.2); backdrop-filter: blur(24px); border: 2px solid rgba(255,255,255,.45); }
+#notif .ic { background: #fff; color: #1a2cff; } #notif .t1 { color: rgba(255,255,255,.85); } #notif .t3 { color: #fff; }
+#end { background: radial-gradient(120% 80% at 50% 30%, #ff9a4d 0%, #ff6a2b 40%, #b8321a 100%); }
+#end .k { color: #fff; } #end .h { color: #fff; } #end .h em { color: #ffe7a6; } #end .tags { color: rgba(255,255,255,.9); }
+#end .c { background: #fff; color: #c2410c; box-shadow: 0 20px 60px rgba(0,0,0,.25); } #end .a { color: rgba(255,255,255,.9); }

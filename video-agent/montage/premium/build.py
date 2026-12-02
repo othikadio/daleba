@@ -3101,6 +3101,11 @@ function scr(k, sc, bg) { const t0 = M[k][0], t1 = t0 + M[k][1]; if (bg) { show(
   fin(sc + " .row2, " + sc + " .big, " + sc + " .days b, " + sc + " .slot, " + sc + " .badge, " + sc + " .stars", t0 + .25, .25, { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: .1, ease: "back.out(1.8)" });
   show("#h" + k, t0 + .15, t1); fin("#h" + k + " > div", t0 + .15, .35, { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .12, ease: "power3.out" });
   cue(t0, "swoosh-wind.wav", .14); cue(t0 + .3, "pop-bubble.wav", .18); cue(t0 + .5, "pop-bubble.wav", .14); }
+const PAL = { q: ["#3b5bff", "#1a2cff", "#05081c", "#1a2cff"], b1: ["#3b5bff", "#1a2cff", "#071040", "#1a2cff"], b2: ["#3fe0d0", "#13a89e", "#063c3a", "#0f8f86"],
+  b3: ["#ffb070", "#ff7a3d", "#7a2a10", "#e0601f"], b4: ["#c79bff", "#8e5cff", "#2a0f5a", "#7a3fff"], b5: ["#f5b942", "#d18512", "#4a2c00", "#a8650a"] };
+function pal(k, t) { const c = PAL[k]; tl.set("#appbg", { background: "radial-gradient(120% 80% at 50% 30%, " + c[0] + " 0%, " + c[1] + " 45%, " + c[2] + " 100%)" }, t);
+  tl.set("#phone", { "--acc": c[3] }, t); }
+pal("q", 0); pal("q", M.q[0]); pal("b1", M.app0[0]); pal("b2", M.b2[0]); pal("b3", M.b3[0]); pal("b4", M.b4[0]); pal("b5", M.b5[0]);
 show("#appbg", A0, M.w08[0]); scr("b1", "#sc1", false); tl.set("#phone", { scale: 1, opacity: 1 }, A0 + .01); scr("b2", "#sc2", true); scr("b3", "#sc3", true); scr("b4", "#sc4", true); scr("b5", "#sc5", true);
 // enchaîner b3 → b4 → b5 sans couper le téléphone
 cue(M.b3[0] + .6, "notif-positive.wav", .25);
