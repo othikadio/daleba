@@ -34,3 +34,36 @@
 #end .a { position: absolute; left: 0; right: 0; top: 1340px; text-align: center; font: 700 34px/1.6 ID; color: rgba(243,235,221,.75); }
 #kn { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 900 54px ID; letter-spacing: .42em; color: #d9b45a; text-shadow: 0 0 30px rgba(0,0,0,.8); visibility: hidden; z-index: 30; }
 .clip { transform-origin: 50% 45%; }
+#phone { position: absolute; left: 50%; top: 250px; width: 620px; height: 1240px; margin-left: -310px; border-radius: 80px; background: #0b0a08; border: 14px solid #1d1a15; box-shadow: 0 50px 140px rgba(0,0,0,.75), 0 0 0 3px #4a3f2a, 0 0 120px rgba(184,146,42,.25); overflow: hidden; visibility: hidden; z-index: 20; }
+#phone .notch { position: absolute; left: 50%; top: 16px; width: 170px; height: 36px; margin-left: -85px; border-radius: 20px; background: #000; z-index: 5; }
+.scr { position: absolute; inset: 0; padding: 90px 36px 36px; visibility: hidden; background: linear-gradient(180deg, #15120d, #0b0a08); }
+.scr .top { font: 900 22px ID; letter-spacing: .3em; color: #B8922A; }
+.scr .tt { font: 900 50px/1.05 ID; color: #f3ebdd; margin: 14px 0 22px; letter-spacing: -.02em; }
+.row2 { display: flex; align-items: center; gap: 18px; padding: 20px; border-radius: 24px; background: #1c1913; border: 2px solid #2f2a20; margin-bottom: 14px; font: 700 28px/1.2 ID; color: #f3ebdd; }
+.row2 .av { width: 64px; height: 64px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #d9b45a, #8a6a1a); display: grid; place-items: center; font: 900 28px ID; color: #0e0c09; }
+.row2 small { display: block; font: 700 22px ID; color: #a99d88; margin-top: 4px; }
+.row2 .ok { margin-left: auto; padding: 8px 16px; border-radius: 999px; background: #2e5d3a; color: #c8f5d2; font: 900 22px ID; white-space: nowrap; }
+.big { text-align: center; font: 900 120px/1 ID; color: #d9b45a; margin: 30px 0 6px; letter-spacing: -.04em; } .bigs { text-align: center; font: 700 30px ID; color: #c9bfae; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 10px; }
+.days b { aspect-ratio: 1; border-radius: 18px; background: #1c1913; border: 2px solid #2f2a20; display: grid; place-items: center; font: 900 26px ID; color: #a99d88; }
+.days b.on { background: #B8922A; color: #0e0c09; border-color: #B8922A; }
+.slot { margin-top: 16px; padding: 18px 22px; border-radius: 20px; background: #1c1913; font: 700 28px ID; color: #f3ebdd; display: flex; justify-content: space-between; }
+.badge { width: 220px; height: 220px; margin: 30px auto 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d48a, #B8922A 60%, #7a5a12); display: grid; place-items: center; font: 900 110px ID; color: #0e0c09; box-shadow: 0 0 60px rgba(217,180,90,.4); }
+.stars { text-align: center; font: 900 40px ID; color: #d9b45a; letter-spacing: .1em; }
+.ben { position: absolute; left: 50px; right: 50px; top: 1540px; text-align: center; visibility: hidden; z-index: 30; }
+.ben .h1 { font: 900 64px/1.05 ID; color: #fff; letter-spacing: -.02em; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
+.ben .h2 { font: italic 600 54px/1.1 CI; color: #d9b45a; margin-top: 8px; }
+#appbg { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #2a2111 0%, #0e0c09 62%, #070605 100%); visibility: hidden; z-index: 15; }
+#q { position: absolute; left: 60px; right: 60px; top: 700px; text-align: center; font: 900 92px/1.02 ID; letter-spacing: -.03em; color: #f3ebdd; visibility: hidden; z-index: 32; }
+#q em { display: block; font: italic 600 100px/1.05 CI; color: #d9b45a; }
+#q .w { display: inline-block; margin: 0 .1em; }
+/* v4 : téléphone plus grand et lisible */
+#phone { width: 780px; height: 1340px; margin-left: -390px; top: 150px; border-radius: 96px; }
+.scr { padding: 120px 46px 40px; }
+.scr .top { font-size: 28px; } .scr .tt { font-size: 66px; margin: 16px 0 28px; }
+.row2 { padding: 26px 24px; font-size: 36px; gap: 22px; margin-bottom: 18px; border-radius: 28px; }
+.row2 .av { width: 82px; height: 82px; font-size: 36px; } .row2 small { font-size: 28px; } .row2 .ok { font-size: 26px; padding: 10px 18px; }
+.big { font-size: 170px; margin-top: 40px; } .bigs { font-size: 40px; }
+.days { gap: 12px; } .days b { font-size: 34px; border-radius: 22px; } .slot { font-size: 38px; padding: 24px 28px; margin-top: 20px; }
+.badge { width: 300px; height: 300px; font-size: 150px; } .stars { font-size: 56px; }
+.ben { top: 1530px; } .ben .h1 { font-size: 70px; } .ben .h2 { font-size: 60px; }

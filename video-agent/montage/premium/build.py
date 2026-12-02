@@ -3017,6 +3017,105 @@ fin("#end .tags", TE + 1.3, .5, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fi
 fin("#end .a", TE + 2.2, .5, { opacity: 0 }, { opacity: 1 });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio Network, Le mur", css, body, js, T, ("mur3_mus", 0)))
+elif F == "mur4":
+    # « Le mur » v4 : problèmes rapides → l'appli Kadio Network présentée comme LA solution → résultats. Dialogues natifs accélérés (×1,15, lèvres gardées).
+    import subprocess
+    MD = os.path.join(R, "..", "mur"); SP = 1.15
+    SEQ = [("w01", 0, 2.45, [(0, 2.3, "Regarde, juste deux minutes…", "elle")]),
+           ("w02", 0, 4.75, [(.1, 2.6, "Encore tes cheveux ?", "lui"), (2.7, 4.7, "Ça paye pas, ça.", "lui")]),
+           ("w03", 0, 5.0, [(.1, 2.7, "Soixante pour cent pour moi.", "boss"), (2.8, 4.8, "Comme d'hab.", "boss")]),
+           ("w05", 0, 4.9, [(0, 2.6, "« Désolée, j'annule. »", "elle"), (2.6, 4.8, "Encore ?!", "elle")]),
+           ("v03", .4, 3.6, []), ("q", 0, 2.3, []),
+           ("app0", 0, 1.6, []), ("b1", 0, 2.6, []),
+           ("w08", 0, 5.0, [(0, 4.8, "Le dépôt est payé à la réservation ?", "elle")]), ("b2", 0, 2.6, []),
+           ("w07", 0, 5.0, [(.1, 1.8, "Mes clients ?", "lui"), (1.8, 3.4, "Mon horaire ?", "lui"), (3.4, 4.9, "Pour vrai ?", "lui")]), ("b3", 0, 2.6, []), ("b4", 0, 2.4, []), ("b5", 0, 2.4, []),
+           ("w09", .7, 5.0, [(.3, 2.3, "Et voilà, champion.", "lui"), (2.3, 4.2, "C'est réglé dans l'appli.", "lui")]),
+           ("w10", 0, 3.5, [(0, 3.2, "Pile à l'heure, comme prévu !", "cli")]),
+           ("w11", 0, 8.0, [(.2, 3.3, "C'est quoi, ça ?", "lui"), (3.7, 6.9, "Ma première cliente.", "elle"), (7.0, 8.0, "Montre-moi ça.", "lui")]),
+           ("v11", .3, 4.3, [])]
+    t, clips, vo, subs, M = 0.0, [], [], [], {}
+    for k, a, b, ss in SEQ:
+        sp = SP if k[0] == "w" else 1.0; d = round((b - a) / sp, 2); M[k] = (round(t, 2), d)
+        if k[0] in "wv":
+            src = os.path.join(MD, "vid", k + ".mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(b - a), "-i", src, "-an", "-vf", f"setpts=PTS/{sp},fps=30", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-pix_fmt", "yuv420p", os.path.join(D, k + ".mp4")], check=True)
+            clips.append((k, round(t, 2), d))
+            if k[0] == "w":
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(b - a), "-i", src, "-vn", "-ac", "1", "-ar", "48000",
+                                "-af", f"atempo={sp},afade=t=in:d=0.03,afade=t=out:st={d - .1:.2f}:d=0.1", os.path.join(D, k + ".wav")], check=True)
+                vo.append(dict(file=k + ".wav", t=round(t, 2)))
+        for s0, s1, tx, who in ss: subs.append((round(t + s0 / sp, 2), round(t + s1 / sp, 2), tx, who))
+        t += d
+    TE = round(t, 2); T = round(TE + 4.6, 2)
+    json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    mus = os.path.join(R, "music", "mur4_mus.mp3"); LIB = os.path.join(R, "..", "..", "bibliotheque", "musiques")
+    sw = M["q"][0]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(LIB, "m614.mp3"), "-i", os.path.join(LIB, "m32.mp3"), "-filter_complex",
+                    f"[0]atrim=0:{sw + 1.2:.2f},asetpts=N/SR/TB[a];[1]atrim=0:{T - sw + 3:.2f},asetpts=N/SR/TB[b];[a][b]acrossfade=d=1.5:c1=tri:c2=tri", "-b:a", "192k", mus], check=True)
+    css = open(os.path.join(R, "mur_css.css")).read()
+    Wd = lambda s: " ".join(f'<span class="w">{e(x)}</span>' for x in s.split())
+    body = "".join(f'<video id="{k}" class="clip" src="{k}.mp4" muted playsinline data-start="{s}" data-duration="{d}" data-track-index="{i % 2}"></video>' for i, (k, s, d) in enumerate(clips))
+    body += '<div id="appbg"></div>'
+    body += f'<div id="q">{Wd("Et si l’appli")}<em>{Wd("faisait tomber le mur ?")}</em></div>'
+    S1 = """<div class="scr" id="sc1"><div class="top">KADIO NETWORK</div><div class="tt">Réservations</div>
+<div class="row2"><div class="av">A</div><div>Tresses knotless<small>Sam. 10 h · 2,1 km</small></div><div class="ok">Confirmée</div></div>
+<div class="row2"><div class="av">J</div><div>Coupe + barbe<small>Dim. 14 h · 3,4 km</small></div><div class="ok">Confirmée</div></div>
+<div class="row2"><div class="av">M</div><div>Retwist locks<small>Mar. 18 h · 1,2 km</small></div><div class="ok">Confirmée</div></div></div>"""
+    S2 = """<div class="scr" id="sc2"><div class="top">RÉSERVATION</div><div class="tt">Tresses knotless<br>samedi 10 h</div>
+<div class="big">20 %</div><div class="bigs">dépôt payé à la réservation</div>
+<div class="row2" style="margin-top:34px"><div class="av">✓</div><div>Dépôt reçu<small>Annulation : au moins 24 h avant</small></div></div></div>"""
+    S3 = """<div class="scr" id="sc3"><div class="top">PORTEFEUILLE</div><div class="tt">Paiement reçu</div>
+<div class="row2"><div class="av">$</div><div>Service payé dans l'appli<small>Aucun argent comptant</small></div></div>
+<div class="row2"><div class="av">♥</div><div>Pourboire<small>100 % pour toi</small></div></div>
+<div class="row2"><div class="av">↗</div><div>Virement vers ton compte<small>Depuis ton portefeuille</small></div></div></div>"""
+    S4 = """<div class="scr" id="sc4"><div class="top">DISPONIBILITÉS</div><div class="tt">Ton horaire,<br>tes règles</div>
+<div class="days"><b>L</b><b class="on">M</b><b>M</b><b class="on">J</b><b class="on">V</b><b class="on">S</b><b>D</b></div>
+<div class="slot"><span>Mardi</span><span>17 h – 21 h</span></div><div class="slot"><span>Samedi</span><span>9 h – 16 h</span></div></div>"""
+    S5 = """<div class="scr" id="sc5"><div class="top">MON PROFIL</div><div class="tt">Partenaire certifié·e</div>
+<div class="badge">K</div><div class="stars">★★★★★</div><div class="bigs" style="margin-top:14px">Formation Kadio · 4 modules<br>Certificat avec code QR</div></div>"""
+    body += f'<div id="phone"><div class="notch"></div><div class="scr" id="sc0" style="display:grid;place-items:center"><div style="text-align:center"><div class="badge" style="margin:0 auto">K</div><div class="top" style="margin-top:30px;font-size:30px">KADIO NETWORK</div></div></div>{S1}{S2}{S3}{S4}{S5}</div>'
+    BEN = {"b1": ("Des clients près de chez toi", "réservent en ligne"), "b2": ("Le dépôt est payé", "à la réservation"),
+           "b3": ("Payé·e dans l'appli", "100 % de tes pourboires"), "b4": ("Ton horaire,", "tes disponibilités"), "b5": ("Formé·e et certifié·e", "par Kadio")}
+    body += "".join(f'<div class="ben" id="h{k}"><div class="h1">{e(a)}</div><div class="h2">{e(b)}</div></div>' for k, (a, b) in BEN.items())
+    body += '<div id="notif"><div class="ic">K</div><div><div class="t1">KADIO NETWORK · maintenant</div><div class="t2">Nouvelle réservation</div><div class="t3">Tresses · samedi 10 h · dépôt payé</div></div></div>'
+    body += "".join(f'<div class="sub {c[3]}" id="u{i}">{Wd(c[2])}</div>' for i, c in enumerate(subs))
+    body += f'<div class="nar" id="nar">{Wd("Prends ta vie en main.")}</div>'
+    body += """<div id="end"><div class="k">KADIO NETWORK</div><div class="h">Deviens<em>partenaire.</em></div>
+<div class="tags">COIFFEUSES · COIFFEURS · BARBIERS</div><div class="c">Commente PARTENAIRE</div><div class="a">Réservations · dépôt · paiement dans l'appli<br>Formation et certification Kadio</div></div>"""
+    js = "const SUBS = " + json.dumps(subs) + ", M = " + json.dumps(M) + ", TE = " + str(TE) + ";\n" + """
+SUBS.forEach(function (s, i) { const p = "#u" + i; show(p, s[0], s[1]); fin(p + " .w", s[0], .12, { opacity: 0, y: 10, scale: 1.08 }, { opacity: 1, y: 0, scale: 1, stagger: .03, ease: "power3.out" }); });
+Object.keys(M).forEach(function (k) { if (k[0] === "w" || k[0] === "v") tl.fromTo("#" + k, { scale: 1.0 }, { scale: 1.06, duration: M[k][1], ease: "none", immediateRender: false }, M[k][0]); });
+const W3 = M.v03[0]; [.1, 1.0, 2.0].forEach(function (o, i) { cue(W3 + o, "pierre.wav", .9 - i * .1);
+  tl.fromTo("#v03", { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 7 }, { x: 9, y: -5 }, { x: 0, y: 0 }], duration: .25, immediateRender: false }, W3 + o + .05); });
+cue(W3 + .1, "cut_hit_sub.wav", .35);
+[M.w03[0], M.w05[0]].forEach(function (c) { cue(c, "woosh-air.wav", .12); });
+// question
+const Q0 = M.q[0]; show("#appbg", Q0, M.w08[0]); show("#q", Q0, Q0 + M.q[1]);
+fin("#q .w", Q0 + .1, .3, { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", stagger: .07, ease: "power3.out" }); cue(Q0, "whoosh-cine.wav", .3); cue(Q0 + .4, "bass.wav", .3);
+// téléphone et écrans
+function phoneOn(t0, t1) { show("#phone", t0, t1); }
+const A0 = M.app0[0]; phoneOn(A0, M.w08[0]); fin("#phone", A0, .55, { y: 1200, rotation: 8 }, { y: 0, rotation: 0, ease: "power4.out" }); cue(A0, "whoosh-fast.wav", .3);
+show("#sc0", A0, A0 + M.app0[1]); fin("#sc0 .badge", A0 + .4, .5, { scale: 0 }, { scale: 1, ease: "back.out(2)" }); cue(A0 + .4, "sparkle.wav", .3);
+function scr(k, sc, bg) { const t0 = M[k][0], t1 = t0 + M[k][1]; if (bg) { show("#appbg", t0, t1); phoneOn(t0, t1); fin("#phone", t0, .35, { scale: .9, opacity: 0 }, { scale: 1, opacity: 1, ease: "power3.out" }); }
+  show(sc, t0, t1); fin(sc, t0, .3, { x: 200, opacity: 0 }, { x: 0, opacity: 1, ease: "power3.out" });
+  fin(sc + " .row2, " + sc + " .big, " + sc + " .days b, " + sc + " .slot, " + sc + " .badge, " + sc + " .stars", t0 + .25, .25, { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: .1, ease: "back.out(1.8)" });
+  show("#h" + k, t0 + .15, t1); fin("#h" + k + " > div", t0 + .15, .35, { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .12, ease: "power3.out" });
+  cue(t0, "swoosh-wind.wav", .14); cue(t0 + .3, "pop-bubble.wav", .18); cue(t0 + .5, "pop-bubble.wav", .14); }
+show("#appbg", A0, M.w08[0]); scr("b1", "#sc1", false); tl.set("#phone", { scale: 1, opacity: 1 }, A0 + .01); scr("b2", "#sc2", true); scr("b3", "#sc3", true); scr("b4", "#sc4", true); scr("b5", "#sc5", true);
+// enchaîner b3 → b4 → b5 sans couper le téléphone
+cue(M.b3[0] + .6, "notif-positive.wav", .25);
+// notification au retour dans la cuisine
+const N0 = M.w11[0]; cue(N0, "vibre.wav", .6); show("#notif", N0 + .05, N0 + 2.6); fin("#notif", N0 + .05, .45, { y: -320 }, { y: 0, ease: "back.out(1.6)" }); tl.to("#notif", { y: -320, duration: .3, ease: "power2.in" }, N0 + 2.3); cue(N0 + .1, "notif-positive.wav", .35);
+[M.w09[0], M.w10[0]].forEach(function (c) { cue(c, "woosh-air.wav", .12); });
+const X0 = M.v11[0]; cue(X0 + .1, "pierre.wav", .7); cue(X0 + .8, "sparkle.wav", .35); cue(X0 + .8, "swoosh-wind.wav", .25);
+show("#nar", X0 + 1.8, TE); fin("#nar .w", X0 + 1.8, .3, { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", stagger: .1, ease: "power3.out" });
+show("#end", TE, null); fin("#end", TE, .5, { opacity: 0 }, { opacity: 1, ease: "power2.out" }); cue(TE, "whoosh-cine.wav", .3);
+fin("#end .k", TE + .25, .45, { opacity: 0, letterSpacing: "1em" }, { opacity: 1, letterSpacing: ".5em", ease: "power3.out" });
+fin("#end .h", TE + .45, .55, { opacity: 0, scale: 1.18, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .45, "bass.wav", .4);
+fin("#end .tags", TE + 1.1, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fin("#end .c", TE + 1.4, .45, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(TE + 1.4, "pop-hard.wav", .25);
+fin("#end .a", TE + 1.8, .45, { opacity: 0 }, { opacity: 1 });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio Network, Le mur", css, body, js, T, ("mur4_mus", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re
