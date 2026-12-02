@@ -1,0 +1,66 @@
+[
+ {
+  "text": "Bonsoir tout le monde ! Bienvenue chez Kadio Coiffure, à Longueuil !",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h0.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Regardez ces knotless : légères, bien nettes… avec des boucles au bout !",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h1.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Ici, des nattes collées : des lignes parfaites, du front jusqu'à la nuque.",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h2.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Et ça ? Un motif tracé à la main. Ça, c'est de l'art !",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h3.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Pour les gars : des barrel twists, un dégradé, et une raie dessinée.",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h4.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Regardez ce contour… net, droit, au millimètre près !",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h5.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Et ces mèches bordeaux ? Une couleur qui fait tourner les têtes !",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h6.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Kadio Coiffure, à Longueuil. Réservez votre place dès maintenant !",
+  "out": "/home/user/daleba/video-agent/montage/kadiotv/vo/h7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ }
+]
