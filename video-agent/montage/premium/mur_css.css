@@ -1,0 +1,36 @@
+
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: CI; src: url(fonts/cormorant-garamond-latin-600-italic.woff2); font-weight: 600; font-style: italic; }
+#root { background: #000; color: #fff; font-family: ID; }
+.clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sub { position: absolute; left: 70px; right: 70px; top: 1330px; text-align: center; font: 900 60px/1.15 ID; text-transform: uppercase;
+  text-shadow: 0 0 22px rgba(0,0,0,.8), 0 4px 14px rgba(0,0,0,.95); visibility: hidden; z-index: 30; }
+.sub.lui, .sub.boss { color: #cfe3ff; } .sub.cli { color: #ffe3a3; }
+.sub .w { display: inline-block; margin: 0 .12em; }
+.md { position: absolute; inset: 0; visibility: hidden; z-index: 10; overflow: hidden; }
+.md .bg { position: absolute; inset: -40px; background: url(bg_salon.png) center/cover; filter: blur(18px) brightness(.45); }
+.card { position: absolute; left: 110px; right: 110px; border-radius: 40px; background: rgba(14,12,9,.9); border: 3px solid #B8922A; padding: 44px 48px; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+.card .k { font: 900 28px ID; letter-spacing: .34em; color: #B8922A; }
+.card .h { font: 900 72px/1 ID; letter-spacing: -.03em; color: #f3ebdd; margin-top: 14px; } .card .h em { font: italic 600 76px CI; color: #d9b45a; }
+.mod { display: flex; align-items: center; gap: 22px; margin-top: 22px; padding: 22px 26px; border-radius: 22px; background: #1b1812; font: 700 38px ID; color: #f3ebdd; }
+.mod b { width: 54px; height: 54px; border-radius: 50%; background: #B8922A; color: #0e0c09; display: grid; place-items: center; font: 900 30px ID; flex: none; }
+.quiz { margin-top: 30px; font: 900 120px/1 ID; color: #d9b45a; text-align: center; } .quiz small { display: block; font: 700 32px ID; color: #c9bfae; margin-top: 6px; }
+.qr { width: 260px; height: 260px; margin: 34px auto 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.qr i { background: #f3ebdd; border-radius: 3px; } .qr i.o { background: transparent; }
+.cid { text-align: center; margin-top: 22px; font: 700 34px ID; letter-spacing: .12em; color: #c9bfae; }
+#notif { position: absolute; left: 60px; right: 60px; top: 120px; padding: 30px 34px; border-radius: 40px; background: rgba(28,26,22,.9);
+  display: flex; gap: 26px; align-items: center; visibility: hidden; z-index: 35; box-shadow: 0 20px 60px rgba(0,0,0,.5); border: 2px solid rgba(184,146,42,.6); }
+#notif .ic { width: 96px; height: 96px; border-radius: 24px; background: #B8922A; color: #0e0c09; display: grid; place-items: center; font: 900 54px ID; flex: none; }
+#notif .t1 { font: 700 28px ID; color: #c9bfae; } #notif .t2 { font: 900 42px ID; margin-top: 4px; } #notif .t3 { font: 700 32px ID; color: #e6d7b3; margin-top: 2px; }
+.nar { position: absolute; left: 70px; right: 70px; top: 1500px; text-align: center; font: italic 600 92px/1.05 CI; color: #f3d48a; text-shadow: 0 0 30px rgba(0,0,0,.8); visibility: hidden; z-index: 30; }
+.nar .w { display: inline-block; margin: 0 .12em; }
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 50; background: radial-gradient(90% 60% at 50% 42%, #2a2111 0%, #0e0c09 62%, #070605 100%); }
+#end .k { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font: 900 40px ID; letter-spacing: .5em; color: #B8922A; }
+#end .h { position: absolute; left: 60px; right: 60px; top: 560px; text-align: center; font: 900 128px/0.95 ID; letter-spacing: -.045em; color: #f3ebdd; }
+#end .h em { display: block; font: italic 600 140px/1.05 CI; color: #d9b45a; letter-spacing: 0; }
+#end .tags { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font: 700 36px ID; letter-spacing: .14em; color: #c9bfae; }
+#end .c { position: absolute; left: 50%; top: 1160px; transform: translateX(-50%); padding: 32px 62px; border-radius: 999px; background: #B8922A; color: #0e0c09; font: 900 54px ID; white-space: nowrap; }
+#end .a { position: absolute; left: 0; right: 0; top: 1340px; text-align: center; font: 700 34px/1.6 ID; color: rgba(243,235,221,.75); }
+#kn { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 900 54px ID; letter-spacing: .42em; color: #d9b45a; text-shadow: 0 0 30px rgba(0,0,0,.8); visibility: hidden; z-index: 30; }
+.clip { transform-origin: 50% 45%; }
