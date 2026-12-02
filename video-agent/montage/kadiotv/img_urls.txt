@@ -1,1 +1,2 @@
 ok img/host.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a238ec-a490-79c8-b797-ca9824ea05d2/27af795c-9654-40ad-b112-42e8c3b15a47.png
+ok img/anchor.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a23916-aa04-7f9f-a188-55c8c32d0209/ddf32621-f471-4f45-abe9-630827b5de90.png

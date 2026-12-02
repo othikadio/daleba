@@ -3286,6 +3286,110 @@ const H7 = M.h7; show("#outro", H7[0], null); fin("#outro .card", H7[0] + .1, .5
 fin("#outro .btn", H7[0] + 1.0, .45, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(H7[0] + 1.0, "pop-hard.wav", .25);
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio TV", css, body, js, T, ("m31", 0)))
+elif F == "k20h":
+    # « KADIO 20H » : journal télévisé de la coiffure — présentateur animé (lèvres synchronisées, voix native), écran des sujets, bandeau défilant, météo capillaire
+    import subprocess
+    KD = os.path.join(R, "..", "kadiotv"); L = json.load(open(os.path.join(KD, "lignes20h.json")))
+    probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
+    os.makedirs(os.path.join(D, "w"), exist_ok=True)
+    for f in ("knotless.png", "stitch.png", "swirl.png", "barrel.png", "cut1.jpg", "cut2.jpg", "cut4.jpg"): shutil.copy(os.path.join(KD, "src", f), os.path.join(D, "w", f))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(KD, "src", "locks.mp4"), "-an", "-vf", "scale=-2:1080,fps=30", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", os.path.join(D, "w", "locks.mp4")], check=True)
+    K = ["a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"]; M, vo, t = {}, [], 2.4
+    for k in K:
+        src = os.path.join(KD, "vid", k + ".mp4"); d = round(probe(src) - .05, 2)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", "chromakey=0x00FF00:0.16:0.06,despill=type=green,format=yuva420p", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "3M", "-auto-alt-ref", "0", os.path.join(D, k + ".webm")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", "48000", "-af", f"afade=t=in:d=0.03,afade=t=out:st={d - .1:.2f}:d=0.1", os.path.join(D, k + ".wav")], check=True)
+        vo.append(dict(file=k + ".wav", t=round(t, 2))); M[k] = (round(t, 2), d); t += d
+    TE = round(t, 2); T = round(TE + .6, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: CI; src: url(fonts/cormorant-garamond-latin-600-italic.woff2); font-weight: 600; font-style: italic; }
+#root { background: #1a2cff; color: #fff; font-family: ID; }
+#studio { position: absolute; inset: 0; }
+#beams { position: absolute; inset: 0; background: repeating-linear-gradient(100deg, rgba(255,255,255,.07) 0 60px, transparent 60px 170px); mix-blend-mode: screen; }
+#floor { position: absolute; left: 0; right: 0; top: 1430px; bottom: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.02)); }
+#ring { position: absolute; left: 50%; top: 1120px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); box-shadow: 0 0 120px rgba(255,255,255,.18) inset; }
+#bug { position: absolute; left: 40px; top: 50px; display: flex; gap: 14px; align-items: center; z-index: 40; }
+#bug .lg { padding: 12px 22px; border-radius: 14px; background: #fff; color: #1a2cff; font: 900 38px ID; letter-spacing: -.02em; } #bug .lg b { color: #ff2d55; }
+#bug .live { padding: 10px 18px; border-radius: 12px; background: #ff2d55; font: 900 26px ID; letter-spacing: .14em; }
+#bug .clk { font: 900 34px ID; font-variant-numeric: tabular-nums; opacity: .95; }
+.scr { position: absolute; left: 50px; top: 150px; width: 980px; height: 720px; border-radius: 36px; overflow: hidden; border: 6px solid rgba(255,255,255,.9); box-shadow: 0 30px 90px rgba(0,0,0,.35); background: #0d1440; visibility: hidden; z-index: 10; }
+.scr > img, .scr > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scr .lt { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 30px; background: linear-gradient(90deg, #fff 0 60%, rgba(255,255,255,.85)); color: #111; display: flex; align-items: center; gap: 18px; z-index: 3; }
+.scr .lt .tg { padding: 8px 14px; border-radius: 10px; background: var(--c); color: #fff; font: 900 24px ID; letter-spacing: .14em; flex: none; }
+.scr .lt .tt { font: 900 40px/1 ID; letter-spacing: -.02em; } .scr .lt .pr { margin-left: auto; font: 900 36px ID; color: var(--c); white-space: nowrap; }
+.scr .badge { position: absolute; left: 24px; top: 22px; padding: 10px 18px; border-radius: 12px; background: #ff2d55; font: 900 26px ID; letter-spacing: .12em; z-index: 3; }
+.grid4 { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+.grid4 img { width: 100%; height: 100%; object-fit: cover; }
+.wx { position: absolute; inset: 0; background: linear-gradient(160deg, #6fc3ff, #2a6bff); padding: 40px; }
+.wx .h { font: 900 34px ID; letter-spacing: .2em; } .wx .big { font: 900 130px/1 ID; margin-top: 20px; } .wx .s { font: 800 40px ID; margin-top: 8px; }
+.wx .ic { position: absolute; right: 50px; top: 70px; font-size: 220px; line-height: 1; }
+.wx .row { position: absolute; left: 40px; right: 40px; bottom: 120px; display: flex; gap: 16px; }
+.wx .row div { flex: 1; padding: 18px; border-radius: 22px; background: rgba(255,255,255,.22); text-align: center; font: 800 30px/1.3 ID; }
+.wx .row b { display: block; font: 900 44px ID; }
+.card8 { position: absolute; inset: 0; background: linear-gradient(160deg, #ffcf6a, #e08a10); color: #3a2200; padding: 60px 50px; }
+.card8 .h { font: 900 96px/0.95 ID; letter-spacing: -.04em; color: #fff; } .card8 .h em { font: italic 600 100px CI; color: #fff7d6; }
+.card8 .l { margin-top: 26px; font: 800 40px/1.5 ID; color: #fff; }
+.logo20 { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #3b5bff, #0d1a8a); }
+.logo20 .t { font: 900 150px/0.9 ID; letter-spacing: -.05em; text-align: center; } .logo20 .t b { color: #ff2d55; } .logo20 .s { font: 800 34px ID; letter-spacing: .3em; text-align: center; margin-top: 20px; }
+#anchor { position: absolute; left: 235px; top: 790px; width: 610px; z-index: 20; }
+#anchor video { position: absolute; left: 0; top: 0; width: 610px; }
+#deskx { position: absolute; left: 0; right: 0; top: 1610px; height: 170px; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.12)); border-top: 4px solid rgba(255,255,255,.85); z-index: 19; }
+#tick { position: absolute; left: 0; right: 0; top: 1800px; height: 120px; background: #fff; color: #111; z-index: 45; overflow: hidden; display: flex; align-items: center; }
+#tick .lb { position: relative; z-index: 2; height: 100%; padding: 0 28px; display: flex; align-items: center; background: #ff2d55; color: #fff; font: 900 36px ID; letter-spacing: .1em; }
+#tick .tx { position: absolute; left: 0; white-space: nowrap; font: 800 40px ID; }
+#sub { position: absolute; left: 60px; right: 60px; top: 1640px; text-align: center; font: 900 46px/1.15 ID; z-index: 44; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+.sb { position: absolute; left: 0; right: 0; visibility: hidden; }
+.sb .cw { display: inline-block; margin: 0 .1em; opacity: .45; }
+#sting { position: absolute; inset: 0; z-index: 60; background: radial-gradient(circle at 50% 45%, #3b5bff, #0d1a8a); display: grid; place-items: center; }
+#sting .t { font: 900 220px/0.85 ID; letter-spacing: -.06em; text-align: center; } #sting .t b { color: #ff2d55; display: block; }
+#sting .s { font: 800 40px ID; letter-spacing: .3em; text-align: center; margin-top: 30px; }
+"""
+    sp = lambda col, tg, tt, pr: f'<div class="lt" style="--c:{col}"><div class="tg">{e(tg)}</div><div class="tt">{e(tt)}</div><div class="pr">{e(pr)}</div></div>'
+    S = {"a0": '<div class="logo20"><div><div class="t">KADIO<br><b>20H</b></div><div class="s">LE JOURNAL DE LA COIFFURE</div></div></div>',
+         "a1": '<div class="grid4"><img src="w/knotless.png"><img src="w/stitch.png" style="object-position:50% 55%"><img src="w/swirl.png"><img src="w/barrel.png" style="object-position:50% 40%"></div>' + sp("#ff2d55", "À LA UNE", "Épidémie de belles coiffures", "Longueuil"),
+         "a2": '<img src="w/knotless.png" style="object-position:50% 70%">' + sp("#1a2cff", "SUJET 1", "Knotless + boucles", "Sur rendez-vous"),
+         "a3": '<img src="w/stitch.png" style="object-position:50% 55%">' + sp("#0f8f86", "SUJET 2", "Nattes collées", "dès 40 $"),
+         "a4": '<img src="w/swirl.png" style="object-position:50% 50%">' + sp("#7a3fff", "SUJET 3", "Motif tracé main", "dès 60 $"),
+         "a5": '<img id="c5a" src="w/barrel.png" style="object-position:50% 40%"><img id="c5b" src="w/cut1.jpg" style="object-position:50% 35%"><img id="c5c" src="w/cut4.jpg" style="object-position:50% 35%">' + sp("#e0601f", "BARBIER", "Twists · dégradé · contour", "50 $ · 60 $"),
+         "a6": '<div class="wx"><div class="h">MÉTÉO CAPILLAIRE</div><div class="big">90 %</div><div class="s">risque de frisottis</div><div class="ic">☁</div><div class="row"><div>Ce soir<b>Bonnet</b></div><div>Demain<b>Satin</b></div><div>Samedi<b>Tresses</b></div></div></div>',
+         "a7": f'<video id="lk" src="w/locks.mp4" muted playsinline data-start="{M["a7"][0]}" data-duration="{M["a7"][1]}" data-track-index="1" style="object-position:35% 45%"></video><div class="badge">EN DIRECT DU SALON</div>' + sp("#d6336c", "REPORTAGE", "Mèches bordeaux", "Sur rendez-vous"),
+         "a8": '<div class="card8"><div class="h">Réserve<br><em>ta place.</em></div><div class="l">Kadio Coiffure<br>615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div></div>'}
+    body = '<div id="studio"></div><div id="beams"></div><div id="ring"></div><div id="floor"></div>'
+    body += '<div id="bug"><div class="lg">KADIO <b>20H</b></div><div class="live">EN DIRECT</div><div class="clk">20:00</div></div>'
+    body += "".join(f'<div class="scr" id="s{k}">{S[k]}</div>' for k in K)
+    body += '<div id="deskx"></div><div id="anchor">' + "".join(f'<video id="v{k}" src="{k}.webm" muted playsinline data-start="{M[k][0]}" data-duration="{M[k][1]}" data-track-index="{2 + i % 2}"></video>' for i, k in enumerate(K)) + "</div>"
+    body += '<div id="sub">' + "".join(f'<div class="sb" id="u{k}">' + "".join(f'<span class="cw">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K) + "</div>"
+    TICK = "  ●  DERNIÈRE MINUTE : un client a souri en voyant son contour  ●  Les nattes collées de Kadio : « plus droites qu'une règle », selon un témoin  ●  Réserve au 514 919-5970  ●  kadiocoiffure.com  ●  615, Antoinette-Robidoux, Longueuil"
+    body += f'<div id="tick"><div class="lb">FLASH</div><div class="tx">{e(TICK * 2)}</div></div>'
+    body += '<div id="sting"><div><div class="t">KADIO<b>20H</b></div><div class="s">LE JOURNAL DE LA COIFFURE</div></div></div>'
+    PAL = {"a0": ("#3b5bff", "#1a2cff", "#071040"), "a1": ("#ff6b8b", "#d6336c", "#3a0820"), "a2": ("#5b7bff", "#1a2cff", "#071040"), "a3": ("#3fe0d0", "#13a89e", "#063c3a"),
+           "a4": ("#c79bff", "#8e5cff", "#2a0f5a"), "a5": ("#ffb070", "#e0601f", "#5a1e08"), "a6": ("#8fd3ff", "#2a8bff", "#0a2a60"), "a7": ("#ff8fc0", "#d6336c", "#4a0a24"), "a8": ("#f5d36a", "#e0a020", "#5a3a00")}
+    js = "const M = " + json.dumps(M) + ", KS = " + json.dumps(K) + ", PAL = " + json.dumps(PAL) + ", TE = " + str(TE) + ";\n" + """
+// générique d'ouverture
+tl.set("#sting", { autoAlpha: 1 }, 0); fin("#sting .t", .1, .6, { scale: 1.6, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", ease: "power4.out" });
+fin("#sting .s", .6, .4, { opacity: 0, letterSpacing: ".8em" }, { opacity: 1, letterSpacing: ".3em", ease: "power3.out" });
+tl.to("#sting", { clipPath: "circle(0% at 50% 45%)", duration: .6, ease: "power4.in" }, 1.8); tl.set("#sting", { clipPath: "circle(150% at 50% 45%)" }, 0);
+cue(.1, "whoosh-cine.wav", .35); cue(.15, "bass.wav", .45); cue(.6, "chime.wav", .3); cue(1.8, "whoosh-fast.wav", .3);
+KS.forEach(function (k, i) { const t0 = M[k][0], t1 = t0 + M[k][1], c = PAL[k];
+  tl.set("#studio", { background: "radial-gradient(120% 70% at 50% 35%, " + c[0] + " 0%, " + c[1] + " 50%, " + c[2] + " 100%)" }, i ? t0 : 0);
+  show("#s" + k, t0, t1); fin("#s" + k, t0, .45, { y: -60, opacity: 0, rotationX: 25 }, { y: 0, opacity: 1, rotationX: 0, ease: "power3.out" });
+  fin("#s" + k + " .lt", t0 + .4, .35, { x: -1000 }, { x: 0, ease: "power3.out" }); cue(t0, "swoosh-wind.wav", .16); if (i) cue(t0 + .4, "pop-bubble.wav", .15);
+  document.querySelectorAll("#s" + k + " > img").forEach(function (im, j, all) { const n = all.length, a = t0 + M[k][1] * j / n, b = t0 + M[k][1] * (j + 1) / n; if (n > 1) show(im, a, b);
+    tl.fromTo(im, { scale: 1.02 }, { scale: 1.12, duration: b - a, ease: "none", immediateRender: false }, a); });
+  const ws = document.querySelectorAll("#u" + k + " .cw"); show("#u" + k, t0 + .1, t1 - .05);
+  ws.forEach(function (w, j) { tl.set(w, { opacity: .45 }, 0); tl.to(w, { opacity: 1, duration: .08 }, t0 + .2 + (M[k][1] - .7) * j / ws.length); });
+});
+fin("#s" + "a1" + " .grid4 img", M.a1[0] + .2, .3, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: .12, ease: "back.out(1.8)" });
+fin(".wx .big", M.a6[0] + .6, .45, { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); fin(".wx .row div", M.a6[0] + 1.2, .3, { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .15 }); cue(M.a6[0] + .6, "sparkle.wav", .3);
+fin("#anchor", 2.0, .6, { y: 200, opacity: 0 }, { y: 0, opacity: 1, ease: "power3.out" }); fin("#deskx", 2.0, .5, { opacity: 0 }, { opacity: 1 });
+// bandeau défilant
+tl.fromTo("#tick .tx", { x: 300 }, { x: -3800, duration: TE + .6, ease: "none", immediateRender: false }, 0);
+// horloge 20:00 → 20:01
+tl.set("#bug .clk", { textContent: "20:01" }, TE - 3);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("KADIO 20H", css, body, js, T, ("m31", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re
