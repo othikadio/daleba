@@ -1,0 +1,16 @@
+{"modele": "veo-3-fast (image → vidéo 8 s, voix et lèvres synchronisées)",
+ "plans": [
+  {"n": 1, "image": "s1", "lieu": "Cuisine, soir", "dialogue": ["ELLE : Regarde, juste deux minutes… c'est une formation pour devenir coiffeuse partenaire.", "LUI : Encore tes cheveux ? Ça paye pas, ça."]},
+  {"n": 2, "image": "s3", "lieu": "Cuisine, gros plan elle", "dialogue": ["ELLE : Tu dis toujours ça.", "LUI (hors champ) : Sois réaliste, chérie."]},
+  {"n": 3, "image": "s4", "lieu": "Cuisine", "action": "Un mur de pierre sort de la table et monte entre eux, bruit de pierres. Pas de dialogue."},
+  {"n": 4, "image": "s5", "lieu": "Contre le mur, lumière bleue", "dialogue": ["ELLE (murmure) : Un jour, tu vas voir."]},
+  {"n": 5, "image": "s6", "lieu": "Salon de la maison, 23 h", "dialogue": ["NIÈCE : Tatie, t'es la meilleure ! Tu devrais avoir ton salon.", "ELLE (rit) : Avec quel argent, ma puce ?"]},
+  {"n": 6, "image": "s7", "lieu": "Divan, téléphone", "dialogue": ["ELLE (lit tout bas) : Kadio Network… formation, certification… les réservations arrivent dans l'appli.", "ELLE : …Pourquoi pas moi ?"]},
+  {"n": 7, "image": "nouvelle : formation au salon avec une formatrice", "dialogue": ["FORMATRICE : Sections propres, tension égale… c'est parfait.", "ELLE : Je l'ai !"]},
+  {"n": 8, "image": "nouvelle : remise du certificat", "dialogue": ["FORMATRICE : Félicitations. T'es certifiée Kadio.", "ELLE (émue) : Merci… vraiment."]},
+  {"n": 9, "image": "s8", "lieu": "Salon Kadio, cliente", "dialogue": ["CLIENTE : Wow, c'est exactement ce que je voulais !", "ELLE : Reviens me voir dans six semaines."]},
+  {"n": 10, "image": "s9", "lieu": "Cuisine, téléphone qui vibre", "dialogue": ["LUI : C'est quoi, ça ?", "ELLE : Ma première cliente.", "LUI (sourit) : …Montre-moi ça."]},
+  {"n": 11, "image": "nouvelle : le mur s'effondre, ils se regardent", "action": "Le mur tombe en poussière, il prend sa main. Texte : Prends ta vie en main."},
+  {"n": 12, "carte": "KADIO NETWORK · Deviens partenaire · Commente PARTENAIRE"}
+ ],
+ "a_generer": "3 nouvelles images + 11 plans vidéo de 8 s ≈ 1 min 30"}
