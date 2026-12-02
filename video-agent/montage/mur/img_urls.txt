@@ -1,0 +1,9 @@
+ok img/s1.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ee-d77f-76d8-a4f0-2e94919c9ce2/b95faeb1-88e9-42e5-accf-c9bf28221be5.png
+ok img/s2.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ef-77b6-7d03-933e-13259509b9ae/b84ea9f8-efcf-4889-9367-6e69bf2255f9.png
+ok img/s3.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ef-77f0-772e-b2df-f77688b09a4f/df747514-6bed-4769-b2c1-b358766ed2f2.png
+ok img/s4.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ef-7828-7dd7-92f0-d018341b6619/5b7f39eb-ce14-4bcd-8c86-171c491f0981.png
+ok img/s5.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ef-77f1-78c9-b2f9-5cacd2939810/ee72c083-c862-40b1-bb8a-344b78eedd3c.png
+ok img/s6.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ef-77ef-71e2-8b9e-ff6cff221798/246c6b4f-56db-48fe-916e-741c254af635.png
+ok img/s7.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ef-bd71-7c03-ae6d-b9583f75e7a2/dd86c708-c1b1-4b39-ab30-199ad6609c07.png
+ok img/s8.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236ef-de4b-789f-8a92-ff955b7084b3/adbd9427-eea7-45c5-b7c8-7683c99cdd3c.png
+ok img/s9.png https://d3u0tzju9qaucj.cloudfront.net/e9c4fa2f-b678-49c7-9e99-bf1468dd4267/01a236f0-23a2-75f8-9a71-5bbe433e2aba/a648d66e-3f03-4c1a-901b-2fbacdeb01df.png

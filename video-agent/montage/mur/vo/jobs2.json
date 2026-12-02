@@ -1,0 +1,242 @@
+[
+ {
+  "text": "Regarde, juste deux minutes… c'est une formation pour devenir coiffeuse partenaire.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e1_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Regarde, juste deux minutes… c'est une formation pour devenir coiffeuse partenaire.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e1_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Tu dis toujours ça.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e2_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Tu dis toujours ça.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e2_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Sois réaliste, chérie.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/l2_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Sois réaliste, chérie.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/l2_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Un jour… tu vas voir.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e3_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Un jour… tu vas voir.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e3_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Tatie, t'es la meilleure ! Tu devrais avoir ton salon.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/n1_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_5553.wav",
+  "ref_text": "mais comment se fait-elle selon eux par nécessité sans passion sans volonté l'animal se sent agité de mouvements que le vulgaire appelle tristesse joie amour plaisir douleur cruelle ou quelque autre de ces états",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Tatie, t'es la meilleure ! Tu devrais avoir ton salon.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/n1_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_5553.wav",
+  "ref_text": "mais comment se fait-elle selon eux par nécessité sans passion sans volonté l'animal se sent agité de mouvements que le vulgaire appelle tristesse joie amour plaisir douleur cruelle ou quelque autre de ces états",
+  "seed": 11,
+  "speed": 1.08
+ },
+ {
+  "text": "Avec quel argent, ma puce ?",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e4_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Avec quel argent, ma puce ?",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e4_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Kadio Network… formation, certification… et les réservations arrivent dans l'appli.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e5_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Kadio Network… formation, certification… et les réservations arrivent dans l'appli.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e5_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Pourquoi pas moi ?",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e6_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Pourquoi pas moi ?",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e6_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Sections propres, tension égale… c'est parfait.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/f1_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_5553.wav",
+  "ref_text": "mais comment se fait-elle selon eux par nécessité sans passion sans volonté l'animal se sent agité de mouvements que le vulgaire appelle tristesse joie amour plaisir douleur cruelle ou quelque autre de ces états",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Sections propres, tension égale… c'est parfait.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/f1_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_5553.wav",
+  "ref_text": "mais comment se fait-elle selon eux par nécessité sans passion sans volonté l'animal se sent agité de mouvements que le vulgaire appelle tristesse joie amour plaisir douleur cruelle ou quelque autre de ces états",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Je l'ai !",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e7_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Je l'ai !",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e7_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Félicitations. T'es certifiée Kadio.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/f2_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_5553.wav",
+  "ref_text": "mais comment se fait-elle selon eux par nécessité sans passion sans volonté l'animal se sent agité de mouvements que le vulgaire appelle tristesse joie amour plaisir douleur cruelle ou quelque autre de ces états",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Félicitations. T'es certifiée Kadio.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/f2_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_5553.wav",
+  "ref_text": "mais comment se fait-elle selon eux par nécessité sans passion sans volonté l'animal se sent agité de mouvements que le vulgaire appelle tristesse joie amour plaisir douleur cruelle ou quelque autre de ces états",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Merci… vraiment.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e8_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Merci… vraiment.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e8_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Wow, c'est exactement ce que je voulais !",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/c1_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "ref_text": "Bonjour à tous et bienvenue. Aujourd'hui, je vais vous parler d'un sujet qui me tient vraiment à cœur. Prendre soin de soi, c'est important, et ça commence par de petits gestes, chaque jour, tranquillement.",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Wow, c'est exactement ce que je voulais !",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/c1_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "ref_text": "Bonjour à tous et bienvenue. Aujourd'hui, je vais vous parler d'un sujet qui me tient vraiment à cœur. Prendre soin de soi, c'est important, et ça commence par de petits gestes, chaque jour, tranquillement.",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Reviens me voir dans six semaines.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e9_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Reviens me voir dans six semaines.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/e9_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_11247.wav",
+  "ref_text": "il ne fut plus exposé à l'affreux supplice que lui donnaient les moments de silence ils se parlaient sans cesse et avec un intérêt extrême quoique toujours de choses fort innocentes cette vie active occupée et",
+  "seed": 11,
+  "speed": 1.0
+ },
+ {
+  "text": "Montre-moi ça.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/l4_7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.0
+ },
+ {
+  "text": "Montre-moi ça.",
+  "out": "/home/user/daleba/video-agent/montage/mur/vo/l4_11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 11,
+  "speed": 1.0
+ }
+]
