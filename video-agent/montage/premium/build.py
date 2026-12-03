@@ -3339,7 +3339,8 @@ elif F == "k20h":
 #tick { position: absolute; left: 0; right: 0; top: 1800px; height: 120px; background: #fff; color: #111; z-index: 45; overflow: hidden; display: flex; align-items: center; }
 #tick .lb { position: relative; z-index: 2; height: 100%; padding: 0 28px; display: flex; align-items: center; background: #ff2d55; color: #fff; font: 900 36px ID; letter-spacing: .1em; }
 #tick .tx { position: absolute; left: 0; white-space: nowrap; font: 800 40px ID; }
-#sub { position: absolute; left: 60px; right: 60px; top: 1640px; text-align: center; font: 900 46px/1.15 ID; z-index: 44; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+#sub { position: absolute; left: 40px; right: 40px; top: 1652px; height: 136px; border-radius: 26px; background: rgba(10,12,40,.72); backdrop-filter: blur(10px); text-align: center; font: 900 40px/1.15 ID; z-index: 44; display: grid; place-items: center; }
+.sb { padding: 0 24px; top: 50%; transform: translateY(-50%); }
 .sb { position: absolute; left: 0; right: 0; visibility: hidden; }
 .sb .cw { display: inline-block; margin: 0 .1em; opacity: .45; }
 #sting { position: absolute; inset: 0; z-index: 60; background: radial-gradient(circle at 50% 45%, #3b5bff, #0d1a8a); display: grid; place-items: center; }
