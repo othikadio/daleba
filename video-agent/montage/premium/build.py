@@ -3523,7 +3523,16 @@ elif F in ("kcard", "kcard_en"):
            "k4": ("#b3263a", "#6B0F1A", "#1f0c0e"), "k5": ("#8a6a3a", "#3a2a18", "#15100b"), "k6": ("#c79a5a", "#6b4a22", "#1c140c"), "k7": ("#FAF8F5", "#F4F1EC", "#E5DDD2"),
            "k8": ("#7a4a3e", "#3a221c", "#120e0d"), "k9": ("#a3202f", "#5a0f18", "#1A1514")}
     body = '<div id="bg"></div>' + "".join(f'<div class="sc {SC[k][0]}" id="{k}">{SC[k][1]}</div>' for k in K)
-    body += "".join(f'<div class="cap" id="c{k}" style="color:{NAVY if SC[k][0] == "dark" else "#fff"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
+    import re as _re
+    def chunks(t):
+        out, cur = [], []
+        for w in t.split():
+            cur.append(w)
+            if len(cur) >= 9 or (len(cur) >= 5 and _re.search(r"[.:!?,]$", w)): out.append(cur); cur = []
+        if cur: out.append(cur)
+        return out
+    CH = {k: chunks(L[k]) for k in K}
+    body += "".join(f'<div class="cap" id="c{k}_{n}" style="color:{NAVY if SC[k][0] == "dark" else "#fff"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in ws) + "</div>" for k in K for n, ws in enumerate(CH[k]))
     body += '<div id="ripple"></div><div id="finger"></div>'
     js = "const M = " + json.dumps(M) + ", KS = " + json.dumps(K) + ", PAL = " + json.dumps(PAL) + ";\n" + """
 function tap(x, y, t, s) { tl.set("#finger", { x: x - 50, y: y - 50 }, t - .4); show("#finger", t - .4, t + .4);
@@ -3535,8 +3544,9 @@ KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = t0 + m[1], c = PAL[
   fin("#" + k + " .tag .p", t0 + .15, .35, { opacity: 0, y: -20 }, { opacity: 1, y: 0, ease: "power3.out" });
   fin("#" + k + " .tag .h", t0 + .25, .5, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out" });
   cue(t0, i ? "whoosh-fast.wav" : "woosh-air.wav", .22);
-  const ws = document.querySelectorAll("#c" + k + " .w"); show("#c" + k, m[2], t1 - .05);
-  ws.forEach(function (w, j) { tl.set(w, { opacity: .38 }, 0); tl.to(w, { opacity: 1, duration: .08 }, m[2] + m[3] * j / ws.length); });
+  const parts = [...document.querySelectorAll('[id^="c' + k + '_"]')], tot = parts.reduce(function (a, q) { return a + q.querySelectorAll(".w").length; }, 0); let acc = 0;
+  parts.forEach(function (q, n) { const ws = q.querySelectorAll(".w"), a = m[2] + m[3] * acc / tot, b = n === parts.length - 1 ? t1 - .05 : m[2] + m[3] * (acc + ws.length) / tot;
+    show(q, a, b); ws.forEach(function (w, j) { tl.set(w, { opacity: .38 }, 0); tl.to(w, { opacity: 1, duration: .08 }, a + (b - a) * j / ws.length * (n === parts.length - 1 ? (m[2] + m[3] - a) / (b - a) : 1)); }); acc += ws.length; });
 });
 // k0 : la carte papier tombe dans la poubelle
 const A = M.k0[0]; fin(".paper", A + .3, .5, { y: -300, rotation: -8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, ease: "back.out(1.6)" });
