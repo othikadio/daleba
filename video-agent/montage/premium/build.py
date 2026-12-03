@@ -3391,6 +3391,194 @@ tl.fromTo("#tick .tx", { x: 300 }, { x: -3800, duration: TE + .6, ease: "none", 
 tl.set("#bug .clk", { textContent: "20:01" }, TE - 3);
 """
     open(os.path.join(D, "index.html"), "w").write(page("KADIO 20H", css, body, js, T, ("m31", 0)))
+elif F == "kcard":
+    # Pub motion design KADIO CARD : carte d'affaires numérique, rappels, fidélité (tampons), points, tableau de bord — couleurs du site
+    import subprocess
+    KD = os.path.join(R, "..", "kadiocard"); L = json.load(open(os.path.join(KD, "lignes.json")))
+    probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
+    K = list(L); M, vo, t = {}, [], .3
+    for k in K:
+        shutil.copy(os.path.join(KD, "vo", k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
+        vo.append(dict(file=k + ".wav", t=round(t + .35, 2))); M[k] = (round(t, 2), round(d + .9, 2), round(t + .35, 2), round(d, 2)); t += d + .9
+    T = round(t + 1.0, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    NAVY, CREAM, CORAL = "#1B1736", "#FAF6EE", "#FF5A45"
+    css = """
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+#root { background: #FAF6EE; color: #1B1736; font-family: IS; }
+#bg { position: absolute; inset: 0; }
+.sc { position: absolute; inset: 0; visibility: hidden; }
+.tag { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
+.tag .p { display: inline-block; padding: 12px 26px; border-radius: 999px; font: 700 30px IS; letter-spacing: .16em; background: rgba(255,255,255,.22); color: #fff; border: 2px solid rgba(255,255,255,.45); }
+.tag .h { margin-top: 22px; font: 700 92px/0.98 IS; letter-spacing: -.035em; color: #fff; padding: 0 60px; }
+.dark .tag .p { background: rgba(27,23,54,.08); color: #1B1736; border-color: rgba(27,23,54,.2); } .dark .tag .h { color: #1B1736; }
+.logo { font: 900 64px ID; letter-spacing: -.02em; } .logo b { color: #FF5A45; }
+/* carte KADIO */
+.kc { position: absolute; width: 760px; height: 470px; border-radius: 44px; padding: 44px 48px; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 120% at 100% 0%, #8a2a36 0%, #3a1a3a 35%, #1B1736 65%, #221c48 100%); box-shadow: 0 40px 100px rgba(27,23,54,.45); }
+.kc .lg { font: 900 34px ID; } .kc .lg b { color: #FF5A45; }
+.kc .chip { position: absolute; right: 48px; top: 44px; width: 96px; height: 70px; border-radius: 18px; background: linear-gradient(135deg, #f3d07a, #c99a2e); }
+.kc .nm { margin-top: 46px; font: 700 64px IS; letter-spacing: -.02em; } .kc .ty { font: 400 30px IS; opacity: .8; }
+.kc .qt { margin-top: 14px; font: italic 600 30px IS; color: #FF5A45; }
+.kc .st { position: absolute; left: 48px; bottom: 40px; display: flex; gap: 12px; }
+.kc .st i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.6); }
+.kc .shine { position: absolute; inset: -50%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); }
+/* téléphone */
+.ph { position: absolute; left: 50%; width: 620px; height: 1240px; margin-left: -310px; border-radius: 86px; background: #0f0d22; border: 14px solid #2a2550; box-shadow: 0 50px 120px rgba(0,0,0,.35); overflow: hidden; }
+.ph .nt { position: absolute; left: 50%; top: 18px; width: 170px; height: 38px; margin-left: -85px; border-radius: 20px; background: #000; z-index: 5; }
+.ph .in { position: absolute; inset: 0; padding: 90px 30px 30px; }
+.ph .kc { width: 560px; height: 345px; padding: 30px 34px; border-radius: 34px; position: relative; } .ph .kc .nm { font-size: 46px; margin-top: 26px; } .ph .kc .lg { font-size: 26px; }
+.ph .kc .chip { width: 70px; height: 52px; right: 34px; top: 30px; } .ph .kc .ty { font-size: 24px; } .ph .kc .qt { font-size: 22px; }
+.btn { margin-top: 18px; padding: 26px; border-radius: 999px; background: #fff; color: #1B1736; text-align: center; font: 700 34px IS; }
+.btn.c { background: #FF5A45; color: #fff; }
+.wal { font: 700 30px IS; color: #fff; display: flex; justify-content: space-between; margin-bottom: 18px; }
+.wcard { height: 120px; border-radius: 26px; margin-bottom: -60px; position: relative; box-shadow: 0 -8px 20px rgba(0,0,0,.25); }
+/* notifications */
+.ls { position: absolute; inset: 0; background: linear-gradient(180deg, #5b4bff, #1B1736); }
+.ls .tm { text-align: center; color: #fff; font: 700 150px IS; margin-top: 120px; letter-spacing: -.03em; } .ls .dt { text-align: center; color: rgba(255,255,255,.85); font: 600 32px IS; }
+.nf { position: absolute; left: 24px; right: 24px; padding: 22px 24px; border-radius: 30px; background: rgba(255,255,255,.88); color: #1B1736; display: flex; gap: 18px; align-items: center; font: 600 28px/1.25 IS; }
+.nf .ic { width: 70px; height: 70px; border-radius: 18px; background: #1B1736; color: #FF5A45; display: grid; place-items: center; font: 900 34px ID; flex: none; }
+.nf small { display: block; font: 700 22px IS; color: #6E6A85; }
+/* tampons */
+.stamps { position: absolute; left: 100px; right: 100px; top: 760px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+.stamps i { aspect-ratio: 1; border-radius: 50%; border: 8px dashed rgba(255,255,255,.75); display: grid; place-items: center; font: 900 90px ID; color: #FF5A45; font-style: normal; position: relative; }
+.stamps i b { position: absolute; inset: -8px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 900 90px ID; color: #FF5A45; }
+.gift { position: absolute; left: 50%; top: 1260px; transform: translateX(-50%); padding: 30px 60px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 54px IS; white-space: nowrap; }
+/* points */
+.pts { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font: 900 260px/1 ID; color: #fff; letter-spacing: -.05em; } .pts small { display: block; font: 700 50px IS; letter-spacing: .1em; margin-top: 10px; }
+.bar { position: absolute; left: 120px; right: 120px; top: 1080px; height: 44px; border-radius: 999px; background: rgba(255,255,255,.3); overflow: hidden; } .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #fff; border-radius: 999px; }
+.plus { position: absolute; padding: 16px 30px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 44px IS; }
+.unl { position: absolute; left: 50%; top: 1200px; transform: translateX(-50%); padding: 28px 52px; border-radius: 30px; background: #fff; color: #1B1736; font: 700 48px IS; white-space: nowrap; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+/* tableau de bord */
+.db { position: absolute; left: 60px; right: 60px; top: 520px; padding: 40px; border-radius: 44px; background: #fff; box-shadow: 0 40px 100px rgba(27,23,54,.18); }
+.db .hd { display: flex; justify-content: space-between; align-items: center; font: 700 34px IS; }
+.kp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+.kp div { padding: 24px 20px; border-radius: 26px; background: #FAF6EE; font: 600 26px/1.2 IS; color: #6E6A85; } .kp b { display: block; font: 900 74px ID; color: #1B1736; font-variant-numeric: tabular-nums; }
+.kp div:nth-child(2) b { color: #FF5A45; }
+.cl { margin-top: 22px; display: flex; align-items: center; gap: 18px; padding: 20px; border-radius: 24px; border: 2px solid #eee6d8; font: 700 30px IS; }
+.cl .av { width: 64px; height: 64px; border-radius: 50%; background: #1B1736; color: #fff; display: grid; place-items: center; font: 700 28px IS; flex: none; }
+.cl small { display: block; font: 600 22px IS; color: #6E6A85; } .cl .ok { margin-left: auto; padding: 14px 22px; border-radius: 999px; background: #FF5A45; color: #fff; font: 700 24px IS; white-space: nowrap; position: relative; }
+.cl .ok em { position: absolute; inset: 0; border-radius: 999px; background: #2e9e5b; display: grid; place-items: center; font-style: normal; opacity: 0; }
+/* pour qui / tarifs */
+.who { position: absolute; left: 60px; right: 60px; top: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.who div { padding: 30px; border-radius: 30px; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.4); color: #fff; font: 700 42px IS; display: flex; gap: 18px; align-items: center; } .who span { font-size: 64px; }
+.pr { position: absolute; left: 60px; right: 60px; top: 1010px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pr div { padding: 30px 14px; border-radius: 30px; background: #fff; text-align: center; color: #1B1736; font: 600 26px IS; } .pr b { display: block; font: 900 84px ID; letter-spacing: -.04em; } .pr div:nth-child(2) { background: #FF5A45; color: #fff; transform: scale(1.06); }
+.prn { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; color: #fff; font: 600 32px IS; opacity: .92; }
+/* fin */
+.end .lgb { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: 900 150px/0.9 ID; letter-spacing: -.04em; color: #fff; } .end .lgb b { color: #1B1736; display: block; }
+.end .tl { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font: italic 600 48px IS; color: #fff; }
+.end .cta { position: absolute; left: 50%; top: 1040px; transform: translateX(-50%); padding: 34px 70px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 58px IS; white-space: nowrap; }
+.end .url { position: absolute; left: 0; right: 0; top: 1220px; text-align: center; color: #fff; font: 700 44px IS; }
+/* poubelle / carte papier */
+.paper { position: absolute; left: 240px; top: 600px; width: 600px; height: 340px; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px rgba(27,23,54,.2); padding: 40px; color: #1B1736; }
+.paper .n { font: 700 50px IS; } .paper .l { margin-top: 18px; height: 16px; border-radius: 8px; background: #e7e1d4; } .paper .l.s { width: 60%; }
+.bin { position: absolute; left: 390px; top: 1180px; width: 300px; height: 340px; } .bin .lid { position: absolute; left: -20px; right: -20px; top: 0; height: 40px; border-radius: 14px; background: #1B1736; transform-origin: 10% 100%; }
+.bin .bd { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; border-radius: 0 0 40px 40px; background: repeating-linear-gradient(90deg, #2a2550 0 40px, #1B1736 40px 80px); }
+/* QR porte */
+.door { position: absolute; left: 60px; top: 520px; width: 420px; height: 600px; border-radius: 30px; background: #fff; padding: 30px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+.door .q { width: 340px; height: 340px; margin: 10px auto; display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; } .door .q i { background: #1B1736; } .door .q i.o { background: transparent; }
+.door .t { font: 700 34px IS; } .door .s { font: 600 26px IS; color: #6E6A85; margin-top: 8px; }
+.door .lg { font: 900 38px ID; margin-bottom: 10px; } .door .lg b { color: #FF5A45; }
+.ph.sm { left: auto; right: 60px; margin: 0; width: 470px; height: 940px; top: 480px; border-radius: 70px; }
+.scan { position: absolute; left: 0; right: 0; height: 8px; background: #FF5A45; box-shadow: 0 0 30px #FF5A45; top: 60px; z-index: 4; }
+/* sous-titres */
+.cap { position: absolute; left: 60px; right: 60px; top: 1640px; text-align: center; font: 700 48px/1.2 IS; visibility: hidden; z-index: 50; }
+.cap .w { display: inline-block; margin: 0 .1em; opacity: .38; }
+#finger { position: absolute; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,.95); box-shadow: 0 12px 40px rgba(0,0,0,.35); z-index: 60; visibility: hidden; left: 0; top: 0; }
+#ripple { position: absolute; width: 100px; height: 100px; border-radius: 50%; border: 6px solid #fff; z-index: 59; visibility: hidden; left: 0; top: 0; }
+"""
+    import random; rnd = random.Random(9)
+    qr = "".join('<i></i>' if (r in (0, 12) or c in (0, 12) or rnd.random() > .5) else '<i class="o"></i>' for r in range(13) for c in range(13))
+    KC = lambda ex="": f'<div class="kc"><div class="shine"></div><div class="lg">KADIO <b>CARD</b></div><div class="chip"></div><div class="nm">Atelier Lumière</div><div class="ty">Salon / beauté</div><div class="qt">« La carte qui ne se perd jamais. »</div>{ex}</div>'
+    TAG = lambda p, h: f'<div class="tag"><div class="p">{e(p)}</div><div class="h">{h}</div></div>'
+    SC = {
+     "k0": ("dark", TAG("CARTE PAPIER", "Ça se perd.<br>Ça se jette.") + '<div class="paper"><div class="n">Atelier Lumière</div><div class="l"></div><div class="l s"></div><div class="l"></div></div><div class="bin"><div class="lid"></div><div class="bd"></div></div>'),
+     "k1": ("", '<div class="tag"><div class="h" style="font:900 120px/0.9 ID">KADIO<br><span style="color:#1B1736">CARD</span></div></div><div id="k1c" style="position:absolute;left:160px;top:760px">' + KC('<div class="st">' + '<i></i>' * 8 + '</div>') + '</div><div class="tag" style="top:1320px"><div class="h" style="font:italic 600 60px IS">La carte qui ne se perd jamais.</div></div>'),
+     "k2": ("", TAG("CÔTÉ CLIENT", "Un scan.<br>Dans le téléphone.") + f'<div class="door"><div class="lg">KADIO <b>CARD</b></div><div class="q">{qr}</div><div class="t">Scannez-moi</div><div class="s">Aucune appli à installer</div></div>'
+            + '<div class="ph sm"><div class="nt"></div><div class="in" style="padding:80px 22px"><div class="scan"></div><div class="wal"><span>Wallet</span><span>+</span></div><div class="wcard" style="background:#2b6cff"></div><div class="wcard" style="background:#13a89e"></div><div id="k2c" style="transform:scale(.74);transform-origin:0 0;margin-top:70px">' + KC() + '</div><div class="btn" id="k2b" style="margin-top:-60px;font-size:26px">Apple Wallet · Google Wallet</div></div></div>'),
+     "k3": ("", TAG("CARTE D'AFFAIRES", "Toujours<br>à portée de main.") + '<div class="ph" style="top:500px;height:1100px"><div class="nt"></div><div class="in">' + KC() + '<div class="btn c" id="k3a">📞 Appeler</div><div class="btn" id="k3b">👤 Ajouter aux contacts</div><div class="btn" id="k3c">📍 Itinéraire</div></div></div>'),
+     "k4": ("", TAG("RAPPELS AUTOMATIQUES", "Il revient.<br>Sans que tu relances.") + '<div class="ph" style="top:520px;height:1080px"><div class="nt"></div><div class="ls"><div class="tm">9:41</div><div class="dt">mardi 9 décembre</div>'
+            + '<div class="nf" id="n1" style="top:420px"><div class="ic">K</div><div><small>ATELIER LUMIÈRE · il y a 2 sem.</small>Ça fait 3 semaines ✂️ Ta place t\'attend !</div></div>'
+            + '<div class="nf" id="n2" style="top:590px"><div class="ic">K</div><div><small>ATELIER LUMIÈRE · maintenant</small>Rappel : réserve ton prochain soin.</div></div>'
+            + '<div class="btn c" id="n3" style="position:absolute;left:24px;right:24px;top:790px">✓ Je suis venu(e)</div></div></div>'),
+     "k5": ("", TAG("CARTE DE FIDÉLITÉ", "Huit tampons.<br>Un soin offert.") + '<div class="stamps">' + "".join(f'<i><b id="s{j}">K</b></i>' for j in range(8)) + '</div><div class="gift">🎁 Soin offert !</div>'),
+     "k6": ("", TAG("CARTE À POINTS", "Il cumule.<br>Il revient.") + '<div class="pts"><span id="pv">0</span><small>POINTS</small></div><div class="bar"><i></i></div>'
+            + '<div class="plus" id="p1" style="left:110px;top:560px">+120</div><div class="plus" id="p2" style="right:110px;top:600px">+180</div><div class="plus" id="p3" style="left:200px;top:960px">+200</div><div class="unl">🏆 Récompense débloquée</div>'),
+     "k7": ("dark", TAG("CÔTÉ COMMERÇANT", "Tu vois tout.") + '<div class="db"><div class="hd"><span class="logo" style="font-size:40px">KADIO <b>CARD</b></span><span>Tableau de bord</span></div>'
+            + '<div class="kp"><div><b id="d1">0</b>cartes ajoutées</div><div><b id="d2">0</b>clients revenus</div><div><b id="d3">0</b>rappels prévus</div></div>'
+            + '<div class="cl"><div class="av">AM</div><div>Aminata M.<small>Dernière visite : il y a 21 j</small></div><div class="ok" id="ok1">Confirmer le passage<em>✓ Venu(e)</em></div></div>'
+            + '<div class="cl"><div class="av">JT</div><div>Jordan T.<small>Prochain rappel : demain</small></div><div class="ok" style="background:#1B1736">Rappel prévu</div></div>'
+            + '<div class="cl"><div class="av">SK</div><div>Sophie K.<small>A ajouté la carte · aujourd\'hui</small></div><div class="ok" style="background:#13a89e">Nouvelle</div></div></div>'),
+     "k8": ("", TAG("POUR QUI ?", "Pour tous ceux<br>qui ont des clients.") + '<div class="who"><div><span>💈</span>Salons</div><div><span>🍽️</span>Restaurants</div><div><span>🎪</span>Artistes</div><div><span>💼</span>Indépendants</div></div>'
+            + '<div class="pr"><div><b>19 $</b>/mois<br>Essentielle</div><div><b>49 $</b>/mois<br>Pro</div><div><b>99 $</b>/mois<br>Premium</div></div><div class="prn">Annulable en tout temps · mise en place unique en sus</div>'),
+     "k9": ("end", '<div class="lgb">KADIO<b>CARD</b></div><div class="tl">La carte qui ne se perd jamais.</div><div class="cta">Crée ta carte</div><div class="url">kadiocard.vercel.app</div>'),
+    }
+    PAL = {"k0": ("#FFF7EA", "#FAF6EE", "#efe4cf"), "k1": ("#ff8a6e", "#FF5A45", "#c2311f"), "k2": ("#8f7bff", "#5b4bff", "#2a1f8a"), "k3": ("#3fe0d0", "#13a89e", "#063c3a"),
+           "k4": ("#6fa8ff", "#2b6cff", "#0b2a7a"), "k5": ("#ff8a6e", "#FF5A45", "#b5281a"), "k6": ("#ffd36a", "#f0a91a", "#8a5300"), "k7": ("#FFF7EA", "#FAF6EE", "#efe4cf"),
+           "k8": ("#c79bff", "#8e5cff", "#2a0f5a"), "k9": ("#ff8a6e", "#FF5A45", "#c2311f")}
+    body = '<div id="bg"></div>' + "".join(f'<div class="sc {SC[k][0]}" id="{k}">{SC[k][1]}</div>' for k in K)
+    body += "".join(f'<div class="cap" id="c{k}" style="color:{NAVY if SC[k][0] == "dark" else "#fff"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
+    body += '<div id="ripple"></div><div id="finger"></div>'
+    js = "const M = " + json.dumps(M) + ", KS = " + json.dumps(K) + ", PAL = " + json.dumps(PAL) + ";\n" + """
+function tap(x, y, t, s) { tl.set("#finger", { x: x - 50, y: y - 50 }, t - .4); show("#finger", t - .4, t + .4);
+  fin("#finger", t - .4, .3, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, ease: "power2.out" }); tl.to("#finger", { scale: .82, duration: .08 }, t); tl.to("#finger", { scale: 1, duration: .12 }, t + .08);
+  tl.set("#ripple", { x: x - 50, y: y - 50 }, t); show("#ripple", t, t + .5); fin("#ripple", t, .45, { scale: .5, opacity: 1 }, { scale: 2.3, opacity: 0, ease: "power2.out" }); cue(t, s || "click.wav", .35); }
+KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = t0 + m[1], c = PAL[k];
+  tl.set("#bg", { background: "radial-gradient(120% 80% at 50% 30%, " + c[0] + " 0%, " + c[1] + " 50%, " + c[2] + " 100%)" }, i ? t0 : 0);
+  show("#" + k, t0, t1); if (i) fin("#" + k, t0, .35, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(150% at 50% 50%)", ease: "power3.inOut" });
+  fin("#" + k + " .tag .p", t0 + .15, .35, { opacity: 0, y: -20 }, { opacity: 1, y: 0, ease: "power3.out" });
+  fin("#" + k + " .tag .h", t0 + .25, .5, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out" });
+  cue(t0, i ? "whoosh-fast.wav" : "woosh-air.wav", .22);
+  const ws = document.querySelectorAll("#c" + k + " .w"); show("#c" + k, m[2], t1 - .05);
+  ws.forEach(function (w, j) { tl.set(w, { opacity: .38 }, 0); tl.to(w, { opacity: 1, duration: .08 }, m[2] + m[3] * j / ws.length); });
+});
+// k0 : la carte papier tombe dans la poubelle
+const A = M.k0[0]; fin(".paper", A + .3, .5, { y: -300, rotation: -8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, ease: "back.out(1.6)" });
+tl.to(".bin .lid", { rotation: -40, duration: .25 }, A + 1.6); tl.to(".paper", { y: 640, x: 0, rotation: 30, scale: .3, duration: .6, ease: "power2.in" }, A + 1.8);
+tl.to(".bin .lid", { rotation: 0, duration: .15 }, A + 2.4); tl.fromTo(".bin", { x: 0 }, { keyframes: [{ x: -10 }, { x: 8 }, { x: 0 }], duration: .25, immediateRender: false }, A + 2.45);
+cue(A + 1.8, "swoosh-wind.wav", .3); cue(A + 2.45, "cut_hit_sub.wav", .45);
+// k1 : la carte arrive en 3D, reflet
+const B = M.k1[0]; fin("#k1c", B + .4, .8, { rotationY: -70, rotationX: 20, scale: .5, opacity: 0 }, { rotationY: 0, rotationX: 0, scale: 1, opacity: 1, ease: "power4.out" }); cue(B + .4, "bass.wav", .4);
+tl.fromTo("#k1c .shine", { x: -700 }, { x: 700, duration: .9, ease: "power2.inOut", immediateRender: false }, B + 1.4); cue(B + 1.4, "sparkle.wav", .3);
+fin("#k1 .tag:last-child .h", B + 1.6, .5, { opacity: 0, y: 20 }, { opacity: 1, y: 0 });
+// k2 : scan du QR → la carte entre dans le Wallet
+const C = M.k2[0]; fin(".door", C + .3, .5, { x: -500 }, { x: 0, ease: "power3.out" }); fin(".ph.sm", C + .5, .5, { x: 600 }, { x: 0, ease: "power3.out" });
+tl.fromTo("#k2 .scan", { y: 0 }, { y: 760, duration: .7, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, C + 1.2); cue(C + 1.3, "shutter.wav", .3);
+fin("#k2c", C + 2.8, .6, { y: -700, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.4)" }); cue(C + 2.9, "notif-positive.wav", .35); fin("#k2b", C + 3.4, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 });
+// k3 : boutons de la carte d'affaires
+const D3 = M.k3[0]; fin("#k3 .ph", D3 + .3, .6, { y: 900 }, { y: 0, ease: "power4.out" }); fin("#k3 .btn", D3 + .8, .3, { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .15 });
+tap(540, 500 + 90 + 345 + 18 + 45, D3 + 2.0); tap(540, 500 + 90 + 345 + 2 * 18 + 3 * 45 + 25, D3 + 3.0, "pop-bubble.wav"); tap(540, 500 + 90 + 345 + 3 * 18 + 5 * 45 + 50, D3 + 4.0, "pop-bubble.wav");
+// k4 : notifications qui arrivent, « Je suis venu(e) »
+const E4 = M.k4[0]; fin("#k4 .ph", E4 + .3, .6, { y: 900 }, { y: 0, ease: "power4.out" });
+fin("#n1", E4 + 1.1, .45, { y: -200, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.6)" }); cue(E4 + 1.1, "notif-positive.wav", .35);
+fin("#n2", E4 + 2.2, .45, { y: -200, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.6)" }); cue(E4 + 2.2, "notif-positive.wav", .35);
+fin("#n3", E4 + 3.0, .4, { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); tap(540, 520 + 790 + 45, E4 + 3.8, "chime.wav");
+// k5 : tampons un par un
+const F5 = M.k5[0]; fin(".stamps i", F5 + .3, .3, { scale: 0 }, { scale: 1, stagger: .06, ease: "back.out(2)" });
+for (let j = 0; j < 8; j++) { const tt = F5 + 1.0 + j * (Math.max(2.6, M.k5[1] - 2.2) / 8); fin("#s" + j, tt, .25, { scale: 2.2, opacity: 0, rotation: -25 }, { scale: 1, opacity: 1, rotation: 0, ease: "back.out(2)" }); cue(tt, j === 7 ? "cut_hit_sub.wav" : "pop-hard.wav", j === 7 ? .4 : .2); }
+fin(".gift", F5 + M.k5[1] - 1.1, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(F5 + M.k5[1] - 1.1, "sparkle.wav", .35);
+// k6 : compteur de points
+const G6 = M.k6[0], pv = { v: 0 }; [[1.0, 120, "#p1"], [1.9, 300, "#p2"], [2.8, 500, "#p3"]].forEach(function (s) { fin(s[2], G6 + s[0], .4, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(G6 + s[0], "pop-bubble.wav", .2);
+  tl.to(pv, { v: s[1], duration: .6, ease: "power2.out", onUpdate: function () { document.getElementById("pv").textContent = Math.round(pv.v); } }, G6 + s[0]); });
+tl.set(pv, { v: 0 }, 0); tl.call(function () { document.getElementById("pv").textContent = Math.round(pv.v); }, null, 0);
+tl.fromTo(".bar i", { width: "0%" }, { width: "100%", duration: 2.4, ease: "power1.inOut", immediateRender: false }, G6 + 1.0);
+fin(".unl", G6 + 3.6, .5, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(G6 + 3.6, "sparkle.wav", .35);
+// k7 : tableau de bord, chiffres qui montent, confirmation d'un passage
+const H7 = M.k7[0]; fin(".db", H7 + .3, .6, { y: 600, opacity: 0 }, { y: 0, opacity: 1, ease: "power4.out" }); fin(".cl", H7 + 1.0, .35, { opacity: 0, x: 60 }, { opacity: 1, x: 0, stagger: .15 });
+[["d1", 128], ["d2", 74], ["d3", 31]].forEach(function (s, j) { const o = { v: 0 }; tl.to(o, { v: s[1], duration: 1.2, ease: "power2.out", onUpdate: function () { document.getElementById(s[0]).textContent = Math.round(o.v); } }, H7 + .7 + j * .15);
+  tl.call(function () { document.getElementById(s[0]).textContent = "0"; }, null, 0); });
+tap(860, 520 + 40 + 50 + 28 + 170 + 22 + 50, H7 + 3.4, "chime.wav"); fin("#ok1 em", H7 + 3.45, .3, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, ease: "back.out(2)" });
+// k8 : pour qui + tarifs
+const I8 = M.k8[0]; fin(".who div", I8 + .5, .35, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .15, ease: "back.out(1.8)" }); [0,1,2,3].forEach(function (j) { cue(I8 + .5 + j * .15, "pop-bubble.wav", .14); });
+fin(".pr div", I8 + 2.6, .4, { opacity: 0, y: 60 }, { opacity: 1, y: 0, stagger: .18, ease: "back.out(1.8)" }); cue(I8 + 2.6, "type-click.wav", .2); fin(".prn", I8 + 3.4, .4, { opacity: 0 }, { opacity: .92 });
+// k9 : fin
+const J9 = M.k9[0]; fin(".end .lgb", J9 + .2, .6, { scale: 1.4, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", ease: "power4.out" }); cue(J9 + .2, "bass.wav", .45);
+fin(".end .tl", J9 + .8, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fin(".end .cta", J9 + 1.2, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(J9 + 1.2, "pop-hard.wav", .3); fin(".end .url", J9 + 1.6, .4, { opacity: 0 }, { opacity: 1 });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("KADIO CARD", css, body, js, T, ("m839", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re

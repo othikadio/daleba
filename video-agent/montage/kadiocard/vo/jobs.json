@@ -1,0 +1,82 @@
+[
+ {
+  "text": "Une carte d'affaires en papier… ça se perd. Ça se jette.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k0.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Kadio Card, c'est la carte qui ne se perd jamais. Et qui travaille pour toi.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k1.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Ton client scanne le code à l'entrée… et ta carte entre dans son téléphone. Aucune application à installer.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k2.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Ta carte d'affaires est toujours là : appeler, écrire, venir te voir… en un seul geste.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k3.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Ensuite, le système le relance automatiquement, jusqu'à ce qu'il revienne.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k4.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "À chaque visite, un tampon. Huit tampons ? Un soin offert.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k5.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Ou une carte à points : il cumule, et il débloque ses récompenses.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k6.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Et toi, commerçant, tu vois tout : qui a ajouté ta carte, qui est revenu, et le prochain rappel.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Salons, restaurants, artistes, indépendants : à partir de dix-neuf dollars par mois, annulable en tout temps.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k8.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ },
+ {
+  "text": "Kadio Card. Crée ta carte dès aujourd'hui.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo/k9.wav",
+  "ref": "/home/user/daleba/video-agent/voix/presentateurs/ref_9804.wav",
+  "ref_text": "il ne tombera pas â malgr la confiance de thalcave la nuit s'acheva pour le pauvre lord dans d'affreuses angoisses il voulait courir la recherche de robert mais l'indien l'arrata",
+  "seed": 7,
+  "speed": 1.08
+ }
+]
