@@ -3576,7 +3576,11 @@ const H7 = M.k7[0]; fin(".db", H7 + .3, .6, { y: 600, opacity: 0 }, { y: 0, opac
 tap(860, 520 + 40 + 50 + 28 + 170 + 22 + 50, H7 + 3.4, "chime.wav"); fin("#ok1 em", H7 + 3.45, .3, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, ease: "back.out(2)" });
 // k8 : pour qui + tarifs
 const I8 = M.k8[0]; fin(".who div", I8 + .5, .35, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .15, ease: "back.out(1.8)" }); [0,1,2,3].forEach(function (j) { cue(I8 + .5 + j * .15, "pop-bubble.wav", .14); });
-fin(".pr div", I8 + 2.6, .4, { opacity: 0, y: 60 }, { opacity: 1, y: 0, stagger: .18, ease: "back.out(1.8)" }); cue(I8 + 2.6, "type-click.wav", .2); fin(".prn", I8 + 3.4, .4, { opacity: 0 }, { opacity: .92 });
+const PR1 = M.k8[2] + M.k8[3] * .40, PR2 = M.k8[2] + M.k8[3] * .72;
+fin(".pr div", PR1 - .5, .4, { opacity: 0, y: 60 }, { opacity: 1, y: 0, stagger: .18, ease: "back.out(1.8)" }); cue(PR1 - .5, "type-click.wav", .2);
+fin(".prn", M.k8[2] + .3, .5, { opacity: 0 }, { opacity: .92 });
+document.querySelectorAll(".pr small").forEach(function (q, j) { tl.fromTo(q, { scale: 1 }, { scale: 1.35, opacity: 1, duration: .25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, PR1 + j * 1.3); cue(PR1 + j * 1.3, "pop-bubble.wav", .16); });
+document.querySelectorAll(".pr b").forEach(function (q, j) { tl.fromTo(q, { scale: 1 }, { scale: 1.18, duration: .22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, PR2 + j * .7); cue(PR2 + j * .7, "pop-bubble.wav", .16); });
 // k9 : fin
 const J9 = M.k9[0]; fin(".end .lgb", J9 + .2, .6, { scale: 1.4, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", ease: "power4.out" }); cue(J9 + .2, "bass.wav", .45);
 fin(".end .tl", J9 + .8, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fin(".end .cta", J9 + 1.2, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(J9 + 1.2, "pop-hard.wav", .3); fin(".end .url", J9 + 1.6, .4, { opacity: 0 }, { opacity: 1 });
