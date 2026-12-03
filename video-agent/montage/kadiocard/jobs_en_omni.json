@@ -1,0 +1,138 @@
+[
+ {
+  "text": "A paper business card… gets lost. Gets thrown away.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k0.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Kadio Card is the card that never gets lost. And it works for you.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k1.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Your client scans the code at the door… and your card goes straight into their phone. No app to install.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k2.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Your business card is always there: call, email, come see you… in one tap.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k3.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Then the system reminds them automatically, until they come back.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k4.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "One stamp every visit. On the eighth… the treat is free!",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k5.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Or a points card: they collect points, and unlock their rewards.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k6.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "And you, the business owner, see everything: who added your card, who came back, and the next reminder.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k7.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Salons, restaurants, artists, freelancers: from nineteen dollars a month, cancel anytime.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k8.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Kadio Card. Create your card today.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo_en/k9.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "You hand out your card… and never see that client again?",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo2_en/b0.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "With Kadio Card, your card lives in their phone.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo2_en/b1.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "It reminds them to come back, at the right time.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo2_en/b2.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "It counts their visits… and rewards them.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo2_en/b3.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "And you see everything, at a glance.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo2_en/b4.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Kadio Card. The card that works while you sleep.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo2_en/b5.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ },
+ {
+  "text": "Create yours at kadiocard dot org.",
+  "out": "/home/user/daleba/video-agent/montage/kadiocard/vo2_en/b6.wav",
+  "language": "English",
+  "instruct": "male, young adult, moderate pitch, american accent",
+  "seed": 7,
+  "speed": 1.05
+ }
+]
