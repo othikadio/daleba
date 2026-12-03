@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: rendre.sh <film> <couverture.jpg> — comme produire.sh + finaliser.sh, mais affiche les erreurs du rendu
 set -e
-R="$(cd "$(dirname "$0")" && pwd)"; K="$1"; C="$2"; TMP="$R/.tmp"; OUT="$R/../../exports"; mkdir -p "$TMP"
+R="$(cd "$(dirname "$0")" && pwd)"; K="$1"; C="$(realpath "$2")"; TMP="$R/.tmp"; OUT="$R/../../exports"; mkdir -p "$TMP"
 python3 "$R/build.py" "$K"
 cd "$R/$K"; echo '{"id":"'$K'","name":"premium-'$K'"}' > meta.json
 NODE_PATH=$(npm root -g) node "$R/../serie10/cues.cjs" "$R/$K/index.html" "$R/$K/cues.json"
