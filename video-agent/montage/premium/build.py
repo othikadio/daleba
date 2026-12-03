@@ -3426,11 +3426,11 @@ elif F == "kcard":
 .kc .st i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.6); }
 .kc .shine { position: absolute; inset: -50%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); }
 /* téléphone */
-.ph { position: absolute; left: 50%; width: 620px; height: 1240px; margin-left: -310px; border-radius: 86px; background: #0f0d22; border: 14px solid #2a2550; box-shadow: 0 50px 120px rgba(0,0,0,.35); overflow: hidden; }
-.ph .nt { position: absolute; left: 50%; top: 18px; width: 170px; height: 38px; margin-left: -85px; border-radius: 20px; background: #000; z-index: 5; }
-.ph .in { position: absolute; inset: 0; padding: 90px 30px 30px; }
-.ph .kc { width: 560px; height: 345px; padding: 30px 34px; border-radius: 34px; position: relative; } .ph .kc .nm { font-size: 46px; margin-top: 26px; } .ph .kc .lg { font-size: 26px; }
-.ph .kc .chip { width: 70px; height: 52px; right: 34px; top: 30px; } .ph .kc .ty { font-size: 24px; } .ph .kc .qt { font-size: 22px; }
+.phn { position: absolute; left: 50%; width: 620px; height: 1240px; margin-left: -310px; border-radius: 86px; background: #0f0d22; border: 14px solid #2a2550; box-shadow: 0 50px 120px rgba(0,0,0,.35); overflow: hidden; }
+.phn .nt { position: absolute; left: 50%; top: 18px; width: 170px; height: 38px; margin-left: -85px; border-radius: 20px; background: #000; z-index: 5; }
+.phn .in { position: absolute; inset: 0; padding: 90px 30px 30px; }
+.phn .kc { width: 560px; height: 345px; padding: 30px 34px; border-radius: 34px; position: relative; } .phn .kc .nm { font-size: 46px; margin-top: 26px; } .phn .kc .lg { font-size: 26px; }
+.phn .kc .chip { width: 70px; height: 52px; right: 34px; top: 30px; } .phn .kc .ty { font-size: 24px; } .phn .kc .qt { font-size: 22px; }
 .btn { margin-top: 18px; padding: 26px; border-radius: 999px; background: #fff; color: #1B1736; text-align: center; font: 700 34px IS; }
 .btn.c { background: #FF5A45; color: #fff; }
 .wal { font: 700 30px IS; color: #fff; display: flex; justify-content: space-between; margin-bottom: 18px; }
@@ -3482,7 +3482,7 @@ elif F == "kcard":
 .door .q { width: 340px; height: 340px; margin: 10px auto; display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; } .door .q i { background: #1B1736; } .door .q i.o { background: transparent; }
 .door .t { font: 700 34px IS; } .door .s { font: 600 26px IS; color: #6E6A85; margin-top: 8px; }
 .door .lg { font: 900 38px ID; margin-bottom: 10px; } .door .lg b { color: #FF5A45; }
-.ph.sm { left: auto; right: 60px; margin: 0; width: 470px; height: 940px; top: 480px; border-radius: 70px; }
+.phn.sm { left: auto; right: 60px; margin: 0; width: 470px; height: 940px; top: 480px; border-radius: 70px; }
 .scan { position: absolute; left: 0; right: 0; height: 8px; background: #FF5A45; box-shadow: 0 0 30px #FF5A45; top: 60px; z-index: 4; }
 /* sous-titres */
 .cap { position: absolute; left: 60px; right: 60px; top: 1640px; text-align: center; font: 700 48px/1.2 IS; visibility: hidden; z-index: 50; }
@@ -3498,9 +3498,9 @@ elif F == "kcard":
      "k0": ("dark", TAG("CARTE PAPIER", "Ça se perd.<br>Ça se jette.") + '<div class="paper"><div class="n">Atelier Lumière</div><div class="l"></div><div class="l s"></div><div class="l"></div></div><div class="bin"><div class="lid"></div><div class="bd"></div></div>'),
      "k1": ("", '<div class="tag"><div class="h" style="font:900 120px/0.9 ID">KADIO<br><span style="color:#1B1736">CARD</span></div></div><div id="k1c" style="position:absolute;left:160px;top:760px">' + KC('<div class="st">' + '<i></i>' * 8 + '</div>') + '</div><div class="tag" style="top:1320px"><div class="h" style="font:italic 600 60px IS">La carte qui ne se perd jamais.</div></div>'),
      "k2": ("", TAG("CÔTÉ CLIENT", "Un scan.<br>Dans le téléphone.") + f'<div class="door"><div class="lg">KADIO <b>CARD</b></div><div class="q">{qr}</div><div class="t">Scannez-moi</div><div class="s">Aucune appli à installer</div></div>'
-            + '<div class="ph sm"><div class="nt"></div><div class="in" style="padding:80px 22px"><div class="scan"></div><div class="wal"><span>Wallet</span><span>+</span></div><div class="wcard" style="background:#2b6cff"></div><div class="wcard" style="background:#13a89e"></div><div id="k2c" style="transform:scale(.74);transform-origin:0 0;margin-top:70px">' + KC() + '</div><div class="btn" id="k2b" style="margin-top:-60px;font-size:26px">Apple Wallet · Google Wallet</div></div></div>'),
-     "k3": ("", TAG("CARTE D'AFFAIRES", "Toujours<br>à portée de main.") + '<div class="ph" style="top:500px;height:1100px"><div class="nt"></div><div class="in">' + KC() + '<div class="btn c" id="k3a">📞 Appeler</div><div class="btn" id="k3b">👤 Ajouter aux contacts</div><div class="btn" id="k3c">📍 Itinéraire</div></div></div>'),
-     "k4": ("", TAG("RAPPELS AUTOMATIQUES", "Il revient.<br>Sans que tu relances.") + '<div class="ph" style="top:520px;height:1080px"><div class="nt"></div><div class="ls"><div class="tm">9:41</div><div class="dt">mardi 9 décembre</div>'
+            + '<div class="phn sm"><div class="nt"></div><div class="in" style="padding:80px 22px"><div class="scan"></div><div class="wal"><span>Wallet</span><span>+</span></div><div class="wcard" style="background:#2b6cff"></div><div class="wcard" style="background:#13a89e"></div><div id="k2c" style="transform:scale(.74);transform-origin:0 0;margin-top:70px">' + KC() + '</div><div class="btn" id="k2b" style="margin-top:-60px;font-size:26px">Apple Wallet · Google Wallet</div></div></div>'),
+     "k3": ("", TAG("CARTE D'AFFAIRES", "Toujours<br>à portée de main.") + '<div class="phn" style="top:500px;height:1100px"><div class="nt"></div><div class="in">' + KC() + '<div class="btn c" id="k3a">📞 Appeler</div><div class="btn" id="k3b">👤 Ajouter aux contacts</div><div class="btn" id="k3c">📍 Itinéraire</div></div></div>'),
+     "k4": ("", TAG("RAPPELS AUTOMATIQUES", "Il revient.<br>Sans que tu relances.") + '<div class="phn" style="top:520px;height:1080px"><div class="nt"></div><div class="ls"><div class="tm">9:41</div><div class="dt">mardi 9 décembre</div>'
             + '<div class="nf" id="n1" style="top:420px"><div class="ic">K</div><div><small>ATELIER LUMIÈRE · il y a 2 sem.</small>Ça fait 3 semaines ✂️ Ta place t\'attend !</div></div>'
             + '<div class="nf" id="n2" style="top:590px"><div class="ic">K</div><div><small>ATELIER LUMIÈRE · maintenant</small>Rappel : réserve ton prochain soin.</div></div>'
             + '<div class="btn c" id="n3" style="position:absolute;left:24px;right:24px;top:790px">✓ Je suis venu(e)</div></div></div>'),
@@ -3528,7 +3528,7 @@ function tap(x, y, t, s) { tl.set("#finger", { x: x - 50, y: y - 50 }, t - .4); 
   tl.set("#ripple", { x: x - 50, y: y - 50 }, t); show("#ripple", t, t + .5); fin("#ripple", t, .45, { scale: .5, opacity: 1 }, { scale: 2.3, opacity: 0, ease: "power2.out" }); cue(t, s || "click.wav", .35); }
 KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = t0 + m[1], c = PAL[k];
   tl.set("#bg", { background: "radial-gradient(120% 80% at 50% 30%, " + c[0] + " 0%, " + c[1] + " 50%, " + c[2] + " 100%)" }, i ? t0 : 0);
-  show("#" + k, t0, t1); if (i) fin("#" + k, t0, .35, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(150% at 50% 50%)", ease: "power3.inOut" });
+  show("#" + k, t0, i === KS.length - 1 ? null : t1); if (i) fin("#" + k, t0, .35, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(150% at 50% 50%)", ease: "power3.inOut" });
   fin("#" + k + " .tag .p", t0 + .15, .35, { opacity: 0, y: -20 }, { opacity: 1, y: 0, ease: "power3.out" });
   fin("#" + k + " .tag .h", t0 + .25, .5, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out" });
   cue(t0, i ? "whoosh-fast.wav" : "woosh-air.wav", .22);
@@ -3545,14 +3545,14 @@ const B = M.k1[0]; fin("#k1c", B + .4, .8, { rotationY: -70, rotationX: 20, scal
 tl.fromTo("#k1c .shine", { x: -700 }, { x: 700, duration: .9, ease: "power2.inOut", immediateRender: false }, B + 1.4); cue(B + 1.4, "sparkle.wav", .3);
 fin("#k1 .tag:last-child .h", B + 1.6, .5, { opacity: 0, y: 20 }, { opacity: 1, y: 0 });
 // k2 : scan du QR → la carte entre dans le Wallet
-const C = M.k2[0]; fin(".door", C + .3, .5, { x: -500 }, { x: 0, ease: "power3.out" }); fin(".ph.sm", C + .5, .5, { x: 600 }, { x: 0, ease: "power3.out" });
+const C = M.k2[0]; fin(".door", C + .3, .5, { x: -500 }, { x: 0, ease: "power3.out" }); fin(".phn.sm", C + .5, .5, { x: 600 }, { x: 0, ease: "power3.out" });
 tl.fromTo("#k2 .scan", { y: 0 }, { y: 760, duration: .7, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, C + 1.2); cue(C + 1.3, "shutter.wav", .3);
 fin("#k2c", C + 2.8, .6, { y: -700, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.4)" }); cue(C + 2.9, "notif-positive.wav", .35); fin("#k2b", C + 3.4, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 });
 // k3 : boutons de la carte d'affaires
-const D3 = M.k3[0]; fin("#k3 .ph", D3 + .3, .6, { y: 900 }, { y: 0, ease: "power4.out" }); fin("#k3 .btn", D3 + .8, .3, { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .15 });
+const D3 = M.k3[0]; fin("#k3 .phn", D3 + .3, .6, { y: 900 }, { y: 0, ease: "power4.out" }); fin("#k3 .btn", D3 + .8, .3, { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .15 });
 tap(540, 500 + 90 + 345 + 18 + 45, D3 + 2.0); tap(540, 500 + 90 + 345 + 2 * 18 + 3 * 45 + 25, D3 + 3.0, "pop-bubble.wav"); tap(540, 500 + 90 + 345 + 3 * 18 + 5 * 45 + 50, D3 + 4.0, "pop-bubble.wav");
 // k4 : notifications qui arrivent, « Je suis venu(e) »
-const E4 = M.k4[0]; fin("#k4 .ph", E4 + .3, .6, { y: 900 }, { y: 0, ease: "power4.out" });
+const E4 = M.k4[0]; fin("#k4 .phn", E4 + .3, .6, { y: 900 }, { y: 0, ease: "power4.out" });
 fin("#n1", E4 + 1.1, .45, { y: -200, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.6)" }); cue(E4 + 1.1, "notif-positive.wav", .35);
 fin("#n2", E4 + 2.2, .45, { y: -200, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.6)" }); cue(E4 + 2.2, "notif-positive.wav", .35);
 fin("#n3", E4 + 3.0, .4, { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); tap(540, 520 + 790 + 45, E4 + 3.8, "chime.wav");
