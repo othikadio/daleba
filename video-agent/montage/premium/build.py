@@ -3391,14 +3391,14 @@ tl.fromTo("#tick .tx", { x: 300 }, { x: -3800, duration: TE + .6, ease: "none", 
 tl.set("#bug .clk", { textContent: "20:01" }, TE - 3);
 """
     open(os.path.join(D, "index.html"), "w").write(page("KADIO 20H", css, body, js, T, ("m31", 0)))
-elif F == "kcard":
+elif F in ("kcard", "kcard_en"):
     # Pub motion design KADIO CARD : carte d'affaires numérique, rappels, fidélité (tampons), points, tableau de bord — couleurs du site
     import subprocess
-    KD = os.path.join(R, "..", "kadiocard"); L = json.load(open(os.path.join(KD, "lignes.json")))
+    KD = os.path.join(R, "..", "kadiocard"); EN = F.endswith("_en"); VD = os.path.join(KD, "vo_en" if EN else "vo"); L = json.load(open(os.path.join(KD, "lignes_en.json" if EN else "lignes.json")))
     probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
     K = list(L); M, vo, t = {}, [], .3
     for k in K:
-        shutil.copy(os.path.join(KD, "vo", k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
+        shutil.copy(os.path.join(VD, k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
         vo.append(dict(file=k + ".wav", t=round(t + .35, 2))); M[k] = (round(t, 2), round(d + .9, 2), round(t + .35, 2), round(d, 2)); t += d + .9
     T = round(t + 1.0, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
     NAVY, CREAM, CORAL = "#1B1736", "#FAF6EE", "#FF5A45"
@@ -3514,7 +3514,7 @@ elif F == "kcard":
             + '<div class="cl"><div class="av">SK</div><div>Sophie K.<small>A ajouté la carte · aujourd\'hui</small></div><div class="ok" style="background:#13a89e">Nouvelle</div></div></div>'),
      "k8": ("", TAG("POUR QUI ?", "Pour tous ceux<br>qui ont des clients.") + '<div class="who"><div><span>💈</span>Salons</div><div><span>🍽️</span>Restaurants</div><div><span>🎪</span>Artistes</div><div><span>💼</span>Indépendants</div></div>'
             + '<div class="pr"><div><b>19 $</b>/mois<br>Essentielle</div><div><b>49 $</b>/mois<br>Pro</div><div><b>99 $</b>/mois<br>Premium</div></div><div class="prn">En dollars canadiens, taxes en sus · annulable en tout temps<br>Mise en place unique au premier paiement</div>'),
-     "k9": ("end", '<div class="lgb">KADIO<b>CARD</b></div><div class="tl">La carte qui ne se perd jamais.</div><div class="cta">Crée ta carte</div><div class="url">kadiocard.vercel.app</div>'),
+     "k9": ("end", '<div class="lgb">KADIO<b>CARD</b></div><div class="tl">La carte qui ne se perd jamais.</div><div class="cta">Crée ta carte</div><div class="url">kadiocard.org</div>'),
     }
     PAL = {"k0": ("#FFF7EA", "#FAF6EE", "#efe4cf"), "k1": ("#ff8a6e", "#FF5A45", "#c2311f"), "k2": ("#8f7bff", "#5b4bff", "#2a1f8a"), "k3": ("#3fe0d0", "#13a89e", "#063c3a"),
            "k4": ("#6fa8ff", "#2b6cff", "#0b2a7a"), "k5": ("#ff8a6e", "#FF5A45", "#b5281a"), "k6": ("#ffd36a", "#f0a91a", "#8a5300"), "k7": ("#FFF7EA", "#FAF6EE", "#efe4cf"),
@@ -3578,7 +3578,129 @@ fin(".pr div", I8 + 2.6, .4, { opacity: 0, y: 60 }, { opacity: 1, y: 0, stagger:
 const J9 = M.k9[0]; fin(".end .lgb", J9 + .2, .6, { scale: 1.4, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", ease: "power4.out" }); cue(J9 + .2, "bass.wav", .45);
 fin(".end .tl", J9 + .8, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fin(".end .cta", J9 + 1.2, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(J9 + 1.2, "pop-hard.wav", .3); fin(".end .url", J9 + 1.6, .4, { opacity: 0 }, { opacity: 1 });
 """
+    TR = {'« La carte qui ne se perd jamais. »': '“The card that never gets lost.”', 'La carte qui ne se perd jamais.': 'The card that never gets lost.', 'Salon / beauté': 'Salon / beauty', 'CARTE PAPIER': 'PAPER CARD', 'Ça se perd.<br>Ça se jette.': 'Gets lost.<br>Gets tossed.', 'CÔTÉ CLIENT': 'FOR CLIENTS', 'Un scan.<br>Dans le téléphone.': 'One scan.<br>In their phone.', 'Scannez-moi': 'Scan me', 'Aucune appli à installer': 'No app to install', "CARTE D'AFFAIRES": 'BUSINESS CARD', 'Toujours<br>à portée de main.': 'Always<br>within reach.', '📞 Appeler': '📞 Call', '👤 Ajouter aux contacts': '👤 Add to contacts', '📍 Itinéraire': '📍 Directions', 'RAPPELS AUTOMATIQUES': 'AUTOMATIC REMINDERS', 'Il revient.<br>Sans que tu relances.': 'They come back.<br>No chasing.', 'mardi 9 décembre': 'Tuesday, December 9', 'ATELIER LUMIÈRE · il y a 2 sem.': 'ATELIER LUMIÈRE · 2 wks ago', "Ça fait 3 semaines ✂️ Ta place t'attend !": "It's been 3 weeks ✂️ Your spot is waiting!", 'ATELIER LUMIÈRE · maintenant': 'ATELIER LUMIÈRE · now', 'Rappel : réserve ton prochain soin.': 'Reminder: book your next treatment.', '✓ Je suis venu(e)': '✓ I came in', 'CARTE DE FIDÉLITÉ': 'LOYALTY CARD', 'Huit tampons.<br>Un soin offert.': 'Eight stamps.<br>One free treat.', '🎁 Soin offert !': '🎁 Free treat!', 'CARTE À POINTS': 'POINTS CARD', 'Il cumule.<br>Il revient.': 'They collect.<br>They return.', '🏆 Récompense débloquée': '🏆 Reward unlocked', 'CÔTÉ COMMERÇANT': 'FOR BUSINESSES', 'Tu vois tout.': 'You see everything.', 'Tableau de bord': 'Dashboard', 'cartes ajoutées': 'cards added', 'clients revenus': 'returning clients', 'rappels prévus': 'reminders set', 'Confirmer le passage': 'Confirm visit', '✓ Venu(e)': '✓ Visited', 'Dernière visite : il y a 21 j': 'Last visit: 21 days ago', 'Prochain rappel : demain': 'Next reminder: tomorrow', 'Rappel prévu': 'Reminder set', "A ajouté la carte · aujourd'hui": 'Added the card · today', '>Nouvelle<': '>New<', 'POUR QUI ?': 'WHO IS IT FOR?', 'Pour tous ceux<br>qui ont des clients.': 'For anyone<br>with clients.', 'Artistes': 'Artists', 'Indépendants': 'Freelancers', '/mois': '/month', 'Essentielle': 'Essential', 'En dollars canadiens, taxes en sus · annulable en tout temps<br>Mise en place unique au premier paiement': 'In Canadian dollars, plus taxes · cancel anytime<br>One-time setup fee on first payment', 'Crée ta carte': 'Create your card'}
+    if EN:
+        for a_ in sorted(TR, key=len, reverse=True): body = body.replace(a_, TR[a_])
     open(os.path.join(D, "index.html"), "w").write(page("KADIO CARD", css, body, js, T, ("m839", 0)))
+elif F in ("kcard2", "kcard2_en"):
+    # Pub 2 KADIO CARD : une seule carte héroïne qui se retourne en 3D à chaque scène (une face = une fonction), mots géants qui défilent, confettis
+    import subprocess, random
+    EN = F.endswith("_en"); KD = os.path.join(R, "..", "kadiocard"); VD = os.path.join(KD, "vo2_en" if EN else "vo2")
+    L = json.load(open(os.path.join(KD, "lignes2_en.json" if EN else "lignes2.json")))
+    probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
+    K = list(L); M, vo, t = {}, [], .2
+    for k in K:
+        shutil.copy(os.path.join(VD, k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
+        vo.append(dict(file=k + ".wav", t=round(t + .3, 2))); M[k] = (round(t, 2), round(d + .75, 2), round(t + .3, 2), round(d, 2)); t += d + .75
+    T = round(t + .9, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    X = (lambda fr, en: en if EN else fr)
+    css = """
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+#root { background: #FAF6EE; color: #fff; font-family: IS; }
+#bg { position: absolute; inset: 0; }
+.mq { position: absolute; left: 0; white-space: nowrap; font: 900 260px/1 ID; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 3px rgba(255,255,255,.35); visibility: hidden; }
+#stage { position: absolute; left: 0; right: 0; top: 620px; height: 560px; perspective: 1800px; z-index: 10; }
+#card { position: absolute; left: 160px; top: 40px; width: 760px; height: 470px; transform-style: preserve-3d; }
+.fc { position: absolute; inset: 0; border-radius: 44px; padding: 44px 48px; overflow: hidden; visibility: hidden; backface-visibility: hidden; box-shadow: 0 50px 120px rgba(27,23,54,.45); }
+.dk { background: radial-gradient(120% 120% at 100% 0%, #8a2a36 0%, #3a1a3a 35%, #1B1736 65%, #221c48 100%); color: #fff; }
+.lt { background: #fff; color: #1B1736; }
+.fc .lg { font: 900 34px ID; } .fc .lg b { color: #FF5A45; }
+.fc .chip { position: absolute; right: 48px; top: 44px; width: 96px; height: 70px; border-radius: 18px; background: linear-gradient(135deg, #f3d07a, #c99a2e); }
+.fc .nm { margin-top: 40px; font: 700 64px IS; letter-spacing: -.02em; } .fc .ty { font: 400 30px IS; opacity: .8; } .fc .qt { margin-top: 12px; font: italic 600 30px IS; color: #FF5A45; }
+.fc .shine { position: absolute; inset: -50%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); }
+.pp .n { font: 700 54px IS; color: #1B1736; } .pp .l { margin-top: 18px; height: 16px; border-radius: 8px; background: #e7e1d4; } .pp .s { width: 55%; }
+.bell { position: absolute; right: 48px; top: 40px; font-size: 90px; transform-origin: 50% 10%; }
+.nb { margin-top: 60px; padding: 26px 28px; border-radius: 28px; background: #FAF6EE; color: #1B1736; font: 700 38px/1.25 IS; }
+.nb small { display: block; font: 700 24px IS; color: #6E6A85; margin-bottom: 6px; letter-spacing: .06em; }
+.stp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 40px; }
+.stp i { aspect-ratio: 1; border-radius: 50%; border: 6px dashed rgba(255,255,255,.55); position: relative; }
+.stp i b { position: absolute; inset: -6px; border-radius: 50%; background: #FF5A45; display: grid; place-items: center; font: 900 56px ID; color: #fff; }
+.bars { position: absolute; left: 48px; right: 48px; bottom: 44px; height: 220px; display: flex; gap: 18px; align-items: flex-end; }
+.bars i { flex: 1; border-radius: 14px 14px 6px 6px; background: #FF5A45; transform-origin: 50% 100%; }
+.bars i:nth-child(odd) { background: #1B1736; }
+.kpi { display: flex; gap: 30px; margin-top: 18px; font: 600 24px IS; color: #6E6A85; } .kpi b { display: block; font: 900 58px ID; color: #1B1736; font-variant-numeric: tabular-nums; }
+#big { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; z-index: 12; }
+#big .h { position: absolute; left: 0; right: 0; font: 700 96px/0.98 IS; letter-spacing: -.035em; visibility: hidden; }
+#big .h em { font-style: normal; color: #1B1736; }
+#conf { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+#conf i { position: absolute; width: 18px; height: 30px; border-radius: 4px; visibility: hidden; }
+#endc { position: absolute; left: 0; right: 0; top: 1260px; text-align: center; z-index: 14; visibility: hidden; }
+#endc .cta { display: inline-block; padding: 32px 70px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 58px IS; }
+#endc .url { margin-top: 26px; font: 700 52px IS; color: #fff; letter-spacing: .02em; }
+.cap { position: absolute; left: 60px; right: 60px; top: 1650px; text-align: center; font: 700 50px/1.2 IS; visibility: hidden; z-index: 50; }
+.cap .w { display: inline-block; margin: 0 .1em; opacity: .38; }
+#moon { position: absolute; right: 120px; top: 470px; font-size: 120px; z-index: 13; visibility: hidden; }
+"""
+    FACES = {
+     "b0": ("lt pp", '<div class="n">' + X("Ta carte", "Your card") + '</div><div class="l"></div><div class="l s"></div><div class="l"></div><div class="l s"></div>'),
+     "b1": ("dk", '<div class="shine"></div><div class="lg">KADIO <b>CARD</b></div><div class="chip"></div><div class="nm">Atelier Lumière</div><div class="ty">' + X("Salon / beauté", "Salon / beauty") + '</div><div class="qt">' + X("« La carte qui ne se perd jamais. »", "“The card that never gets lost.”") + '</div>'),
+     "b2": ("lt", '<div class="lg" style="color:#1B1736">KADIO <b>CARD</b></div><div class="bell">🔔</div><div class="nb"><small>ATELIER LUMIÈRE · ' + X("MAINTENANT", "NOW") + '</small>' + X("Ça fait 3 semaines ✂️<br>Ta place t'attend !", "It's been 3 weeks ✂️<br>Your spot is waiting!") + '</div>'),
+     "b3": ("dk", '<div class="lg">KADIO <b>CARD</b> · <span style="font:600 28px IS;opacity:.85">' + X("8 TAMPONS = SOIN OFFERT", "8 STAMPS = FREE TREAT") + '</span></div><div class="stp">' + "".join(f'<i><b id="t{j}">K</b></i>' for j in range(8)) + '</div>'),
+     "b4": ("lt", '<div class="lg" style="color:#1B1736">KADIO <b>CARD</b> · <span style="font:600 28px IS;color:#6E6A85">' + X("TABLEAU DE BORD", "DASHBOARD") + '</span></div><div class="kpi"><div><b id="q1">0</b>' + X("cartes", "cards") + '</div><div><b id="q2" style="color:#FF5A45">0</b>' + X("revenus", "returned") + '</div><div><b id="q3">0</b>' + X("rappels", "reminders") + '</div></div><div class="bars">' + "".join(f'<i style="height:{h}%"></i>' for h in (35, 48, 42, 60, 58, 74, 70, 88, 100)) + '</div>'),
+     "b5": ("dk", '<div class="shine"></div><div class="lg">KADIO <b>CARD</b></div><div class="chip"></div><div class="nm">Atelier Lumière</div><div class="ty">' + X("Salon / beauté", "Salon / beauty") + '</div><div class="qt">' + X("« La carte qui ne se perd jamais. »", "“The card that never gets lost.”") + '</div>'),
+     "b6": ("dk", '<div class="shine"></div><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font:900 120px/0.9 ID;letter-spacing:-.04em">KADIO<br><span style="color:#FF5A45">CARD</span></div></div></div>'),
+    }
+    BIG = {"b0": X("Et ce client…<br><em>il revient ?</em>", "And that client…<br><em>do they come back?</em>"), "b1": X("Elle vit dans<br><em>son téléphone.</em>", "It lives in<br><em>their phone.</em>"),
+           "b2": X("Elle rappelle.<br><em>Au bon moment.</em>", "It reminds.<br><em>At the right time.</em>"), "b3": X("Elle compte.<br><em>Elle récompense.</em>", "It counts.<br><em>It rewards.</em>"),
+           "b4": X("Toi, tu vois<br><em>tout.</em>", "You see<br><em>everything.</em>"), "b5": X("Elle travaille<br><em>pendant que tu dors.</em>", "It works<br><em>while you sleep.</em>"), "b6": X("Crée<br><em>la tienne.</em>", "Create<br><em>yours.</em>")}
+    MQ = {"b0": X("PERDUE · JETÉE · OUBLIÉE · ", "LOST · TOSSED · FORGOTTEN · "), "b1": "WALLET · APPLE · GOOGLE · ", "b2": X("RAPPELS · RAPPELS · ", "REMINDERS · REMINDERS · "),
+          "b3": X("FIDÉLITÉ · POINTS · ", "LOYALTY · POINTS · "), "b4": "STATS · STATS · STATS · ", "b5": "24/7 · 24/7 · 24/7 · ", "b6": "KADIOCARD.ORG · "}
+    PAL = {"b0": ("#FFF7EA", "#efe4cf", "#d9ccb2"), "b1": ("#ff8a6e", "#FF5A45", "#b5281a"), "b2": ("#8fd3ff", "#2b8bff", "#0b3a8a"), "b3": ("#c79bff", "#8e5cff", "#3a1a7a"),
+           "b4": ("#7be0b0", "#1fae6a", "#0a4a2a"), "b5": ("#5b4bff", "#2a1f8a", "#120c3a"), "b6": ("#ff8a6e", "#FF5A45", "#b5281a")}
+    body = '<div id="bg"></div>' + "".join(f'<div class="mq" id="m{k}" style="top:{200 + i % 2 * 1180}px">{e(MQ[k] * 4)}</div>' for i, k in enumerate(K))
+    body += '<div id="big">' + "".join(f'<div class="h" id="h{k}" style="color:{"#1B1736" if k == "b0" else "#fff"}">{BIG[k]}</div>' for k in K) + '</div>'
+    body += '<div id="stage"><div id="card">' + "".join(f'<div class="fc {FACES[k][0]}" id="f{k}">{FACES[k][1]}</div>' for k in K) + '</div></div>'
+    body += '<div id="moon">🌙</div>'
+    rnd = random.Random(4); cols = ["#FF5A45", "#fff", "#f3d07a", "#1B1736", "#8e5cff"]
+    body += '<div id="conf">' + "".join(f'<i style="left:{rnd.randint(80, 1000)}px;top:{rnd.randint(560, 760)}px;background:{cols[j % 5]}" data-x="{rnd.randint(-380, 380)}" data-y="{rnd.randint(-620, 260)}" data-r="{rnd.randint(-540, 540)}"></i>' for j in range(46)) + '</div>'
+    body += '<div id="endc"><div class="cta">' + X("Crée ta carte", "Create your card") + '</div><div class="url">kadiocard.org</div></div>'
+    body += "".join(f'<div class="cap" id="c{k}" style="color:{"#1B1736" if k == "b0" else "#fff"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
+    js = "const M = " + json.dumps(M) + ", KS = " + json.dumps(K) + ", PAL = " + json.dumps(PAL) + ";\n" + """
+KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = t0 + m[1], c = PAL[k], last = i === KS.length - 1;
+  tl.set("#bg", { background: "radial-gradient(120% 80% at 50% 40%, " + c[0] + " 0%, " + c[1] + " 50%, " + c[2] + " 100%)" }, i ? t0 : 0);
+  // la carte se retourne : la face précédente part à 90°, la nouvelle arrive de -90°
+  show("#f" + k, t0, last ? null : t1);
+  if (i) { tl.fromTo("#card", { rotationY: -90 }, { rotationY: 0, duration: .32, ease: "power3.out", immediateRender: false }, t0);
+           tl.to("#card", { rotationY: 90, duration: .28, ease: "power3.in" }, t0 - .28); cue(t0 - .2, "swoosh-wind.wav", .22); }
+  // mots géants qui défilent derrière
+  show("#m" + k, t0, last ? null : t1); tl.fromTo("#m" + k, { x: i % 2 ? -2200 : 0 }, { x: i % 2 ? 0 : -2200, duration: m[1] + .5, ease: "none", immediateRender: false }, t0);
+  // grand titre
+  show("#h" + k, t0 + .15, last ? null : t1); fin("#h" + k, t0 + .15, .5, { opacity: 0, y: 50, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out" });
+  if (!last) tl.to("#h" + k, { opacity: 0, y: -40, duration: .2 }, t1 - .22);
+  const ws = document.querySelectorAll("#c" + k + " .w"); show("#c" + k, m[2], last ? null : t1 - .05);
+  ws.forEach(function (w, j) { tl.set(w, { opacity: .38 }, 0); tl.to(w, { opacity: 1, duration: .08 }, m[2] + m[3] * j / ws.length); });
+  // zoom de passage
+  if (i) tl.fromTo("#stage", { scale: .86 }, { scale: 1, duration: .6, ease: "power3.out", immediateRender: false }, t0);
+});
+tl.set("#card", { rotationY: 0 }, 0);
+// b0 : la carte papier entre puis tombe en tournoyant
+const A = M.b0[0]; fin("#stage", A + .1, .6, { y: -900, rotation: -12 }, { y: 0, rotation: -3, ease: "back.out(1.4)" }); cue(A + .1, "woosh-air.wav", .25);
+tl.to("#stage", { y: 1400, rotation: 40, duration: .7, ease: "power2.in" }, M.b1[0] - .75); tl.set("#stage", { y: 0, rotation: 0 }, M.b1[0] - .02); cue(M.b1[0] - .6, "whoosh-fast.wav", .25);
+// b1 : la vraie carte arrive avec un reflet
+const B = M.b1[0]; fin("#card", B, .6, { scale: .3, rotationY: -160 }, { scale: 1, rotationY: 0, ease: "back.out(1.3)" }); cue(B + .1, "bass.wav", .45);
+tl.fromTo("#fb1 .shine", { x: -700 }, { x: 700, duration: .9, ease: "power2.inOut", immediateRender: false }, B + 1.0); cue(B + 1.0, "sparkle.wav", .3);
+// b2 : la cloche sonne
+const C = M.b2[0]; tl.fromTo("#fb2 .bell", { rotation: 0 }, { keyframes: [{ rotation: -22 }, { rotation: 18 }, { rotation: -12 }, { rotation: 8 }, { rotation: 0 }], duration: .8, immediateRender: false }, C + .6);
+cue(C + .6, "notif-positive.wav", .4); fin("#fb2 .nb", C + .4, .45, { y: 80, opacity: 0 }, { y: 0, opacity: 1, ease: "back.out(1.8)" });
+// b3 : tampons rapides puis confettis
+const D3 = M.b3[0]; for (let j = 0; j < 8; j++) { const tt = D3 + .5 + j * .22; fin("#t" + j, tt, .18, { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(tt, "pop-hard.wav", .16); }
+const CF = D3 + .5 + 8 * .22 + .1; cue(CF, "sparkle.wav", .4); cue(CF, "cut_hit_sub.wav", .3);
+document.querySelectorAll("#conf i").forEach(function (q) { show(q, CF, CF + 1.6); tl.fromTo(q, { x: 0, y: 0, rotation: 0, opacity: 1 }, { x: +q.dataset.x, y: +q.dataset.y + 700, rotation: +q.dataset.r, opacity: 0, duration: 1.6, ease: "power2.out", immediateRender: false }, CF); });
+// b4 : barres et chiffres
+const E4 = M.b4[0]; fin("#fb4 .bars i", E4 + .4, .5, { scaleY: 0 }, { scaleY: 1, stagger: .07, ease: "back.out(1.6)" });
+[["q1", 128], ["q2", 74], ["q3", 31]].forEach(function (s, j) { const o = { v: 0 }; tl.to(o, { v: s[1], duration: 1.1, ease: "power2.out", onUpdate: function () { document.getElementById(s[0]).textContent = Math.round(o.v); } }, E4 + .4 + j * .12);
+  tl.call(function () { document.getElementById(s[0]).textContent = "0"; }, null, 0); }); cue(E4 + .4, "type-click.wav", .2);
+// b5 : lune, reflet
+const F5 = M.b5[0]; show("#moon", F5 + .3, F5 + M.b5[1]); fin("#moon", F5 + .3, .6, { y: 60, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: 0, ease: "back.out(1.6)" });
+tl.fromTo("#fb5 .shine", { x: -700 }, { x: 700, duration: .9, ease: "power2.inOut", immediateRender: false }, F5 + .8);
+// b6 : fin
+const G6 = M.b6[0]; show("#endc", G6 + .4, null); fin("#endc .cta", G6 + .4, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(G6 + .4, "pop-hard.wav", .3);
+fin("#endc .url", G6 + .8, .45, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); cue(G6, "bass.wav", .4);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("KADIO CARD 2", css, body, js, T, ("m31", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re

@@ -34,7 +34,7 @@ C.update({
  "mur": dict(fond="fond_mur.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "« ÇA PAYE PAS »"), ("B", "LE MUR"), ("I", "prends ta vie en main")], pill="Kadio Network · partenaires"),
  "kadiotv": dict(fond="fond_kadiotv.jpg", a="#1a2cff", b="#c9d4ff", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "KADIO TV"), ("B", "NOS ŒUVRES"), ("I", "tresses · twists · coupes")], pill="Kadio Coiffure · Longueuil"),
  "k20h": dict(fond="fond_k20h.jpg", a="#ff2d55", b="#ffd0da", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "FLASH SPÉCIAL"), ("B", "KADIO 20H"), ("I", "le journal de la coiffure")], pill="Météo capillaire incluse"),
- "kcard": dict(fond="fond_kcard.jpg", a="#1B1736", b="#ffd9d3", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "CARTE D'AFFAIRES"), ("B", "KADIO CARD"), ("I", "qui ne se perd jamais")], pill="Rappels · fidélité · points"),
+ "kcard": dict(fond="fond_kcard.jpg", a="#1B1736", b="#ffd9d3", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "CARTE D'AFFAIRES"), ("B", "KADIO CARD"), ("I", "qui ne se perd jamais")], pill="Rappels · fidélité · points", brand="KADIOCARD.ORG"),
  "serv_coupe": dict(fond=PH + "s_coupe.jpg", a="#13294b", b="#9cc2ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE"), ("B", "& BARBE"), ("I", "nette & dessinée")], pill="50 $ · 60 $"),
 })
 n = sys.argv[1]; c = C[n]
@@ -53,7 +53,7 @@ body {{ margin: 0; width: 1080px; height: 1920px; position: relative; overflow: 
 .pill {{ display: inline-block; margin-top: 46px; padding: 24px 50px; border-radius: 999px; background: {c['a']}; color: #fff; font: 900 50px ID; }}
 .brand {{ margin-top: 30px; color: rgba(255,255,255,.9); font: 900 34px ID; letter-spacing: .3em; }}
 </style></head><body><div class="bg"></div><div class="sh"></div>
-<div class="box">{lines}<div class="pill">{c["pill"]}</div><div class="brand">KADIO COIFFURE</div></div></body></html>"""
+<div class="box">{lines}<div class="pill">{c["pill"]}</div><div class="brand">{c.get("brand", "KADIO COIFFURE")}</div></div></body></html>"""
 open(os.path.join(H, n + ".html"), "w").write(html)
 import subprocess
 js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto(process.argv[1]);await p.waitForTimeout(600);await p.screenshot({path:process.argv[2],type:'jpeg',quality:92});await b.close();})();"
