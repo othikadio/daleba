@@ -34,6 +34,7 @@ C.update({
  "mur": dict(fond="fond_mur.jpg", a="#B8922A", b="#f0d488", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "« ÇA PAYE PAS »"), ("B", "LE MUR"), ("I", "prends ta vie en main")], pill="Kadio Network · partenaires"),
  "kadiotv": dict(fond="fond_kadiotv.jpg", a="#1a2cff", b="#c9d4ff", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "KADIO TV"), ("B", "NOS ŒUVRES"), ("I", "tresses · twists · coupes")], pill="Kadio Coiffure · Longueuil"),
  "k20h": dict(fond="fond_k20h.jpg", a="#ff2d55", b="#ffd0da", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "FLASH SPÉCIAL"), ("B", "KADIO 20H"), ("I", "le journal de la coiffure")], pill="Météo capillaire incluse"),
+ "kcard": dict(fond="fond_kcard.jpg", a="#1B1736", b="#ffd9d3", serif="cormorant-garamond-latin-600-italic.woff2", l=[("s", "CARTE D'AFFAIRES"), ("B", "KADIO CARD"), ("I", "qui ne se perd jamais")], pill="Rappels · fidélité · points"),
  "serv_coupe": dict(fond=PH + "s_coupe.jpg", a="#13294b", b="#9cc2ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE"), ("B", "& BARBE"), ("I", "nette & dessinée")], pill="50 $ · 60 $"),
 })
 n = sys.argv[1]; c = C[n]
