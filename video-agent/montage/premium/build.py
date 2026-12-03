@@ -3401,89 +3401,92 @@ elif F in ("kcard", "kcard_en"):
         shutil.copy(os.path.join(VD, k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
         vo.append(dict(file=k + ".wav", t=round(t + .35, 2))); M[k] = (round(t, 2), round(d + .9, 2), round(t + .35, 2), round(d, 2)); t += d + .9
     T = round(t + 1.0, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
-    NAVY, CREAM, CORAL = "#1B1736", "#FAF6EE", "#FF5A45"
+    NAVY, CREAM, CORAL = "#1A1514", "#F4F1EC", "#9E1B2C"
     css = """
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-600-normal.woff2); font-weight: 600; }
 @font-face { font-family: IS; src: url(fonts/instrument-sans-latin-400-normal.woff2); font-weight: 400; }
 @font-face { font-family: IS; src: url(fonts/instrument-sans-latin-600-normal.woff2); font-weight: 600; }
 @font-face { font-family: IS; src: url(fonts/instrument-sans-latin-700-normal.woff2); font-weight: 700; }
 @font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
-#root { background: #FAF6EE; color: #1B1736; font-family: IS; }
+#root { background: #F4F1EC; color: #1A1514; font-family: IS; }
 #bg { position: absolute; inset: 0; }
 .sc { position: absolute; inset: 0; visibility: hidden; }
 .tag { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
 .tag .p { display: inline-block; padding: 12px 26px; border-radius: 999px; font: 700 30px IS; letter-spacing: .16em; background: rgba(255,255,255,.22); color: #fff; border: 2px solid rgba(255,255,255,.45); }
-.tag .h { margin-top: 22px; font: 700 92px/0.98 IS; letter-spacing: -.035em; color: #fff; padding: 0 60px; }
-.dark .tag .p { background: rgba(27,23,54,.08); color: #1B1736; border-color: rgba(27,23,54,.2); } .dark .tag .h { color: #1B1736; }
-.logo { font: 900 64px ID; letter-spacing: -.02em; } .logo b { color: #FF5A45; }
+.tag .h { margin-top: 22px; font: 500 76px/1.04 PF; letter-spacing: -.01em; text-transform: uppercase; color: #fff; padding: 0 60px; }
+.dark .tag .p { background: rgba(26,21,20,.08); color: #1A1514; border-color: rgba(26,21,20,.2); } .dark .tag .h { color: #1A1514; }
+.logo { font: 600 52px PF; letter-spacing: .06em; } .logo b { color: #9E1B2C; }
 /* carte KADIO */
 .kc { position: absolute; width: 760px; height: 470px; border-radius: 44px; padding: 44px 48px; color: #fff; overflow: hidden;
-  background: radial-gradient(120% 120% at 100% 0%, #8a2a36 0%, #3a1a3a 35%, #1B1736 65%, #221c48 100%); box-shadow: 0 40px 100px rgba(27,23,54,.45); }
-.kc .lg { font: 900 34px ID; } .kc .lg b { color: #FF5A45; }
+  background: radial-gradient(120% 120% at 100% 0%, #a3202f 0%, #7a1424 40%, #4a0a12 100%); box-shadow: 0 40px 100px rgba(26,21,20,.45); }
+.kc .lg { font: 600 30px PF; letter-spacing: .08em; } .kc .lg b { color: #D6C7B2; }
 .kc .chip { position: absolute; right: 48px; top: 44px; width: 96px; height: 70px; border-radius: 18px; background: linear-gradient(135deg, #f3d07a, #c99a2e); }
-.kc .nm { margin-top: 46px; font: 700 64px IS; letter-spacing: -.02em; } .kc .ty { font: 400 30px IS; opacity: .8; }
-.kc .qt { margin-top: 14px; font: italic 600 30px IS; color: #FF5A45; }
+.kc .nm { margin-top: 46px; font: 500 64px PF; letter-spacing: -.02em; } .kc .ty { font: 400 30px IS; opacity: .8; }
+.kc .qt { margin-top: 14px; font: italic 500 30px PF; color: #D6C7B2; }
 .kc .st { position: absolute; left: 48px; bottom: 40px; display: flex; gap: 12px; }
 .kc .st i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.6); }
 .kc .shine { position: absolute; inset: -50%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); }
 /* téléphone */
-.phn { position: absolute; left: 50%; width: 620px; height: 1240px; margin-left: -310px; border-radius: 86px; background: #0f0d22; border: 14px solid #2a2550; box-shadow: 0 50px 120px rgba(0,0,0,.35); overflow: hidden; }
+.phn { position: absolute; left: 50%; width: 620px; height: 1240px; margin-left: -310px; border-radius: 86px; background: #120e0d; border: 14px solid #3a2c28; box-shadow: 0 50px 120px rgba(0,0,0,.35); overflow: hidden; }
 .phn .nt { position: absolute; left: 50%; top: 18px; width: 170px; height: 38px; margin-left: -85px; border-radius: 20px; background: #000; z-index: 5; }
 .phn .in { position: absolute; inset: 0; padding: 90px 30px 30px; }
 .phn .kc { width: 560px; height: 345px; padding: 30px 34px; border-radius: 34px; position: relative; } .phn .kc .nm { font-size: 46px; margin-top: 26px; } .phn .kc .lg { font-size: 26px; }
 .phn .kc .chip { width: 70px; height: 52px; right: 34px; top: 30px; } .phn .kc .ty { font-size: 24px; } .phn .kc .qt { font-size: 22px; }
-.btn { margin-top: 18px; padding: 26px; border-radius: 999px; background: #fff; color: #1B1736; text-align: center; font: 700 34px IS; }
-.btn.c { background: #FF5A45; color: #fff; }
+.btn { margin-top: 18px; padding: 26px; border-radius: 999px; background: #fff; color: #1A1514; text-align: center; font: 700 34px IS; }
+.btn.c { background: #9E1B2C; color: #fff; }
 .wal { font: 700 30px IS; color: #fff; display: flex; justify-content: space-between; margin-bottom: 18px; }
 .wcard { height: 120px; border-radius: 26px; margin-bottom: -60px; position: relative; box-shadow: 0 -8px 20px rgba(0,0,0,.25); }
 /* notifications */
-.ls { position: absolute; inset: 0; background: linear-gradient(180deg, #5b4bff, #1B1736); }
+.ls { position: absolute; inset: 0; background: linear-gradient(180deg, #7a1424, #1A1514); }
 .ls .tm { text-align: center; color: #fff; font: 700 150px IS; margin-top: 120px; letter-spacing: -.03em; } .ls .dt { text-align: center; color: rgba(255,255,255,.85); font: 600 32px IS; }
-.nf { position: absolute; left: 24px; right: 24px; padding: 22px 24px; border-radius: 30px; background: rgba(255,255,255,.88); color: #1B1736; display: flex; gap: 18px; align-items: center; font: 600 28px/1.25 IS; }
-.nf .ic { width: 70px; height: 70px; border-radius: 18px; background: #1B1736; color: #FF5A45; display: grid; place-items: center; font: 900 34px ID; flex: none; }
-.nf small { display: block; font: 700 22px IS; color: #6E6A85; }
+.nf { position: absolute; left: 24px; right: 24px; padding: 22px 24px; border-radius: 30px; background: rgba(255,255,255,.88); color: #1A1514; display: flex; gap: 18px; align-items: center; font: 600 28px/1.25 IS; }
+.nf .ic { width: 70px; height: 70px; border-radius: 18px; background: #1A1514; color: #9E1B2C; display: grid; place-items: center; font: 900 34px ID; flex: none; }
+.nf small { display: block; font: 700 22px IS; color: #645955; }
 /* tampons */
 .stamps { position: absolute; left: 100px; right: 100px; top: 760px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
-.stamps i { aspect-ratio: 1; border-radius: 50%; border: 8px dashed rgba(255,255,255,.75); display: grid; place-items: center; font: 900 90px ID; color: #FF5A45; font-style: normal; position: relative; }
-.stamps i b { position: absolute; inset: -8px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 900 90px ID; color: #FF5A45; }
-.gift { position: absolute; left: 50%; top: 1260px; transform: translateX(-50%); padding: 30px 60px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 54px IS; white-space: nowrap; }
+.stamps i { aspect-ratio: 1; border-radius: 50%; border: 8px dashed rgba(255,255,255,.75); display: grid; place-items: center; font: 900 90px ID; color: #9E1B2C; font-style: normal; position: relative; }
+.stamps i b { position: absolute; inset: -8px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 900 90px ID; color: #9E1B2C; }
+.gift { position: absolute; left: 50%; top: 1260px; transform: translateX(-50%); padding: 30px 60px; border-radius: 999px; background: #F4F1EC; color: #1A1514 !important; color: #fff; font: 700 54px IS; white-space: nowrap; }
 /* points */
-.pts { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font: 900 260px/1 ID; color: #fff; letter-spacing: -.05em; } .pts small { display: block; font: 700 50px IS; letter-spacing: .1em; margin-top: 10px; }
+.pts { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font: 500 260px/1 PF; color: #fff; letter-spacing: -.05em; } .pts small { display: block; font: 700 50px IS; letter-spacing: .1em; margin-top: 10px; }
 .bar { position: absolute; left: 120px; right: 120px; top: 1080px; height: 44px; border-radius: 999px; background: rgba(255,255,255,.3); overflow: hidden; } .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #fff; border-radius: 999px; }
-.plus { position: absolute; padding: 16px 30px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 44px IS; }
-.unl { position: absolute; left: 50%; top: 1200px; transform: translateX(-50%); padding: 28px 52px; border-radius: 30px; background: #fff; color: #1B1736; font: 700 48px IS; white-space: nowrap; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+.plus { position: absolute; padding: 16px 30px; border-radius: 999px; background: #1A1514; color: #fff; font: 700 44px IS; }
+.unl { position: absolute; left: 50%; top: 1200px; transform: translateX(-50%); padding: 28px 52px; border-radius: 30px; background: #fff; color: #1A1514; font: 700 48px IS; white-space: nowrap; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
 /* tableau de bord */
-.db { position: absolute; left: 60px; right: 60px; top: 520px; padding: 40px; border-radius: 44px; background: #fff; box-shadow: 0 40px 100px rgba(27,23,54,.18); }
+.db { position: absolute; left: 60px; right: 60px; top: 520px; padding: 40px; border-radius: 44px; background: #fff; box-shadow: 0 40px 100px rgba(26,21,20,.18); }
 .db .hd { display: flex; justify-content: space-between; align-items: center; font: 700 34px IS; }
 .kp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
-.kp div { padding: 24px 20px; border-radius: 26px; background: #FAF6EE; font: 600 26px/1.2 IS; color: #6E6A85; } .kp b { display: block; font: 900 74px ID; color: #1B1736; font-variant-numeric: tabular-nums; }
-.kp div:nth-child(2) b { color: #FF5A45; }
-.cl { margin-top: 22px; display: flex; align-items: center; gap: 18px; padding: 20px; border-radius: 24px; border: 2px solid #eee6d8; font: 700 30px IS; }
-.cl .av { width: 64px; height: 64px; border-radius: 50%; background: #1B1736; color: #fff; display: grid; place-items: center; font: 700 28px IS; flex: none; }
-.cl small { display: block; font: 600 22px IS; color: #6E6A85; } .cl .ok { margin-left: auto; padding: 14px 22px; border-radius: 999px; background: #FF5A45; color: #fff; font: 700 24px IS; white-space: nowrap; position: relative; }
+.kp div { padding: 24px 20px; border-radius: 26px; background: #F4F1EC; font: 600 26px/1.2 IS; color: #645955; } .kp b { display: block; font: 900 74px ID; color: #1A1514; font-variant-numeric: tabular-nums; }
+.kp div:nth-child(2) b { color: #9E1B2C; }
+.cl { margin-top: 22px; display: flex; align-items: center; gap: 18px; padding: 20px; border-radius: 24px; border: 2px solid #E5DDD2; font: 700 30px IS; }
+.cl .av { width: 64px; height: 64px; border-radius: 50%; background: #1A1514; color: #fff; display: grid; place-items: center; font: 700 28px IS; flex: none; }
+.cl small { display: block; font: 600 22px IS; color: #645955; } .cl .ok { margin-left: auto; padding: 14px 22px; border-radius: 999px; background: #9E1B2C; color: #fff; font: 700 24px IS; white-space: nowrap; position: relative; }
 .cl .ok em { position: absolute; inset: 0; border-radius: 999px; background: #2e9e5b; display: grid; place-items: center; font-style: normal; opacity: 0; }
 /* pour qui / tarifs */
 .who { position: absolute; left: 60px; right: 60px; top: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .who div { padding: 30px; border-radius: 30px; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.4); color: #fff; font: 700 42px IS; display: flex; gap: 18px; align-items: center; } .who span { font-size: 64px; }
 .pr { position: absolute; left: 60px; right: 60px; top: 1010px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.pr div { padding: 30px 14px; border-radius: 30px; background: #fff; text-align: center; color: #1B1736; font: 600 26px IS; } .pr b { display: block; font: 900 84px ID; letter-spacing: -.04em; } .pr div:nth-child(2) { background: #FF5A45; color: #fff; transform: scale(1.06); }
-.prn { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; color: #fff; font: 600 32px IS; opacity: .92; }
+.pr div { padding: 30px 14px; border-radius: 30px; background: #fff; text-align: center; color: #1A1514; font: 600 26px IS; } .pr b { display: block; font: 500 80px PF; } .pr small { display: block; margin-top: 8px; font: 600 22px IS; opacity: .75; } .pr div:nth-child(2) { background: #9E1B2C; color: #fff; transform: scale(1.06); }
+.prn { position: absolute; left: 70px; right: 70px; top: 1330px; text-align: center; color: #fff; font: 600 27px/1.45 IS; opacity: .92; }
 /* fin */
-.end .lgb { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: 900 150px/0.9 ID; letter-spacing: -.04em; color: #fff; } .end .lgb b { color: #1B1736; display: block; }
-.end .tl { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font: italic 600 48px IS; color: #fff; }
-.end .cta { position: absolute; left: 50%; top: 1040px; transform: translateX(-50%); padding: 34px 70px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 58px IS; white-space: nowrap; }
+.end .lgb { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: 500 150px/0.95 PF; letter-spacing: .02em; color: #F4F1EC; } .end .lgb b { color: #D6C7B2; display: block; font-style: italic; }
+.end .tl { position: absolute; left: 0; right: 0; top: 920px; text-align: center; font: italic 500 50px PF; color: #fff; }
+.end .cta { position: absolute; left: 50%; top: 1060px; transform: translateX(-50%); padding: 34px 70px; border-radius: 999px; background: #F4F1EC; color: #1A1514; font: 700 58px IS; white-space: nowrap; }
 .end .url { position: absolute; left: 0; right: 0; top: 1220px; text-align: center; color: #fff; font: 700 44px IS; }
 /* poubelle / carte papier */
-.paper { position: absolute; left: 240px; top: 600px; width: 600px; height: 340px; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px rgba(27,23,54,.2); padding: 40px; color: #1B1736; }
-.paper .n { font: 700 50px IS; } .paper .l { margin-top: 18px; height: 16px; border-radius: 8px; background: #e7e1d4; } .paper .l.s { width: 60%; }
-.bin { position: absolute; left: 390px; top: 1180px; width: 300px; height: 340px; } .bin .lid { position: absolute; left: -20px; right: -20px; top: 0; height: 40px; border-radius: 14px; background: #1B1736; transform-origin: 10% 100%; }
-.bin .bd { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; border-radius: 0 0 40px 40px; background: repeating-linear-gradient(90deg, #2a2550 0 40px, #1B1736 40px 80px); }
+.paper { position: absolute; left: 240px; top: 600px; width: 600px; height: 340px; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px rgba(26,21,20,.2); padding: 40px; color: #1A1514; }
+.paper .n { font: 700 50px IS; } .paper .l { margin-top: 18px; height: 16px; border-radius: 8px; background: #E5DDD2; } .paper .l.s { width: 60%; }
+.bin { position: absolute; left: 390px; top: 1180px; width: 300px; height: 340px; } .bin .lid { position: absolute; left: -20px; right: -20px; top: 0; height: 40px; border-radius: 14px; background: #1A1514; transform-origin: 10% 100%; }
+.bin .bd { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; border-radius: 0 0 40px 40px; background: repeating-linear-gradient(90deg, #3a2c28 0 40px, #1A1514 40px 80px); }
 /* QR porte */
 .door { position: absolute; left: 60px; top: 520px; width: 420px; height: 600px; border-radius: 30px; background: #fff; padding: 30px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
-.door .q { width: 340px; height: 340px; margin: 10px auto; display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; } .door .q i { background: #1B1736; } .door .q i.o { background: transparent; }
-.door .t { font: 700 34px IS; } .door .s { font: 600 26px IS; color: #6E6A85; margin-top: 8px; }
-.door .lg { font: 900 38px ID; margin-bottom: 10px; } .door .lg b { color: #FF5A45; }
+.door .q { width: 340px; height: 340px; margin: 10px auto; display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; } .door .q i { background: #1A1514; } .door .q i.o { background: transparent; }
+.door .t { font: 700 34px IS; } .door .s { font: 600 26px IS; color: #645955; margin-top: 8px; }
+.door .lg { font: 600 34px PF; letter-spacing: .06em; margin-bottom: 10px; } .door .lg b { color: #9E1B2C; }
 .phn.sm { left: auto; right: 60px; margin: 0; width: 470px; height: 940px; top: 480px; border-radius: 70px; }
-.scan { position: absolute; left: 0; right: 0; height: 8px; background: #FF5A45; box-shadow: 0 0 30px #FF5A45; top: 60px; z-index: 4; }
+.scan { position: absolute; left: 0; right: 0; height: 8px; background: #9E1B2C; box-shadow: 0 0 30px #9E1B2C; top: 60px; z-index: 4; }
 /* sous-titres */
 .cap { position: absolute; left: 60px; right: 60px; top: 1640px; text-align: center; font: 700 48px/1.2 IS; visibility: hidden; z-index: 50; }
 .cap .w { display: inline-block; margin: 0 .1em; opacity: .38; }
@@ -3496,10 +3499,10 @@ elif F in ("kcard", "kcard_en"):
     TAG = lambda p, h: f'<div class="tag"><div class="p">{e(p)}</div><div class="h">{h}</div></div>'
     SC = {
      "k0": ("dark", TAG("CARTE PAPIER", "Ça se perd.<br>Ça se jette.") + '<div class="paper"><div class="n">Atelier Lumière</div><div class="l"></div><div class="l s"></div><div class="l"></div></div><div class="bin"><div class="lid"></div><div class="bd"></div></div>'),
-     "k1": ("", '<div class="tag"><div class="h" style="font:900 120px/0.9 ID">KADIO<br><span style="color:#1B1736">CARD</span></div></div><div id="k1c" style="position:absolute;left:160px;top:760px">' + KC('<div class="st">' + '<i></i>' * 8 + '</div>') + '</div><div class="tag" style="top:1320px"><div class="h" style="font:italic 600 60px IS">La carte qui ne se perd jamais.</div></div>'),
+     "k1": ("", '<div class="tag"><div class="h" style="font:500 130px/0.95 PF">KADIO<br><span style="color:#D6C7B2;font-style:italic">CARD</span></div></div><div id="k1c" style="position:absolute;left:160px;top:760px">' + KC('<div class="st">' + '<i></i>' * 8 + '</div>') + '</div><div class="tag" style="top:1320px"><div class="h" style="font:italic 500 60px PF;text-transform:none">La carte qui ne se perd jamais.</div></div>'),
      "k2": ("", TAG("CÔTÉ CLIENT", "Un scan.<br>Dans le téléphone.") + f'<div class="door"><div class="lg">KADIO <b>CARD</b></div><div class="q">{qr}</div><div class="t">Scannez-moi</div><div class="s">Aucune appli à installer</div></div>'
-            + '<div class="phn sm"><div class="nt"></div><div class="in" style="padding:80px 22px"><div class="scan"></div><div class="wal"><span>Wallet</span><span>+</span></div><div class="wcard" style="background:#2b6cff"></div><div class="wcard" style="background:#13a89e"></div><div id="k2c" style="transform:scale(.74);transform-origin:0 0;margin-top:70px">' + KC() + '</div><div class="btn" id="k2b" style="margin-top:-60px;font-size:26px">Apple Wallet · Google Wallet</div></div></div>'),
-     "k3": ("", TAG("CARTE D'AFFAIRES", "Toujours<br>à portée de main.") + '<div class="phn" style="top:500px;height:1100px"><div class="nt"></div><div class="in">' + KC() + '<div class="btn c" id="k3a">📞 Appeler</div><div class="btn" id="k3b">👤 Ajouter aux contacts</div><div class="btn" id="k3c">📍 Itinéraire</div></div></div>'),
+            + '<div class="phn sm"><div class="nt"></div><div class="in" style="padding:80px 22px"><div class="scan"></div><div class="wal"><span>Wallet</span><span>+</span></div><div class="wcard" style="background:#D6C7B2"></div><div class="wcard" style="background:#645955"></div><div id="k2c" style="transform:scale(.74);transform-origin:0 0;margin-top:70px">' + KC() + '</div><div class="btn" id="k2b" style="margin-top:-60px;font-size:26px">Apple Wallet · Google Wallet</div></div></div>'),
+     "k3": ("dark", TAG("CARTE D'AFFAIRES", "Toujours<br>à portée de main.") + '<div class="phn" style="top:500px;height:1100px"><div class="nt"></div><div class="in">' + KC() + '<div class="btn c" id="k3a">📞 Appeler</div><div class="btn" id="k3b">👤 Ajouter aux contacts</div><div class="btn" id="k3c">📍 Itinéraire</div></div></div>'),
      "k4": ("", TAG("RAPPELS AUTOMATIQUES", "Il revient.<br>Sans que tu relances.") + '<div class="phn" style="top:520px;height:1080px"><div class="nt"></div><div class="ls"><div class="tm">9:41</div><div class="dt">mardi 9 décembre</div>'
             + '<div class="nf" id="n1" style="top:420px"><div class="ic">K</div><div><small>ATELIER LUMIÈRE · il y a 2 sem.</small>Ça fait 3 semaines ✂️ Ta place t\'attend !</div></div>'
             + '<div class="nf" id="n2" style="top:590px"><div class="ic">K</div><div><small>ATELIER LUMIÈRE · maintenant</small>Rappel : réserve ton prochain soin.</div></div>'
@@ -3510,15 +3513,15 @@ elif F in ("kcard", "kcard_en"):
      "k7": ("dark", TAG("CÔTÉ COMMERÇANT", "Tu vois tout.") + '<div class="db"><div class="hd"><span class="logo" style="font-size:40px">KADIO <b>CARD</b></span><span>Tableau de bord</span></div>'
             + '<div class="kp"><div><b id="d1">0</b>cartes ajoutées</div><div><b id="d2">0</b>clients revenus</div><div><b id="d3">0</b>rappels prévus</div></div>'
             + '<div class="cl"><div class="av">AM</div><div>Aminata M.<small>Dernière visite : il y a 21 j</small></div><div class="ok" id="ok1">Confirmer le passage<em>✓ Venu(e)</em></div></div>'
-            + '<div class="cl"><div class="av">JT</div><div>Jordan T.<small>Prochain rappel : demain</small></div><div class="ok" style="background:#1B1736">Rappel prévu</div></div>'
-            + '<div class="cl"><div class="av">SK</div><div>Sophie K.<small>A ajouté la carte · aujourd\'hui</small></div><div class="ok" style="background:#13a89e">Nouvelle</div></div></div>'),
+            + '<div class="cl"><div class="av">JT</div><div>Jordan T.<small>Prochain rappel : demain</small></div><div class="ok" style="background:#1A1514">Rappel prévu</div></div>'
+            + '<div class="cl"><div class="av">SK</div><div>Sophie K.<small>A ajouté la carte · aujourd\'hui</small></div><div class="ok" style="background:#645955">Nouvelle</div></div></div>'),
      "k8": ("", TAG("POUR QUI ?", "Pour tous ceux<br>qui ont des clients.") + '<div class="who"><div><span>💈</span>Salons</div><div><span>🍽️</span>Restaurants</div><div><span>🎪</span>Artistes</div><div><span>💼</span>Indépendants</div></div>'
-            + '<div class="pr"><div><b>19 $</b>/mois<br>Essentielle</div><div><b>49 $</b>/mois<br>Pro</div><div><b>99 $</b>/mois<br>Premium</div></div><div class="prn">En dollars canadiens, taxes en sus · annulable en tout temps<br>Mise en place unique au premier paiement</div>'),
+            + '<div class="pr"><div><b>15 $</b>/mois<br>Essentielle<small>1<sup>er</sup> mois 94 $</small></div><div><b>39 $</b>/mois<br>Pro<small>1<sup>er</sup> mois 268 $</small></div><div><b>79 $</b>/mois<br>Premium<small>1<sup>er</sup> mois 458 $</small></div></div><div class="prn">1<sup>er</sup> mois clé en main : conception, cartes, QR, mise en service, formation<br>En dollars canadiens · taxes en sus · sans engagement</div>'),
      "k9": ("end", '<div class="lgb">KADIO<b>CARD</b></div><div class="tl">La carte qui ne se perd jamais.</div><div class="cta">Crée ta carte</div><div class="url">kadiocard.org</div>'),
     }
-    PAL = {"k0": ("#FFF7EA", "#FAF6EE", "#efe4cf"), "k1": ("#ff8a6e", "#FF5A45", "#c2311f"), "k2": ("#8f7bff", "#5b4bff", "#2a1f8a"), "k3": ("#3fe0d0", "#13a89e", "#063c3a"),
-           "k4": ("#6fa8ff", "#2b6cff", "#0b2a7a"), "k5": ("#ff8a6e", "#FF5A45", "#b5281a"), "k6": ("#ffd36a", "#f0a91a", "#8a5300"), "k7": ("#FFF7EA", "#FAF6EE", "#efe4cf"),
-           "k8": ("#c79bff", "#8e5cff", "#2a0f5a"), "k9": ("#ff8a6e", "#FF5A45", "#c2311f")}
+    PAL = {"k0": ("#FAF8F5", "#F4F1EC", "#E5DDD2"), "k1": ("#a3202f", "#5a0f18", "#1A1514"), "k2": ("#6a1d45", "#33102a", "#140a10"), "k3": ("#FAF8F5", "#F4F1EC", "#E5DDD2"),
+           "k4": ("#b3263a", "#6B0F1A", "#1f0c0e"), "k5": ("#8a6a3a", "#3a2a18", "#15100b"), "k6": ("#c79a5a", "#6b4a22", "#1c140c"), "k7": ("#FAF8F5", "#F4F1EC", "#E5DDD2"),
+           "k8": ("#7a4a3e", "#3a221c", "#120e0d"), "k9": ("#a3202f", "#5a0f18", "#1A1514")}
     body = '<div id="bg"></div>' + "".join(f'<div class="sc {SC[k][0]}" id="{k}">{SC[k][1]}</div>' for k in K)
     body += "".join(f'<div class="cap" id="c{k}" style="color:{NAVY if SC[k][0] == "dark" else "#fff"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
     body += '<div id="ripple"></div><div id="finger"></div>'
@@ -3578,7 +3581,7 @@ fin(".pr div", I8 + 2.6, .4, { opacity: 0, y: 60 }, { opacity: 1, y: 0, stagger:
 const J9 = M.k9[0]; fin(".end .lgb", J9 + .2, .6, { scale: 1.4, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", ease: "power4.out" }); cue(J9 + .2, "bass.wav", .45);
 fin(".end .tl", J9 + .8, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); fin(".end .cta", J9 + 1.2, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(J9 + 1.2, "pop-hard.wav", .3); fin(".end .url", J9 + 1.6, .4, { opacity: 0 }, { opacity: 1 });
 """
-    TR = {'« La carte qui ne se perd jamais. »': '“The card that never gets lost.”', 'La carte qui ne se perd jamais.': 'The card that never gets lost.', 'Salon / beauté': 'Salon / beauty', 'CARTE PAPIER': 'PAPER CARD', 'Ça se perd.<br>Ça se jette.': 'Gets lost.<br>Gets tossed.', 'CÔTÉ CLIENT': 'FOR CLIENTS', 'Un scan.<br>Dans le téléphone.': 'One scan.<br>In their phone.', 'Scannez-moi': 'Scan me', 'Aucune appli à installer': 'No app to install', "CARTE D'AFFAIRES": 'BUSINESS CARD', 'Toujours<br>à portée de main.': 'Always<br>within reach.', '📞 Appeler': '📞 Call', '👤 Ajouter aux contacts': '👤 Add to contacts', '📍 Itinéraire': '📍 Directions', 'RAPPELS AUTOMATIQUES': 'AUTOMATIC REMINDERS', 'Il revient.<br>Sans que tu relances.': 'They come back.<br>No chasing.', 'mardi 9 décembre': 'Tuesday, December 9', 'ATELIER LUMIÈRE · il y a 2 sem.': 'ATELIER LUMIÈRE · 2 wks ago', "Ça fait 3 semaines ✂️ Ta place t'attend !": "It's been 3 weeks ✂️ Your spot is waiting!", 'ATELIER LUMIÈRE · maintenant': 'ATELIER LUMIÈRE · now', 'Rappel : réserve ton prochain soin.': 'Reminder: book your next treatment.', '✓ Je suis venu(e)': '✓ I came in', 'CARTE DE FIDÉLITÉ': 'LOYALTY CARD', 'Huit tampons.<br>Un soin offert.': 'Eight stamps.<br>One free treat.', '🎁 Soin offert !': '🎁 Free treat!', 'CARTE À POINTS': 'POINTS CARD', 'Il cumule.<br>Il revient.': 'They collect.<br>They return.', '🏆 Récompense débloquée': '🏆 Reward unlocked', 'CÔTÉ COMMERÇANT': 'FOR BUSINESSES', 'Tu vois tout.': 'You see everything.', 'Tableau de bord': 'Dashboard', 'cartes ajoutées': 'cards added', 'clients revenus': 'returning clients', 'rappels prévus': 'reminders set', 'Confirmer le passage': 'Confirm visit', '✓ Venu(e)': '✓ Visited', 'Dernière visite : il y a 21 j': 'Last visit: 21 days ago', 'Prochain rappel : demain': 'Next reminder: tomorrow', 'Rappel prévu': 'Reminder set', "A ajouté la carte · aujourd'hui": 'Added the card · today', '>Nouvelle<': '>New<', 'POUR QUI ?': 'WHO IS IT FOR?', 'Pour tous ceux<br>qui ont des clients.': 'For anyone<br>with clients.', 'Artistes': 'Artists', 'Indépendants': 'Freelancers', '/mois': '/month', 'Essentielle': 'Essential', 'En dollars canadiens, taxes en sus · annulable en tout temps<br>Mise en place unique au premier paiement': 'In Canadian dollars, plus taxes · cancel anytime<br>One-time setup fee on first payment', 'Crée ta carte': 'Create your card'}
+    TR = {'« La carte qui ne se perd jamais. »': '“The card that never gets lost.”', 'La carte qui ne se perd jamais.': 'The card that never gets lost.', 'Salon / beauté': 'Salon / beauty', 'CARTE PAPIER': 'PAPER CARD', 'Ça se perd.<br>Ça se jette.': 'Gets lost.<br>Gets tossed.', 'CÔTÉ CLIENT': 'FOR CLIENTS', 'Un scan.<br>Dans le téléphone.': 'One scan.<br>In their phone.', 'Scannez-moi': 'Scan me', 'Aucune appli à installer': 'No app to install', "CARTE D'AFFAIRES": 'BUSINESS CARD', 'Toujours<br>à portée de main.': 'Always<br>within reach.', '📞 Appeler': '📞 Call', '👤 Ajouter aux contacts': '👤 Add to contacts', '📍 Itinéraire': '📍 Directions', 'RAPPELS AUTOMATIQUES': 'AUTOMATIC REMINDERS', 'Il revient.<br>Sans que tu relances.': 'They come back.<br>No chasing.', 'mardi 9 décembre': 'Tuesday, December 9', 'ATELIER LUMIÈRE · il y a 2 sem.': 'ATELIER LUMIÈRE · 2 wks ago', "Ça fait 3 semaines ✂️ Ta place t'attend !": "It's been 3 weeks ✂️ Your spot is waiting!", 'ATELIER LUMIÈRE · maintenant': 'ATELIER LUMIÈRE · now', 'Rappel : réserve ton prochain soin.': 'Reminder: book your next treatment.', '✓ Je suis venu(e)': '✓ I came in', 'CARTE DE FIDÉLITÉ': 'LOYALTY CARD', 'Huit tampons.<br>Un soin offert.': 'Eight stamps.<br>One free treat.', '🎁 Soin offert !': '🎁 Free treat!', 'CARTE À POINTS': 'POINTS CARD', 'Il cumule.<br>Il revient.': 'They collect.<br>They return.', '🏆 Récompense débloquée': '🏆 Reward unlocked', 'CÔTÉ COMMERÇANT': 'FOR BUSINESSES', 'Tu vois tout.': 'You see everything.', 'Tableau de bord': 'Dashboard', 'cartes ajoutées': 'cards added', 'clients revenus': 'returning clients', 'rappels prévus': 'reminders set', 'Confirmer le passage': 'Confirm visit', '✓ Venu(e)': '✓ Visited', 'Dernière visite : il y a 21 j': 'Last visit: 21 days ago', 'Prochain rappel : demain': 'Next reminder: tomorrow', 'Rappel prévu': 'Reminder set', "A ajouté la carte · aujourd'hui": 'Added the card · today', '>Nouvelle<': '>New<', 'POUR QUI ?': 'WHO IS IT FOR?', 'Pour tous ceux<br>qui ont des clients.': 'For anyone<br>with clients.', 'Artistes': 'Artists', 'Indépendants': 'Freelancers', '/mois': '/month', 'Essentielle': 'Essential', '1<sup>er</sup> mois 94 $': '1st month $94', '1<sup>er</sup> mois 268 $': '1st month $268', '1<sup>er</sup> mois 458 $': '1st month $458', '<b>15 $</b>': '<b>$15</b>', '<b>39 $</b>': '<b>$39</b>', '<b>79 $</b>': '<b>$79</b>', '1<sup>er</sup> mois clé en main : conception, cartes, QR, mise en service, formation<br>En dollars canadiens · taxes en sus · sans engagement': 'Done-for-you 1st month: design, cards, QR, setup, training<br>In Canadian dollars · plus taxes · no commitment', 'En dollars canadiens, taxes en sus · annulable en tout temps<br>Mise en place unique au premier paiement': 'In Canadian dollars, plus taxes · cancel anytime<br>One-time setup fee on first payment', 'Crée ta carte': 'Create your card'}
     if EN:
         for a_ in sorted(TR, key=len, reverse=True): body = body.replace(a_, TR[a_])
     open(os.path.join(D, "index.html"), "w").write(page("KADIO CARD", css, body, js, T, ("m839", 0)))
@@ -3595,40 +3598,43 @@ elif F in ("kcard2", "kcard2_en"):
     T = round(t + .9, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
     X = (lambda fr, en: en if EN else fr)
     css = """
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-600-normal.woff2); font-weight: 600; }
 @font-face { font-family: IS; src: url(fonts/instrument-sans-latin-400-normal.woff2); font-weight: 400; }
 @font-face { font-family: IS; src: url(fonts/instrument-sans-latin-600-normal.woff2); font-weight: 600; }
 @font-face { font-family: IS; src: url(fonts/instrument-sans-latin-700-normal.woff2); font-weight: 700; }
 @font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
-#root { background: #FAF6EE; color: #fff; font-family: IS; }
+#root { background: #F4F1EC; color: #fff; font-family: IS; }
 #bg { position: absolute; inset: 0; }
-.mq { position: absolute; left: 0; white-space: nowrap; font: 900 260px/1 ID; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 3px rgba(255,255,255,.35); visibility: hidden; }
+.mq { position: absolute; left: 0; white-space: nowrap; font: 500 250px/1 PF; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 2px rgba(214,199,178,.45); visibility: hidden; }
 #stage { position: absolute; left: 0; right: 0; top: 620px; height: 560px; perspective: 1800px; z-index: 10; }
 #card { position: absolute; left: 160px; top: 40px; width: 760px; height: 470px; transform-style: preserve-3d; }
-.fc { position: absolute; inset: 0; border-radius: 44px; padding: 44px 48px; overflow: hidden; visibility: hidden; backface-visibility: hidden; box-shadow: 0 50px 120px rgba(27,23,54,.45); }
-.dk { background: radial-gradient(120% 120% at 100% 0%, #8a2a36 0%, #3a1a3a 35%, #1B1736 65%, #221c48 100%); color: #fff; }
-.lt { background: #fff; color: #1B1736; }
-.fc .lg { font: 900 34px ID; } .fc .lg b { color: #FF5A45; }
+.fc { position: absolute; inset: 0; border-radius: 44px; padding: 44px 48px; overflow: hidden; visibility: hidden; backface-visibility: hidden; box-shadow: 0 50px 120px rgba(26,21,20,.45); }
+.dk { background: radial-gradient(120% 120% at 100% 0%, #a3202f 0%, #7a1424 40%, #4a0a12 100%); color: #fff; }
+.lt { background: #fff; color: #1A1514; }
+.fc .lg { font: 600 30px PF; letter-spacing: .08em; } .fc .lg b { color: #9E1B2C; } .dk .lg b { color: #D6C7B2; }
 .fc .chip { position: absolute; right: 48px; top: 44px; width: 96px; height: 70px; border-radius: 18px; background: linear-gradient(135deg, #f3d07a, #c99a2e); }
-.fc .nm { margin-top: 40px; font: 700 64px IS; letter-spacing: -.02em; } .fc .ty { font: 400 30px IS; opacity: .8; } .fc .qt { margin-top: 12px; font: italic 600 30px IS; color: #FF5A45; }
+.fc .nm { margin-top: 40px; font: 500 64px PF; letter-spacing: -.02em; } .fc .ty { font: 400 30px IS; opacity: .8; } .fc .qt { margin-top: 12px; font: italic 500 30px PF; color: #D6C7B2; }
 .fc .shine { position: absolute; inset: -50%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); }
-.pp .n { font: 700 54px IS; color: #1B1736; } .pp .l { margin-top: 18px; height: 16px; border-radius: 8px; background: #e7e1d4; } .pp .s { width: 55%; }
+.pp .n { font: 700 54px IS; color: #1A1514; } .pp .l { margin-top: 18px; height: 16px; border-radius: 8px; background: #E5DDD2; } .pp .s { width: 55%; }
 .bell { position: absolute; right: 48px; top: 40px; font-size: 90px; transform-origin: 50% 10%; }
-.nb { margin-top: 60px; padding: 26px 28px; border-radius: 28px; background: #FAF6EE; color: #1B1736; font: 700 38px/1.25 IS; }
-.nb small { display: block; font: 700 24px IS; color: #6E6A85; margin-bottom: 6px; letter-spacing: .06em; }
-.stp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 40px; }
+.nb { margin-top: 60px; padding: 26px 28px; border-radius: 28px; background: #F4F1EC; color: #1A1514; font: 700 38px/1.25 IS; }
+.nb small { display: block; font: 700 24px IS; color: #645955; margin-bottom: 6px; letter-spacing: .06em; }
+.stp { display: grid; grid-template-columns: repeat(4, 96px); gap: 22px 30px; margin-top: 28px; }
 .stp i { aspect-ratio: 1; border-radius: 50%; border: 6px dashed rgba(255,255,255,.55); position: relative; }
-.stp i b { position: absolute; inset: -6px; border-radius: 50%; background: #FF5A45; display: grid; place-items: center; font: 900 56px ID; color: #fff; }
+.stp i b { position: absolute; inset: -6px; border-radius: 50%; background: #9E1B2C; display: grid; place-items: center; font: 900 56px ID; color: #fff; }
 .bars { position: absolute; left: 48px; right: 48px; bottom: 44px; height: 220px; display: flex; gap: 18px; align-items: flex-end; }
-.bars i { flex: 1; border-radius: 14px 14px 6px 6px; background: #FF5A45; transform-origin: 50% 100%; }
-.bars i:nth-child(odd) { background: #1B1736; }
-.kpi { display: flex; gap: 30px; margin-top: 18px; font: 600 24px IS; color: #6E6A85; } .kpi b { display: block; font: 900 58px ID; color: #1B1736; font-variant-numeric: tabular-nums; }
+.bars i { flex: 1; border-radius: 14px 14px 6px 6px; background: #9E1B2C; transform-origin: 50% 100%; }
+.bars i:nth-child(odd) { background: #1A1514; }
+.kpi { display: flex; gap: 30px; margin-top: 18px; font: 600 24px IS; color: #645955; } .kpi b { display: block; font: 900 58px ID; color: #1A1514; font-variant-numeric: tabular-nums; }
 #big { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; z-index: 12; }
-#big .h { position: absolute; left: 0; right: 0; font: 700 96px/0.98 IS; letter-spacing: -.035em; visibility: hidden; }
-#big .h em { font-style: normal; color: #1B1736; }
+#big .h { position: absolute; left: 0; right: 0; font: 500 88px/1.02 PF; text-transform: uppercase; visibility: hidden; }
+#big .h em { font-style: italic; color: #D6C7B2; } #big #hb0 em, #big #hb4 em { color: #9E1B2C; }
 #conf { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
 #conf i { position: absolute; width: 18px; height: 30px; border-radius: 4px; visibility: hidden; }
 #endc { position: absolute; left: 0; right: 0; top: 1260px; text-align: center; z-index: 14; visibility: hidden; }
-#endc .cta { display: inline-block; padding: 32px 70px; border-radius: 999px; background: #1B1736; color: #fff; font: 700 58px IS; }
+#endc .cta { display: inline-block; padding: 32px 70px; border-radius: 999px; background: #F4F1EC; color: #1A1514; font: 700 58px IS; }
 #endc .url { margin-top: 26px; font: 700 52px IS; color: #fff; letter-spacing: .02em; }
 .cap { position: absolute; left: 60px; right: 60px; top: 1650px; text-align: center; font: 700 50px/1.2 IS; visibility: hidden; z-index: 50; }
 .cap .w { display: inline-block; margin: 0 .1em; opacity: .38; }
@@ -3637,27 +3643,27 @@ elif F in ("kcard2", "kcard2_en"):
     FACES = {
      "b0": ("lt pp", '<div class="n">' + X("Ta carte", "Your card") + '</div><div class="l"></div><div class="l s"></div><div class="l"></div><div class="l s"></div>'),
      "b1": ("dk", '<div class="shine"></div><div class="lg">KADIO <b>CARD</b></div><div class="chip"></div><div class="nm">Atelier Lumière</div><div class="ty">' + X("Salon / beauté", "Salon / beauty") + '</div><div class="qt">' + X("« La carte qui ne se perd jamais. »", "“The card that never gets lost.”") + '</div>'),
-     "b2": ("lt", '<div class="lg" style="color:#1B1736">KADIO <b>CARD</b></div><div class="bell">🔔</div><div class="nb"><small>ATELIER LUMIÈRE · ' + X("MAINTENANT", "NOW") + '</small>' + X("Ça fait 3 semaines ✂️<br>Ta place t'attend !", "It's been 3 weeks ✂️<br>Your spot is waiting!") + '</div>'),
+     "b2": ("lt", '<div class="lg" style="color:#1A1514">KADIO <b>CARD</b></div><div class="bell">🔔</div><div class="nb"><small>ATELIER LUMIÈRE · ' + X("MAINTENANT", "NOW") + '</small>' + X("Ça fait 3 semaines ✂️<br>Ta place t'attend !", "It's been 3 weeks ✂️<br>Your spot is waiting!") + '</div>'),
      "b3": ("dk", '<div class="lg">KADIO <b>CARD</b> · <span style="font:600 28px IS;opacity:.85">' + X("8 TAMPONS = SOIN OFFERT", "8 STAMPS = FREE TREAT") + '</span></div><div class="stp">' + "".join(f'<i><b id="t{j}">K</b></i>' for j in range(8)) + '</div>'),
-     "b4": ("lt", '<div class="lg" style="color:#1B1736">KADIO <b>CARD</b> · <span style="font:600 28px IS;color:#6E6A85">' + X("TABLEAU DE BORD", "DASHBOARD") + '</span></div><div class="kpi"><div><b id="q1">0</b>' + X("cartes", "cards") + '</div><div><b id="q2" style="color:#FF5A45">0</b>' + X("revenus", "returned") + '</div><div><b id="q3">0</b>' + X("rappels", "reminders") + '</div></div><div class="bars">' + "".join(f'<i style="height:{h}%"></i>' for h in (35, 48, 42, 60, 58, 74, 70, 88, 100)) + '</div>'),
+     "b4": ("lt", '<div class="lg" style="color:#1A1514">KADIO <b>CARD</b> · <span style="font:600 28px IS;color:#645955">' + X("TABLEAU DE BORD", "DASHBOARD") + '</span></div><div class="kpi"><div><b id="q1">0</b>' + X("cartes", "cards") + '</div><div><b id="q2" style="color:#9E1B2C">0</b>' + X("revenus", "returned") + '</div><div><b id="q3">0</b>' + X("rappels", "reminders") + '</div></div><div class="bars">' + "".join(f'<i style="height:{h}%"></i>' for h in (35, 48, 42, 60, 58, 74, 70, 88, 100)) + '</div>'),
      "b5": ("dk", '<div class="shine"></div><div class="lg">KADIO <b>CARD</b></div><div class="chip"></div><div class="nm">Atelier Lumière</div><div class="ty">' + X("Salon / beauté", "Salon / beauty") + '</div><div class="qt">' + X("« La carte qui ne se perd jamais. »", "“The card that never gets lost.”") + '</div>'),
-     "b6": ("dk", '<div class="shine"></div><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font:900 120px/0.9 ID;letter-spacing:-.04em">KADIO<br><span style="color:#FF5A45">CARD</span></div></div></div>'),
+     "b6": ("dk", '<div class="shine"></div><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font:500 120px/0.95 PF;letter-spacing:.02em">KADIO<br><span style="color:#D6C7B2;font-style:italic">CARD</span></div></div></div>'),
     }
     BIG = {"b0": X("Et ce client…<br><em>il revient ?</em>", "And that client…<br><em>do they come back?</em>"), "b1": X("Elle vit dans<br><em>son téléphone.</em>", "It lives in<br><em>their phone.</em>"),
            "b2": X("Elle rappelle.<br><em>Au bon moment.</em>", "It reminds.<br><em>At the right time.</em>"), "b3": X("Elle compte.<br><em>Elle récompense.</em>", "It counts.<br><em>It rewards.</em>"),
            "b4": X("Toi, tu vois<br><em>tout.</em>", "You see<br><em>everything.</em>"), "b5": X("Elle travaille<br><em>pendant que tu dors.</em>", "It works<br><em>while you sleep.</em>"), "b6": X("Crée<br><em>la tienne.</em>", "Create<br><em>yours.</em>")}
     MQ = {"b0": X("PERDUE · JETÉE · OUBLIÉE · ", "LOST · TOSSED · FORGOTTEN · "), "b1": "WALLET · APPLE · GOOGLE · ", "b2": X("RAPPELS · RAPPELS · ", "REMINDERS · REMINDERS · "),
-          "b3": X("FIDÉLITÉ · POINTS · ", "LOYALTY · POINTS · "), "b4": "STATS · STATS · STATS · ", "b5": "24/7 · 24/7 · 24/7 · ", "b6": "KADIOCARD.ORG · "}
-    PAL = {"b0": ("#FFF7EA", "#efe4cf", "#d9ccb2"), "b1": ("#ff8a6e", "#FF5A45", "#b5281a"), "b2": ("#8fd3ff", "#2b8bff", "#0b3a8a"), "b3": ("#c79bff", "#8e5cff", "#3a1a7a"),
-           "b4": ("#7be0b0", "#1fae6a", "#0a4a2a"), "b5": ("#5b4bff", "#2a1f8a", "#120c3a"), "b6": ("#ff8a6e", "#FF5A45", "#b5281a")}
+          "b3": X("FIDÉLITÉ · POINTS · ", "LOYALTY · POINTS · "), "b4": "STATS · STATS · STATS · ", "b5": "24/7 · 24/7 · 24/7 · ", "b6": ""}
+    PAL = {"b0": ("#FAF8F5", "#F4F1EC", "#E5DDD2"), "b1": ("#a3202f", "#5a0f18", "#1A1514"), "b2": ("#6a1d45", "#33102a", "#140a10"), "b3": ("#b3263a", "#6B0F1A", "#1f0c0e"),
+           "b4": ("#FAF8F5", "#F4F1EC", "#E5DDD2"), "b5": ("#3a2a26", "#1f1716", "#0d0a09"), "b6": ("#a3202f", "#5a0f18", "#1A1514")}
     body = '<div id="bg"></div>' + "".join(f'<div class="mq" id="m{k}" style="top:{1230 + i % 2 * 40}px">{e(MQ[k] * 4)}</div>' for i, k in enumerate(K))
-    body += '<div id="big">' + "".join(f'<div class="h" id="h{k}" style="color:{"#1B1736" if k == "b0" else "#fff"}">{BIG[k]}</div>' for k in K) + '</div>'
+    body += '<div id="big">' + "".join(f'<div class="h" id="h{k}" style="color:{"#1A1514" if k in ("b0", "b4") else "#F4F1EC"}">{BIG[k]}</div>' for k in K) + '</div>'
     body += '<div id="stage"><div id="card">' + "".join(f'<div class="fc {FACES[k][0]}" id="f{k}">{FACES[k][1]}</div>' for k in K) + '</div></div>'
     body += '<div id="moon">🌙</div>'
-    rnd = random.Random(4); cols = ["#FF5A45", "#fff", "#f3d07a", "#1B1736", "#8e5cff"]
+    rnd = random.Random(4); cols = ["#9E1B2C", "#F4F1EC", "#f3d07a", "#1A1514", "#D6C7B2"]
     body += '<div id="conf">' + "".join(f'<i style="left:{rnd.randint(80, 1000)}px;top:{rnd.randint(560, 760)}px;background:{cols[j % 5]}" data-x="{rnd.randint(-380, 380)}" data-y="{rnd.randint(-620, 260)}" data-r="{rnd.randint(-540, 540)}"></i>' for j in range(46)) + '</div>'
     body += '<div id="endc"><div class="cta">' + X("Crée ta carte", "Create your card") + '</div><div class="url">kadiocard.org</div></div>'
-    body += "".join(f'<div class="cap" id="c{k}" style="color:{"#1B1736" if k == "b0" else "#fff"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
+    body += "".join(f'<div class="cap" id="c{k}" style="color:{"#1A1514" if k in ("b0", "b4") else "#F4F1EC"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
     js = "const M = " + json.dumps(M) + ", KS = " + json.dumps(K) + ", PAL = " + json.dumps(PAL) + ";\n" + """
 KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = t0 + m[1], c = PAL[k], last = i === KS.length - 1;
   tl.set("#bg", { background: "radial-gradient(120% 80% at 50% 40%, " + c[0] + " 0%, " + c[1] + " 50%, " + c[2] + " 100%)" }, i ? t0 : 0);
