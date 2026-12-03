@@ -3513,7 +3513,7 @@ elif F == "kcard":
             + '<div class="cl"><div class="av">JT</div><div>Jordan T.<small>Prochain rappel : demain</small></div><div class="ok" style="background:#1B1736">Rappel prévu</div></div>'
             + '<div class="cl"><div class="av">SK</div><div>Sophie K.<small>A ajouté la carte · aujourd\'hui</small></div><div class="ok" style="background:#13a89e">Nouvelle</div></div></div>'),
      "k8": ("", TAG("POUR QUI ?", "Pour tous ceux<br>qui ont des clients.") + '<div class="who"><div><span>💈</span>Salons</div><div><span>🍽️</span>Restaurants</div><div><span>🎪</span>Artistes</div><div><span>💼</span>Indépendants</div></div>'
-            + '<div class="pr"><div><b>19 $</b>/mois<br>Essentielle</div><div><b>49 $</b>/mois<br>Pro</div><div><b>99 $</b>/mois<br>Premium</div></div><div class="prn">Annulable en tout temps · mise en place unique en sus</div>'),
+            + '<div class="pr"><div><b>19 $</b>/mois<br>Essentielle</div><div><b>49 $</b>/mois<br>Pro</div><div><b>99 $</b>/mois<br>Premium</div></div><div class="prn">En dollars canadiens, taxes en sus · annulable en tout temps<br>Mise en place unique au premier paiement</div>'),
      "k9": ("end", '<div class="lgb">KADIO<b>CARD</b></div><div class="tl">La carte qui ne se perd jamais.</div><div class="cta">Crée ta carte</div><div class="url">kadiocard.vercel.app</div>'),
     }
     PAL = {"k0": ("#FFF7EA", "#FAF6EE", "#efe4cf"), "k1": ("#ff8a6e", "#FF5A45", "#c2311f"), "k2": ("#8f7bff", "#5b4bff", "#2a1f8a"), "k3": ("#3fe0d0", "#13a89e", "#063c3a"),
