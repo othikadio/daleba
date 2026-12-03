@@ -3398,9 +3398,10 @@ elif F in ("kcard", "kcard_en"):
     probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
     K = list(L); M, vo, t = {}, [], .3
     for k in K:
-        shutil.copy(os.path.join(VD, k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
-        vo.append(dict(file=k + ".wav", t=round(t + .35, 2))); M[k] = (round(t, 2), round(d + .9, 2), round(t + .35, 2), round(d, 2)); t += d + .9
-    T = round(t + 1.0, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+        src_ = os.path.join(VD, k + "_court.wav") if os.path.exists(os.path.join(VD, k + "_court.wav")) else os.path.join(VD, k + ".wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src_, "-af", "atempo=1.1", os.path.join(D, k + ".wav")], check=True); d = probe(os.path.join(D, k + ".wav"))
+        vo.append(dict(file=k + ".wav", t=round(t + .25, 2))); M[k] = (round(t, 2), round(d + .55, 2), round(t + .25, 2), round(d, 2)); t += d + .55
+    T = round(t + .8, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
     NAVY, CREAM, CORAL = "#1A1514", "#F4F1EC", "#9E1B2C"
     css = """
 @font-face { font-family: PF; src: url(fonts/playfair-display-latin-500-normal.woff2); font-weight: 500; }
@@ -3574,11 +3575,11 @@ const F5 = M.k5[0]; fin(".stamps i", F5 + .3, .3, { scale: 0 }, { scale: 1, stag
 for (let j = 0; j < 8; j++) { const tt = F5 + 1.0 + j * (Math.max(2.6, M.k5[1] - 2.2) / 8); fin("#s" + j, tt, .25, { scale: 2.2, opacity: 0, rotation: -25 }, { scale: 1, opacity: 1, rotation: 0, ease: "back.out(2)" }); cue(tt, j === 7 ? "cut_hit_sub.wav" : "pop-hard.wav", j === 7 ? .4 : .2); }
 fin(".gift", F5 + M.k5[1] - 1.1, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(F5 + M.k5[1] - 1.1, "sparkle.wav", .35);
 // k6 : compteur de points
-const G6 = M.k6[0], pv = { v: 0 }; [[1.0, 120, "#p1"], [1.9, 300, "#p2"], [2.8, 500, "#p3"]].forEach(function (s) { fin(s[2], G6 + s[0], .4, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(G6 + s[0], "pop-bubble.wav", .2);
+const G6 = M.k6[0], pv = { v: 0 }; [[M.k6[1] * .2, 120, "#p1"], [M.k6[1] * .4, 300, "#p2"], [M.k6[1] * .6, 500, "#p3"]].forEach(function (s) { fin(s[2], G6 + s[0], .4, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(G6 + s[0], "pop-bubble.wav", .2);
   tl.to(pv, { v: s[1], duration: .6, ease: "power2.out", onUpdate: function () { document.getElementById("pv").textContent = Math.round(pv.v); } }, G6 + s[0]); });
 tl.set(pv, { v: 0 }, 0); tl.call(function () { document.getElementById("pv").textContent = Math.round(pv.v); }, null, 0);
-tl.fromTo(".bar i", { width: "0%" }, { width: "100%", duration: 2.4, ease: "power1.inOut", immediateRender: false }, G6 + 1.0);
-fin(".unl", G6 + 3.6, .5, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(G6 + 3.6, "sparkle.wav", .35);
+tl.fromTo(".bar i", { width: "0%" }, { width: "100%", duration: M.k6[1] * .5, ease: "power1.inOut", immediateRender: false }, G6 + M.k6[1] * .2);
+fin(".unl", G6 + M.k6[1] * .72, .4, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(G6 + M.k6[1] * .72, "sparkle.wav", .35);
 // k7 : tableau de bord, chiffres qui montent, confirmation d'un passage
 const H7 = M.k7[0]; fin(".db", H7 + .3, .6, { y: 600, opacity: 0 }, { y: 0, opacity: 1, ease: "power4.out" }); fin(".cl", H7 + 1.0, .35, { opacity: 0, x: 60 }, { opacity: 1, x: 0, stagger: .15 });
 [["d1", 128], ["d2", 74], ["d3", 31]].forEach(function (s, j) { const o = { v: 0 }; tl.to(o, { v: s[1], duration: 1.2, ease: "power2.out", onUpdate: function () { document.getElementById(s[0]).textContent = Math.round(o.v); } }, H7 + .7 + j * .15);
@@ -3607,8 +3608,9 @@ elif F in ("kcard2", "kcard2_en"):
     probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
     K = list(L); M, vo, t = {}, [], .2
     for k in K:
-        shutil.copy(os.path.join(VD, k + ".wav"), D); d = probe(os.path.join(D, k + ".wav"))
-        vo.append(dict(file=k + ".wav", t=round(t + .3, 2))); M[k] = (round(t, 2), round(d + .75, 2), round(t + .3, 2), round(d, 2)); t += d + .75
+        src_ = os.path.join(VD, k + "_court.wav") if os.path.exists(os.path.join(VD, k + "_court.wav")) else os.path.join(VD, k + ".wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src_, "-af", "atempo=1.1", os.path.join(D, k + ".wav")], check=True); d = probe(os.path.join(D, k + ".wav"))
+        vo.append(dict(file=k + ".wav", t=round(t + .25, 2))); M[k] = (round(t, 2), round(d + .5, 2), round(t + .25, 2), round(d, 2)); t += d + .5
     T = round(t + .9, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
     X = (lambda fr, en: en if EN else fr)
     css = """
