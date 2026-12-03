@@ -3634,7 +3634,9 @@ elif F in ("kcard2", "kcard2_en"):
 .kpi { display: flex; gap: 30px; margin-top: 18px; font: 600 24px IS; color: #645955; } .kpi b { display: block; font: 900 58px ID; color: #1A1514; font-variant-numeric: tabular-nums; }
 #big { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; z-index: 12; }
 #big .h { position: absolute; left: 0; right: 0; font: 500 88px/1.02 PF; text-transform: uppercase; visibility: hidden; }
-#big .h em { font-style: italic; color: #D6C7B2; } #big #hb0 em, #big #hb4 em { color: #9E1B2C; }
+#big .h em { font-style: italic; color: #D6C7B2; } #big #hb0 em, #big #hb4 em, #big #hb5p em { color: #9E1B2C; }
+.prx { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; } .prx div { padding: 22px; border-radius: 26px; background: #F4F1EC; } .prx small { display: block; font: 600 24px IS; color: #645955; } .prx b { display: block; font: 500 66px PF; color: #9E1B2C; margin-top: 6px; }
+.prt { margin-top: 22px; font: 600 24px IS; color: #645955; }
 #conf { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
 #conf i { position: absolute; width: 18px; height: 30px; border-radius: 4px; visibility: hidden; }
 #endc { position: absolute; left: 0; right: 0; top: 1260px; text-align: center; z-index: 14; visibility: hidden; }
@@ -3651,23 +3653,24 @@ elif F in ("kcard2", "kcard2_en"):
      "b3": ("dk", '<div class="lg">KADIO <b>CARD</b> · <span style="font:600 28px IS;opacity:.85">' + X("8 TAMPONS = SOIN OFFERT", "8 STAMPS = FREE TREAT") + '</span></div><div class="stp">' + "".join(f'<i><b id="t{j}">K</b></i>' for j in range(8)) + '</div>'),
      "b4": ("lt", '<div class="lg" style="color:#1A1514">KADIO <b>CARD</b> · <span style="font:600 28px IS;color:#645955">' + X("TABLEAU DE BORD", "DASHBOARD") + '</span></div><div class="kpi"><div><b id="q1">0</b>' + X("cartes", "cards") + '</div><div><b id="q2" style="color:#9E1B2C">0</b>' + X("revenus", "returned") + '</div><div><b id="q3">0</b>' + X("rappels", "reminders") + '</div></div><div class="bars">' + "".join(f'<i style="height:{h}%"></i>' for h in (35, 48, 42, 60, 58, 74, 70, 88, 100)) + '</div>'),
      "b5": ("dk", '<div class="shine"></div><div class="lg">KADIO <b>CARD</b></div><div class="chip"></div><div class="nm">Atelier Lumière</div><div class="ty">' + X("Salon / beauté", "Salon / beauty") + '</div><div class="qt">' + X("« La carte qui ne se perd jamais. »", "“The card that never gets lost.”") + '</div>'),
+     "b5p": ("lt", '<div class="lg" style="color:#1A1514">KADIO <b>CARD</b> · <span style="font:600 26px IS;color:#645955">' + X("TARIFS", "PRICING") + '</span></div><div class="prx"><div><small>' + X("1<sup>er</sup> mois clé en main", "Done-for-you 1st month") + '</small><b>' + X("dès 94 $", "from $94") + '</b></div><div><small>' + X("Ensuite", "Then") + '</small><b>' + X("15 $/mois", "$15/month") + '</b></div></div><div class="prt">Essentielle · Pro 39 · Premium 79 — ' + X("sans engagement", "no commitment") + '</div>'),
      "b6": ("dk", '<div class="shine"></div><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font:500 120px/0.95 PF;letter-spacing:.02em">KADIO<br><span style="color:#D6C7B2;font-style:italic">CARD</span></div></div></div>'),
     }
     BIG = {"b0": X("Et ce client…<br><em>il revient ?</em>", "And that client…<br><em>do they come back?</em>"), "b1": X("Elle vit dans<br><em>son téléphone.</em>", "It lives in<br><em>their phone.</em>"),
            "b2": X("Elle rappelle.<br><em>Au bon moment.</em>", "It reminds.<br><em>At the right time.</em>"), "b3": X("Elle compte.<br><em>Elle récompense.</em>", "It counts.<br><em>It rewards.</em>"),
-           "b4": X("Toi, tu vois<br><em>tout.</em>", "You see<br><em>everything.</em>"), "b5": X("Elle travaille<br><em>pendant que tu dors.</em>", "It works<br><em>while you sleep.</em>"), "b6": X("Crée<br><em>la tienne.</em>", "Create<br><em>yours.</em>")}
+           "b4": X("Toi, tu vois<br><em>tout.</em>", "You see<br><em>everything.</em>"), "b5": X("Elle travaille<br><em>pendant que tu dors.</em>", "It works<br><em>while you sleep.</em>"), "b5p": X("Un prix<br><em>clair.</em>", "One clear<br><em>price.</em>"), "b6": X("Crée<br><em>la tienne.</em>", "Create<br><em>yours.</em>")}
     MQ = {"b0": X("PERDUE · JETÉE · OUBLIÉE · ", "LOST · TOSSED · FORGOTTEN · "), "b1": "WALLET · APPLE · GOOGLE · ", "b2": X("RAPPELS · RAPPELS · ", "REMINDERS · REMINDERS · "),
-          "b3": X("FIDÉLITÉ · POINTS · ", "LOYALTY · POINTS · "), "b4": "STATS · STATS · STATS · ", "b5": "24/7 · 24/7 · 24/7 · ", "b6": ""}
+          "b3": X("FIDÉLITÉ · POINTS · ", "LOYALTY · POINTS · "), "b4": "STATS · STATS · STATS · ", "b5": "24/7 · 24/7 · 24/7 · ", "b5p": X("CAD · TAXES EN SUS · ", "CAD · PLUS TAXES · "), "b6": ""}
     PAL = {"b0": ("#FAF8F5", "#F4F1EC", "#E5DDD2"), "b1": ("#a3202f", "#5a0f18", "#1A1514"), "b2": ("#6a1d45", "#33102a", "#140a10"), "b3": ("#b3263a", "#6B0F1A", "#1f0c0e"),
-           "b4": ("#FAF8F5", "#F4F1EC", "#E5DDD2"), "b5": ("#3a2a26", "#1f1716", "#0d0a09"), "b6": ("#a3202f", "#5a0f18", "#1A1514")}
+           "b4": ("#FAF8F5", "#F4F1EC", "#E5DDD2"), "b5": ("#3a2a26", "#1f1716", "#0d0a09"), "b5p": ("#FAF8F5", "#F4F1EC", "#E5DDD2"), "b6": ("#a3202f", "#5a0f18", "#1A1514")}
     body = '<div id="bg"></div>' + "".join(f'<div class="mq" id="m{k}" style="top:{1230 + i % 2 * 40}px">{e(MQ[k] * 4)}</div>' for i, k in enumerate(K))
-    body += '<div id="big">' + "".join(f'<div class="h" id="h{k}" style="color:{"#1A1514" if k in ("b0", "b4") else "#F4F1EC"}">{BIG[k]}</div>' for k in K) + '</div>'
+    body += '<div id="big">' + "".join(f'<div class="h" id="h{k}" style="color:{"#1A1514" if k in ("b0", "b4", "b5p") else "#F4F1EC"}">{BIG[k]}</div>' for k in K) + '</div>'
     body += '<div id="stage"><div id="card">' + "".join(f'<div class="fc {FACES[k][0]}" id="f{k}">{FACES[k][1]}</div>' for k in K) + '</div></div>'
     body += '<div id="moon">🌙</div>'
     rnd = random.Random(4); cols = ["#9E1B2C", "#F4F1EC", "#f3d07a", "#1A1514", "#D6C7B2"]
     body += '<div id="conf">' + "".join(f'<i style="left:{rnd.randint(80, 1000)}px;top:{rnd.randint(560, 760)}px;background:{cols[j % 5]}" data-x="{rnd.randint(-380, 380)}" data-y="{rnd.randint(-620, 260)}" data-r="{rnd.randint(-540, 540)}"></i>' for j in range(46)) + '</div>'
     body += '<div id="endc"><div class="cta">' + X("Crée ta carte", "Create your card") + '</div><div class="url">kadiocard.org</div></div>'
-    body += "".join(f'<div class="cap" id="c{k}" style="color:{"#1A1514" if k in ("b0", "b4") else "#F4F1EC"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
+    body += "".join(f'<div class="cap" id="c{k}" style="color:{"#1A1514" if k in ("b0", "b4", "b5p") else "#F4F1EC"}">' + "".join(f'<span class="w">{e(w)}</span>' for w in L[k].split()) + "</div>" for k in K)
     js = "const M = " + json.dumps(M) + ", KS = " + json.dumps(K) + ", PAL = " + json.dumps(PAL) + ";\n" + """
 KS.forEach(function (k, i) { const m = M[k], t0 = m[0], t1 = t0 + m[1], c = PAL[k], last = i === KS.length - 1;
   tl.set("#bg", { background: "radial-gradient(120% 80% at 50% 40%, " + c[0] + " 0%, " + c[1] + " 50%, " + c[2] + " 100%)" }, i ? t0 : 0);
@@ -3706,6 +3709,7 @@ const E4 = M.b4[0]; fin("#fb4 .bars i", E4 + .4, .5, { scaleY: 0 }, { scaleY: 1,
 // b5 : lune, reflet
 const F5 = M.b5[0]; show("#moon", F5 + .3, F5 + M.b5[1]); fin("#moon", F5 + .3, .6, { y: 60, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: 0, ease: "back.out(1.6)" });
 tl.fromTo("#fb5 .shine", { x: -700 }, { x: 700, duration: .9, ease: "power2.inOut", immediateRender: false }, F5 + .8);
+const P5 = M.b5p[0]; fin("#fb5p .prx div", P5 + .4, .4, { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, stagger: .5, ease: "back.out(2)" }); cue(P5 + .4, "pop-bubble.wav", .2); cue(P5 + .9, "pop-bubble.wav", .2);
 // b6 : fin
 const G6 = M.b6[0]; show("#endc", G6 + .4, null); fin("#endc .cta", G6 + .4, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" }); cue(G6 + .4, "pop-hard.wav", .3);
 fin("#endc .url", G6 + .8, .45, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); cue(G6, "bass.wav", .4);
