@@ -3650,7 +3650,7 @@ elif F in ("kcard2", "kcard2_en"):
           "b3": X("FIDÉLITÉ · POINTS · ", "LOYALTY · POINTS · "), "b4": "STATS · STATS · STATS · ", "b5": "24/7 · 24/7 · 24/7 · ", "b6": "KADIOCARD.ORG · "}
     PAL = {"b0": ("#FFF7EA", "#efe4cf", "#d9ccb2"), "b1": ("#ff8a6e", "#FF5A45", "#b5281a"), "b2": ("#8fd3ff", "#2b8bff", "#0b3a8a"), "b3": ("#c79bff", "#8e5cff", "#3a1a7a"),
            "b4": ("#7be0b0", "#1fae6a", "#0a4a2a"), "b5": ("#5b4bff", "#2a1f8a", "#120c3a"), "b6": ("#ff8a6e", "#FF5A45", "#b5281a")}
-    body = '<div id="bg"></div>' + "".join(f'<div class="mq" id="m{k}" style="top:{200 + i % 2 * 1180}px">{e(MQ[k] * 4)}</div>' for i, k in enumerate(K))
+    body = '<div id="bg"></div>' + "".join(f'<div class="mq" id="m{k}" style="top:{1230 + i % 2 * 40}px">{e(MQ[k] * 4)}</div>' for i, k in enumerate(K))
     body += '<div id="big">' + "".join(f'<div class="h" id="h{k}" style="color:{"#1B1736" if k == "b0" else "#fff"}">{BIG[k]}</div>' for k in K) + '</div>'
     body += '<div id="stage"><div id="card">' + "".join(f'<div class="fc {FACES[k][0]}" id="f{k}">{FACES[k][1]}</div>' for k in K) + '</div></div>'
     body += '<div id="moon">🌙</div>'
@@ -3680,7 +3680,7 @@ tl.set("#card", { rotationY: 0 }, 0);
 const A = M.b0[0]; fin("#stage", A + .1, .6, { y: -900, rotation: -12 }, { y: 0, rotation: -3, ease: "back.out(1.4)" }); cue(A + .1, "woosh-air.wav", .25);
 tl.to("#stage", { y: 1400, rotation: 40, duration: .7, ease: "power2.in" }, M.b1[0] - .75); tl.set("#stage", { y: 0, rotation: 0 }, M.b1[0] - .02); cue(M.b1[0] - .6, "whoosh-fast.wav", .25);
 // b1 : la vraie carte arrive avec un reflet
-const B = M.b1[0]; fin("#card", B, .6, { scale: .3, rotationY: -160 }, { scale: 1, rotationY: 0, ease: "back.out(1.3)" }); cue(B + .1, "bass.wav", .45);
+const B = M.b1[0]; fin("#card", B, .6, { scale: .3, rotationY: -160 }, { scale: 1, rotationY: 0, ease: "back.out(1.3)" }); tl.set("#card", { scale: 1, rotationY: 0 }, .05); cue(B + .1, "bass.wav", .45);
 tl.fromTo("#fb1 .shine", { x: -700 }, { x: 700, duration: .9, ease: "power2.inOut", immediateRender: false }, B + 1.0); cue(B + 1.0, "sparkle.wav", .3);
 // b2 : la cloche sonne
 const C = M.b2[0]; tl.fromTo("#fb2 .bell", { rotation: 0 }, { keyframes: [{ rotation: -22 }, { rotation: 18 }, { rotation: -12 }, { rotation: 8 }, { rotation: 0 }], duration: .8, immediateRender: false }, C + .6);
