@@ -1,0 +1,933 @@
+KadioCard — Bible et scripts de la saison 1
+
+Cinq épisodes de fiction commerciale pour les réseaux sociaux. Version
+de travail du 3 décembre 2026. Durée cible : 2 min 20 s par épisode,
+soit 11 min 40 s pour la saison. Format vertical 9:16. Personnages et
+événements fictifs.
+
+La série en une phrase
+
+Dans un quartier où tout le monde croit tout savoir, une coiffeuse et
+ses habitués préparent une surprise pour une femme qui leur a changé la
+vie. Un secret mal compris déclenche cinq épisodes de rendez-vous
+manqués, de malentendus et de retrouvailles.
+
+Le public doit d’abord avoir envie de savoir ce que les personnages
+cachent. KadioCard apparaît dans leur quotidien, puis prend
+explicitement la parole pendant une courte pause publicitaire. La carte
+facilite le lien entre le commerce et ses clients ; elle ne résout pas
+les conflits humains à leur place.
+
+Ce que les références apportent
+
+Le site kadiocard.org présente le parcours scan, ajout au portefeuille,
+relance et visite ; la carte d’affaires, les points fidélité, le partage
+et les rappels. La page publique de démonstration Atelier Lumière
+affiche « 0 / 8 visites », « Soin offert » et un formulaire avec nom,
+courriel ou cellulaire avant de continuer vers le portefeuille. Ces
+pages ont été consultées directement. Cette lecture décrit les promesses
+publiques, sans constituer un test du fonctionnement de l’application.
+
+La première vidéo jointe, kadio-kcard-publication (1).mp4, dure environ
+46,4 secondes. Son découpage visuel présente la carte papier perdue, le
+scan, le portefeuille, les rappels, huit tampons, les points, le tableau
+de bord et les tarifs. La seconde, kadio-kcard2-publication.mp4, dure
+environ 25,2 secondes et concentre le message sur la carte qui travaille
+pendant que le commerçant dort. Analyse réalisée à partir des images et
+des textes visibles, notamment des sous-titres ; aucune transcription
+audio indépendante n’a été réalisée.
+
+On conserve le bordeaux, le crème, l’or discret, les cartes élégantes et
+la conclusion « Crée ta carte ». On remplace les longues explications
+par des scènes jouées. Les deux films restent utiles comme publicités
+autonomes ; les insérer intégralement à chaque minute ralentirait
+fortement le feuilleton. Les scripts ci-dessous prévoient donc cinq
+nouvelles capsules de quinze secondes, adaptées à chaque épisode.
+
+Sources de production : https://kadiocard.org ;
+https://kadiocard.org/c/atelier-lumiere ; les deux vidéos jointes
+nommées ci-dessus. Le site affiche les relances automatiques dans Pro,
+pas dans Essentielle. La saison ne doit pas présenter toutes les
+fonctions comme incluses dans l’entrée de gamme.
+
+Personnages et relations
+
+AWA, 34 ans, propriétaire d’Atelier Lumière. Femme noire, cheveux
+naturels courts, veste bordeaux au comptoir, tablier crème au travail.
+Chaleureuse, observatrice, trop prompte à porter les soucis des autres.
+Son défaut : elle veut tout organiser seule. Elle veut remercier Rose
+sans transformer la surprise en opération commerciale.
+
+INÈS, 27 ans, cliente du salon et organisatrice de la surprise. Femme
+métisse, tresses longues, manteau vert sauge et foulard doré. Très
+organisée sur le papier, débordée dans la vie. Son défaut : elle donne
+trop peu d’explications pour protéger le secret. Sa relation avec Rose
+ne sera révélée qu’à la fin : une ancienne élève reconnaissante, comme
+les autres invités.
+
+MALIK, 29 ans, ami d’Awa et vidéaste du quartier. Homme noir, coupe
+courte, veste denim et baskets crème. Attachant, théâtral, persuadé de
+comprendre les gens. Son défaut : il transforme chaque indice en
+certitude. Il croit qu’Inès prépare un mariage secret ; il découvrira
+qu’une histoire d’amour peut être collective.
+
+SAM, 38 ans, propriétaire du café voisin. Homme blanc, cheveux bouclés,
+barbe courte et tablier vert sombre. Humour sec, peu de paroles. Il
+prépare la réception. Son défaut : il laisse Malik s’enfoncer dans ses
+théories pour s’amuser, puis l’aide à réparer.
+
+ROSE, 62 ans, enseignante qui prend sa retraite, cliente habituée d’Awa.
+Femme noire, cheveux poivre et sel, lunettes fines et manteau bleu nuit.
+Elle remarque presque tout, mais n’ose pas croire qu’on organise quelque
+chose pour elle. Elle n’est jamais traitée comme une personne incapable
+d’utiliser un téléphone.
+
+Direction artistique et jeu
+
+Animation 3D semi-réaliste de cinéma : matières naturelles, visages
+expressifs, mains crédibles, cheveux afro et tresses soignés. Public
+adulte, ton chaleureux et comique. Ne pas copier les personnages d’une
+franchise existante. Le salon et le café forment un petit univers
+reconnaissable ; la cuisine d’Inès et la salle de fête complètent les
+décors.
+
+Le langage corporel porte l’histoire : regard vers une enveloppe, main
+qui protège un téléphone, sourire retenu, sourcil levé, hésitation avant
+d’ouvrir une porte. Les écrans n’occupent pas tout le film. Chaque
+manipulation montre un avant, un geste puis un résultat. Les cadrages
+alternent visages, mains et plans à deux personnages.
+
+Dialogues français naturels, joués sans voix de présentateur pendant la
+fiction. Pas d’accent caricatural. Une demi-seconde de silence avant les
+réactions comiques. Musique légère avec percussion feutrée ; motif de
+trois notes pour le secret ; piano simple au dénouement. Une seule
+notification audible quand elle sert l’action.
+
+Structure commune et règles de produit
+
+00:00–01:00 : accroche immédiate et première moitié de l’histoire.
+01:00–01:15 : pause explicitement signalée « Publicité KadioCard ».
+01:15–02:08 : reprise exacte de l’action et évolution du conflit.
+02:08–02:20 : révélation partielle, chute ou ouverture, puis écran de
+fin. Les temps sont des cibles de montage à vérifier par une lecture
+jouée.
+
+Une pause centrale suffit pour ce format. Le retour à la marque à la fin
+se situe environ une minute après cette pause. Si les épisodes
+deviennent plus longs, ajouter une capsule après environ soixante
+nouvelles secondes de fiction, au moment d’une suspension naturelle,
+sans répéter le film complet.
+
+L’ajout à Wallet doit être confirmé par la personne ; le QR n’aspire pas
+ses coordonnées. Montrer brièvement le formulaire réel et l’action
+volontaire. Pour les rappels, évoquer les autorisations et l’offre
+correspondante, sans promettre une fréquence illimitée ou une conversion
+garantie. Ne pas montrer un suivi de position ou une identification de
+visiteurs anonymes.
+
+Les visites et les points fidélité sont deux mécaniques distinctes. Dans
+la fiction, le programme de visites reprend l’exemple public des huit
+visites pour un soin offert ; les conditions du commerce devront être
+affichées sur la vraie carte. Pour les points, aucun taux, seuil, cadeau
+ni conversion en argent n’est inventé. Employer un solde sans chiffre et
+un avantage défini par le commerce jusqu’à validation des règles
+réelles.
+
+Le tableau de bord montre uniquement les événements effectivement
+enregistrés. Les absences de scans ne deviennent pas une liste magique
+de personnes jamais identifiées. Aucune croissance chiffrée, aucun
+résultat client et aucun témoignage de fiction ne sont présentés comme
+une preuve réelle.
+
+PARTIE 1 — L’enveloppe interdite
+
+Intention
+
+Créer un mystère humain avant de parler du produit. Inès confie une
+enveloppe à Awa. Malik voit assez d’indices pour se tromper. Fonction
+principale : retrouver la carte et le contact du commerce dans son
+téléphone.
+
+00:00–00:04 — Le secret tombe
+
+IMAGE : gros plan au ras du comptoir. Une enveloppe crème glisse sous
+une paire de ciseaux fermée. La main d’Inès la bloque avant qu’Awa ne la
+retourne. Caméra qui remonte vers ses yeux.
+
+DIALOGUE — INÈS, très bas : « Si Rose voit ça, on est fichus. »
+
+SON : petit choc de l’enveloppe, arrêt bref de la musique. Aucun logo
+avant cette accroche.
+
+00:04–00:16 — Un témoin de trop
+
+IMAGE : plan à deux. Awa cache l’enveloppe dans un tiroir. Dans le
+miroir, Malik enlève lentement un écouteur, sans quitter son téléphone
+des yeux. Le public le voit écouter.
+
+DIALOGUE — AWA : « Samedi, dix-huit heures ? » INÈS : « Oui. Et personne
+ne lui dit rien. » MALIK : « Moi, quand on dit “personne”, je me sens
+visé. »
+
+JEU : Inès se retourne ; Malik remet trop vite l’écouteur, à l’envers.
+
+00:16–00:30 — Les mauvaises cartes
+
+IMAGE : Inès fouille son sac pour retrouver la carte du salon. Elle sort
+un reçu froissé, une vieille carte de restaurant et un ticket. Awa lui
+tend le support QR posé au comptoir.
+
+DIALOGUE — INÈS : « J’avais ton numéro quelque part… » AWA : « Laisse.
+Prends ma carte dans ton téléphone. » MALIK : « Son sac a des archives
+municipales. »
+
+CAMÉRA : insert très court des papiers, puis retour au visage amusé
+d’Inès. Ne pas transformer la scène en tutoriel.
+
+00:30–00:44 — Le geste qui reste
+
+IMAGE : téléphone dirigé vers le QR ; page de la carte ; Inès renseigne
+ses coordonnées, puis confirme l’ajout. Faire trois inserts lisibles de
+deux secondes, avec Awa qui continue à ranger derrière.
+
+DIALOGUE — INÈS : « Voilà. Cette fois, je te retrouve. » AWA : « Et moi,
+je retrouve mon comptoir. »
+
+SON : un signal doux de confirmation. En montage, utiliser la vraie
+interface ou une reproduction validée.
+
+00:44–01:00 — Quelqu’un arrive
+
+IMAGE : en revenant sur le plan large, Malik aperçoit un ruban doré
+dépassant du tiroir. Il mime discrètement une bague avec ses doigts. La
+silhouette de Rose apparaît dans la vitre. Inès se fige, Awa pousse le
+tiroir du genou.
+
+DIALOGUE — MALIK : « Attends… c’est un mariage ? » INÈS : « Surtout,
+tais-toi. » ROSE, hors champ : « Qu’est-ce que je ne dois pas savoir ? »
+
+COUPE : sur la poignée qui descend, avant de voir Rose entrer.
+
+01:00–01:15 — Publicité 1 : le lien dans le téléphone
+
+00–03 s : une carte papier glisse entre deux sièges de voiture. Fond
+sonore sec. Mention « Publicité KadioCard ».
+
+03–09 s : raccord sur une carte bordeaux enregistrée dans le téléphone ;
+un doigt ouvre le contact du salon. Gros plan net, aucun menu fictif.
+
+09–12 s : deux gestes alternés, appeler puis consulter le lien de
+rendez-vous si disponible sur la carte utilisée.
+
+12–15 s : carte et domaine kadiocard.org, avec « Crée ta carte ».
+
+VOIX OFF, environ 30 mots : « Une rencontre mérite mieux qu’une carte
+oubliée. Avec KadioCard, vos clients gardent votre commerce dans leur
+téléphone. Votre contact reste à portée de main. Découvrez KadioCard sur
+kadiocard.org. »
+
+MENTION DE PRODUCTION : petit libellé « Ajout confirmé par le client ».
+Pas de tarif dans cette capsule.
+
+01:15–01:30 — Le mensonge maladroit
+
+IMAGE : reprendre la poignée au même angle. Rose entre. Malik se place
+devant le tiroir, trop ostensiblement. Awa lui tend un balai pour lui
+donner une contenance.
+
+DIALOGUE — AWA : « On préparait… le rangement. » ROSE : « Avec une
+enveloppe ? » MALIK : « C’est un rangement confidentiel. »
+
+JEU : Rose regarde le balai, puis ses chaussures parfaitement propres.
+Silence comique.
+
+01:30–01:48 — Une raison de revenir
+
+IMAGE : Inès recule vers la sortie ; Rose touche gentiment son foulard
+doré. Awa installe Rose pour son soin habituel. Malik profite du dos
+tourné d’Awa pour regarder le tiroir entrouvert.
+
+DIALOGUE — ROSE : « Ça te va bien, cette couleur. » INÈS : « Je la garde
+pour samedi. » ROSE : « Ah… il y a quelque chose samedi ? » AWA : « Ton
+rendez-vous, Rose. Ton rendez-vous. »
+
+SON : le motif du secret revient, discret.
+
+01:48–02:08 — La fausse piste
+
+IMAGE : Malik voit une photo ancienne partiellement cachée : Inès enfant
+et Rose plus jeune, mais seul le bord de la photo apparaît. Il sort son
+téléphone pour prévenir Sam, puis renonce sous le regard d’Awa.
+
+DIALOGUE — MALIK : « Je ne dirai rien. Mais je sais. » AWA : « C’est
+justement ça qui m’inquiète. »
+
+ACTION : Awa récupère l’enveloppe et la place dans sa poche. Aucun écran
+de client n’est fouillé.
+
+02:08–02:20 — Le mot de trop
+
+IMAGE : à travers la vitre, Malik voit Sam décharger une grande boîte
+blanche décorée d’un ruban doré. Malik sourit, persuadé d’avoir résolu
+l’énigme.
+
+DIALOGUE — MALIK : « Je savais. Un gâteau de mariage. » SAM : « T’es
+vraiment pas prêt. »
+
+FIN : couper avant l’ouverture de la boîte. Carton 2 s : « Partie 2 — Le
+rendez-vous oublié ». Signature discrète KadioCard et domaine.
+
+PARTIE 2 — Le rendez-vous oublié
+
+Intention
+
+Faire craindre l’échec de la surprise. Inès est débordée et oublie le
+rendez-vous de préparation. Le rappel devient un élément utile de sa
+journée. Fonction principale : relance, selon offre et autorisations.
+
+00:00–00:04 — La mauvaise heure
+
+IMAGE : Inès dans sa cuisine, un sac de courses à la main. Son téléphone
+affiche un rappel du salon. Elle regarde l’horloge, puis ferme les yeux.
+
+DIALOGUE — INÈS : « Dis-moi que c’était demain. »
+
+SON : minuteur du four, sans musique pendant la réplique.
+
+00:04–00:16 — Tout en même temps
+
+IMAGE : retour quelques minutes plus tôt, identifié par une transition
+d’horloge. Inès essaie un ruban sur une boîte, reçoit un colis et
+rattrape un fruit qui roule. Chaque action est visible, sans long
+échange de messages.
+
+DIALOGUE — INÈS, à elle-même : « Le cadeau, les photos… il manque quoi ?
+»
+
+JEU : elle compte sur ses doigts, se fait interrompre par la sonnette et
+repart à zéro.
+
+00:16–00:30 — Le salon attend
+
+IMAGE : Awa garde un créneau libre pendant que Malik mesure la largeur
+de la porte avec ses bras. Sam apporte un petit gâteau d’essai, pas la
+grande boîte.
+
+DIALOGUE — AWA : « Inès devait passer pour les derniers détails. » MALIK
+: « Pour la robe ? » SAM : « Pour que tu arrêtes de poser des questions.
+»
+
+CAMÉRA : cadrage sur le fauteuil vide, puis réaction de Malik.
+
+00:30–00:44 — Le rappel aperçu
+
+IMAGE : chez Inès, une notification du salon apparaît pendant qu’elle
+pose son téléphone près des photos. Elle ouvre la carte, retrouve le
+contact et appelle. Montrer un seul rappel, pas une avalanche.
+
+DIALOGUE — INÈS : « Le salon ! Voilà ce que j’oubliais. » AWA, au
+téléphone : « Tu peux encore passer. »
+
+NOTE : le rappel invite à reprendre contact ; ne pas lui faire annoncer
+un rendez-vous synchronisé si cette synchronisation n’est pas confirmée.
+
+00:44–01:00 — Rose entend son prénom
+
+IMAGE : Inès arrive au salon. Rose est au comptoir, de dos, en train de
+payer son rendez-vous déjà terminé. Malik ne l’a pas remarquée derrière
+le portant.
+
+DIALOGUE — INÈS : « J’ai presque tout pour Rose. » MALIK, trop fort : «
+Même le gâteau de mariage ? »
+
+ACTION : Rose tourne lentement la tête. Awa laisse tomber un rouleau de
+ruban. Coupe sur le visage d’Inès.
+
+01:00–01:15 — Publicité 2 : penser à revenir
+
+00–04 s : téléphone posé dans une journée chargée ; un seul rappel
+apparaît. Mention « Publicité KadioCard ».
+
+04–09 s : le client ouvre la carte et touche le contact du commerce.
+
+09–12 s : le commerçant retrouve un événement de suivi réellement
+enregistré dans son espace.
+
+12–15 s : kadiocard.org et « Découvre l’offre Pro ».
+
+VOIX OFF : « Vos clients ont mille choses en tête. KadioCard vous aide à
+garder le lien avec des rappels, selon votre offre et leurs
+autorisations. Découvrez l’offre Pro sur kadiocard.org. »
+
+MENTION : « Rappels selon offre et autorisations ». Ne pas employer « il
+revient forcément ».
+
+01:15–01:30 — Détour improvisé
+
+IMAGE : même posture de Rose qu’avant la pause. Sam dépose le petit
+gâteau au milieu du comptoir et détourne son attention.
+
+DIALOGUE — SAM : « Mariage de saveurs. Citron et vanille. Il dramatise
+tout. » ROSE : « Ça, j’avais remarqué. »
+
+JEU : Malik veut protester ; Awa lui donne silencieusement une petite
+assiette.
+
+01:30–01:48 — L’invitée devient méfiante
+
+IMAGE : Rose goûte, regarde Inès, puis le ruban au sol. Elle sourit sans
+révéler ce qu’elle pense. Inès ramasse le ruban avec le pied et le cache
+derrière son sac.
+
+DIALOGUE — ROSE : « Vous préparez quelque chose de joli. » INÈS : « On
+essaie. » ROSE : « Alors ne vous disputez pas pour ça. »
+
+SON : motif du secret plus tendre que comique.
+
+01:48–02:08 — Le premier enjeu affectif
+
+IMAGE : Rose sort. Awa montre à Inès une vieille photo de classe ; cette
+fois, le spectateur voit des enfants, mais pas encore l’inscription au
+dos. Inès lisse un coin abîmé.
+
+DIALOGUE — INÈS : « Je veux juste qu’elle comprenne qu’on n’a pas
+oublié. » AWA : « Elle le comprendra. » MALIK, tout bas : « Un mariage
+avec une photo de classe… compliqué. »
+
+JEU : Awa et Inès le regardent sans répondre.
+
+02:08–02:20 — L’objet royal
+
+IMAGE : Sam revient avec une boîte entrouverte. Un diadème de fête
+dépasse. Malik le sort lentement, fasciné.
+
+DIALOGUE — MALIK : « Donc… c’est une reine ? » SAM : « Pour nous, oui. »
+
+FIN : arrêter sur le sourire d’Inès. Carton : « Partie 3 — La huitième
+visite ».
+
+PARTIE 3 — La huitième visite
+
+Intention
+
+Donner une place à Rose et à son désir d’être reconnue. Son programme de
+visites explique pourquoi elle revient samedi, sans qu’on ait besoin
+d’inventer un prétexte. Fonction principale : visites validées et
+récompense du commerce.
+
+00:00–00:04 — Le verdict de Rose
+
+IMAGE : Rose brandit son téléphone devant Awa, sourire malicieux. Sa
+carte affiche sept visites déjà validées.
+
+DIALOGUE — ROSE : « La prochaine, vous me chouchoutez. C’est écrit. »
+
+00:04–00:16 — Une habituée reconnue
+
+IMAGE : Awa consulte avec elle la carte de visites. Sept marques
+pleines, une place vide. Malik observe le téléphone comme un problème
+mathématique.
+
+DIALOGUE — AWA : « Oui. Après la huitième visite validée, ton soin prévu
+par la carte. » ROSE : « Je préfère quand tu dis “mon moment à moi”. »
+
+NOTE : cette règle appartient au programme fictif Atelier Lumière,
+inspiré de la démo ; elle n’est pas imposée à tous les commerces.
+
+00:16–00:30 — La mauvaise idée de Malik
+
+IMAGE : Malik passe devant le support QR, revient en arrière, puis tend
+son téléphone une deuxième fois avec un air innocent.
+
+DIALOGUE — MALIK : « Et si je passe huit fois devant la porte ? » AWA :
+« Tu auras beaucoup marché. Les visites, on les valide. »
+
+JEU : Rose rit franchement. Aucun compteur ne progresse pendant son gag.
+
+00:30–00:44 — L’invitation naturelle
+
+IMAGE : Awa propose samedi pour la prochaine prestation de Rose. Rose
+vérifie son agenda, puis hoche la tête. Malik, derrière, essaie le
+diadème devant un miroir sans voir qu’elle le regarde.
+
+DIALOGUE — AWA : « Samedi, avant dix-huit heures ? » ROSE : « Ça me va.
+» MALIK, à son reflet : « Votre Majesté… »
+
+SON : tintement léger du diadème.
+
+00:44–01:00 — Le geste suspect
+
+IMAGE : Rose se lève brusquement. Malik cache le diadème derrière son
+dos. Elle lui tend la main ; il croit devoir lui remettre l’objet et
+panique.
+
+DIALOGUE — ROSE : « Donne-moi ça. » MALIK : « Je peux expliquer. » ROSE
+: « J’espère bien. »
+
+COUPE : main ouverte de Rose, main fermée de Malik, objet encore
+invisible.
+
+01:00–01:15 — Publicité 3 : les visites comptent
+
+00–04 s : visite terminée ; le commerçant effectue la validation selon
+le parcours réel. Mention « Publicité KadioCard ».
+
+04–09 s : une marque s’ajoute sur la carte. Le client regarde son
+téléphone et sourit.
+
+09–12 s : les huit marques sont montrées sur un exemple distinct, puis
+l’avantage défini par le commerce.
+
+12–15 s : kadiocard.org et « Fais compter leurs visites ».
+
+VOIX OFF : « Vos habitués reviennent. Faites compter leurs visites. Avec
+une carte de fidélité KadioCard, ils retrouvent leur progression et les
+avantages prévus par votre commerce. Découvrez KadioCard sur
+kadiocard.org. »
+
+MENTION : « Exemple de programme. Conditions du commerce. » Ne pas
+présenter l’avantage comme financé par KadioCard.
+
+01:15–01:30 — La fausse alerte
+
+IMAGE : Rose contourne Malik et récupère son manteau derrière lui. Elle
+ne demandait pas le diadème. Malik expire, puis le diadème tombe dans
+une bassine vide.
+
+DIALOGUE — ROSE : « Mon manteau. Tu étais assis dessus. » MALIK : «
+Évidemment. Le manteau. »
+
+SON : bruit métallique très léger. Rose se retourne une dernière fois,
+amusée.
+
+01:30–01:48 — Samedi arrive
+
+IMAGE : transition visuelle par l’horloge et la lumière du salon. Samedi
+: Rose revient pour sa prestation. Montrer Awa travailler avec
+attention, Rose qui se détend, puis la fin du rendez-vous. Une visite
+est validée une fois.
+
+DIALOGUE — AWA : « Et voilà la huitième. » ROSE : « Je te l’avais dit.
+Je suis une cliente sérieuse. »
+
+NOTE : distinguer la prestation terminée de l’avantage proposé ensuite ;
+ne pas montrer un soin gratuit instantané si les conditions réelles
+l’excluent.
+
+01:48–02:08 — Elle décide de rentrer
+
+IMAGE : après la prestation, Awa propose de profiter du moment réservé
+au salon. Rose regarde un message personnel, éteint son écran et remet
+son manteau.
+
+DIALOGUE — ROSE : « Je vais rentrer. Les grandes journées, ça fatigue. »
+AWA : « Tu ne restes pas un peu ? » ROSE : « Une autre fois. »
+
+JEU : son sourire tient, mais ses yeux se baissent. Awa comprend qu’elle
+se sent seule en ce jour particulier.
+
+02:08–02:20 — La surprise en danger
+
+IMAGE : Awa envoie un bref message personnel à Inès, clairement hors de
+KadioCard. Inès le lit devant une salle encore vide. Le diadème est posé
+sur une chaise.
+
+DIALOGUE — INÈS : « Elle part maintenant ? Mais personne n’est arrivé !
+»
+
+FIN : téléphone baissé, regard vers la porte vide. Carton : « Partie 4 —
+Ne la laisse pas partir ».
+
+PARTIE 4 — Ne la laisse pas partir
+
+Intention
+
+Accélérer la comédie : Malik doit retenir Rose sans mentir sur ses
+achats ni ses avantages. Chez Sam, une cliente utilise ses points ; cela
+permet de distinguer les points du compteur de visites. Fonction
+principale : fidélité par points, selon les règles du commerce.
+
+00:00–00:04 — Mission impossible
+
+IMAGE : Awa bloque discrètement la porte avec le balai qu’elle ramasse ;
+Rose attend, manteau fermé. Malik reçoit un regard impératif d’Awa.
+
+DIALOGUE — AWA, à voix basse : « Dix minutes. Retiens-la dix minutes. »
+
+00:04–00:16 — Un très mauvais guide
+
+IMAGE : Malik ouvre la porte comme un maître d’hôtel et propose à Rose
+le café voisin. Elle le regarde, puis accepte par affection.
+
+DIALOGUE — MALIK : « Une promenade culturelle ? » ROSE : « Jusqu’au café
+d’à côté ? » MALIK : « C’est un quartier très dense. »
+
+CAMÉRA : travelling de quelques pas, le café est comiquement proche.
+
+00:16–00:30 — Deux cartes, deux règles
+
+IMAGE : au café, une cliente habituée présente sa carte de points à Sam.
+Rose tient encore sa carte du salon. Un bref plan côte à côte montre des
+marques de visites sur l’une et un solde de points sur l’autre.
+
+DIALOGUE — ROSE : « Ce sont les mêmes points que chez Awa ? » SAM : «
+Non. Ici, c’est notre programme. Chaque commerce a ses règles. »
+
+NOTE : le café est un exemple fictif de programme, pas un partenaire
+annoncé de KadioCard.
+
+00:30–00:44 — La fidélité reconnue
+
+IMAGE : Sam consulte le solde de la cliente et applique un avantage
+prévu par son programme. Montrer la confirmation sur l’écran puis le
+sourire échangé, sans montant ni cadeau universel.
+
+DIALOGUE — SAM : « Votre avantage est disponible. Vous voulez l’utiliser
+? » CLIENTE : « Oui, merci. » ROSE, à Malik : « Toi, tu as surtout des
+points pour parler. »
+
+JEU : Malik lève un doigt pour répondre, puis choisit de se taire.
+
+00:44–01:00 — La photo retrouvée
+
+IMAGE : la grande boîte blanche attend sur une chaise. Malik veut la
+déplacer, l’enveloppe en tombe. Rose se penche et découvre le coin de la
+photo de classe. Elle immobilise la main de Malik.
+
+DIALOGUE — ROSE : « Cette photo… où l’avez-vous trouvée ? »
+
+COUPE : gros plan de Rose, émue avant qu’on comprenne pourquoi.
+
+01:00–01:15 — Publicité 4 : fidéliser à sa façon
+
+00–04 s : carte de visites avec marques ; transition vers une carte avec
+solde de points. Mention « Publicité KadioCard ».
+
+04–09 s : commerçant qui accueille un habitué et consulte sa progression
+; aucune conversion fictive en dollars.
+
+09–12 s : client qui utilise un avantage autorisé par le programme.
+
+12–15 s : kadiocard.org et « Ton commerce. Ton programme. »
+
+VOIX OFF : « Des visites reconnues. Des points fidélité. Des avantages
+définis par votre commerce. KadioCard vous aide à donner une raison de
+revenir. Découvrez le programme adapté à votre activité sur
+kadiocard.org. »
+
+MENTION : « Selon programme et offre. » Les règles de calcul seront
+celles validées dans le produit, jamais celles inventées par
+l’animateur.
+
+01:15–01:30 — Un souvenir revient
+
+IMAGE : Rose regarde la photo entière. On voit une classe d’enfants et
+Rose, plus jeune. Son doigt s’arrête sur une petite fille portant un
+foulard doré. Raccord très bref avec le foulard d’Inès adulte.
+
+DIALOGUE — ROSE : « Inès gardait toujours ce foulard. Même en été. »
+MALIK : « Vous la connaissiez déjà ? »
+
+JEU : Malik cesse enfin de jouer au détective ; il écoute.
+
+01:30–01:48 — L’histoire derrière le secret
+
+IMAGE : deux inserts de souvenir, lumineux et courts : Rose jeune aide
+une enfant à lire ; un petit Malik hésite devant une caméra scolaire.
+Aucun long retour en arrière.
+
+DIALOGUE — ROSE : « Je leur disais qu’ils avaient quelque chose à
+raconter. » MALIK : « Vous me l’avez dit aussi. » ROSE : « Et tu n’as
+jamais arrêté, apparemment. »
+
+SON : première entrée du thème de piano de la finale.
+
+01:48–02:08 — Le message attendu
+
+IMAGE : Sam reçoit un message personnel d’Inès : tout est prêt. Un
+simple hochement de tête à Malik. Malik cesse de bloquer le passage et
+propose son bras à Rose.
+
+DIALOGUE — MALIK : « J’ai raconté n’importe quoi toute la semaine. Là,
+pour une fois, je vais te laisser regarder. » ROSE : « Regarder quoi ? »
+
+ACTION : ils traversent vers la salle située derrière le salon. Awa
+ouvre la porte extérieure.
+
+02:08–02:20 — Avant la lumière
+
+IMAGE : Rose devant une porte fermée. De l’autre côté, des silhouettes
+retiennent leur souffle. Elle pose la main sur la poignée. Malik recule
+pour ne plus être au centre.
+
+DIALOGUE — ROSE : « Qu’est-ce que vous avez fait ? »
+
+FIN : noir sur le bruit de la poignée, sans montrer la salle. Carton : «
+Partie 5 — Ceux qui reviennent ».
+
+PARTIE 5 — Ceux qui reviennent
+
+Intention
+
+Récompenser le spectateur par une vraie émotion et fermer le mystère. Le
+quartier remercie Rose pour trente ans d’enseignement. La conclusion
+commerciale s’adresse aux professionnels : garder le lien et suivre les
+événements enregistrés, sans promettre de succès automatique.
+
+00:00–00:04 — La porte s’ouvre
+
+IMAGE : reprendre exactement la poignée de la fin précédente. Porte qui
+s’ouvre ; Rose passe de l’ombre à une lumière chaude. Des visages
+souriants apparaissent avant toute banderole.
+
+SON : silence, puis une inspiration émue de Rose.
+
+00:04–00:16 — La vraie fête
+
+IMAGE : plan large : anciens élèves adultes, Awa, Sam et Inès. Quelques
+photographies de classe sur un mur. Une petite inscription « Merci Rose
+» suffit ; la scène doit se comprendre par les regards.
+
+DIALOGUE — TOUS : « Surprise ! » ROSE : « Vous êtes tous venus ? » INÈS
+: « Tu croyais qu’on allait oublier ? »
+
+JEU : personne ne court immédiatement l’embrasser ; laisser deux
+secondes à Rose pour absorber l’image.
+
+00:16–00:30 — Le mariage qui n’existait pas
+
+IMAGE : Sam ouvre enfin la grande boîte. Elle contient un gâteau de
+remerciement, décoré d’un petit livre et d’un diadème. Malik voit son
+erreur et baisse les épaules.
+
+DIALOGUE — MALIK : « Donc… aucun mariage. » SAM : « Tu as organisé le
+seul mariage auquel personne n’était invité. »
+
+SON : rire collectif bref, pas de rire enregistré.
+
+00:30–00:44 — Une parole simple
+
+IMAGE : Inès tend la photo de classe à Rose. Elle montre sa propre
+petite silhouette sur l’image. Un geste remplace une longue explication
+biographique.
+
+DIALOGUE — INÈS : « Quand je pensais que je n’y arriverais pas, tu me
+faisais recommencer. Aujourd’hui, c’est nous qui voulions être là. »
+
+JEU : Rose serre la photo contre elle, incapable de répondre
+immédiatement.
+
+00:44–01:00 — La phrase interrompue
+
+IMAGE : Malik lance une projection faite pour la fête. On voit le visage
+d’un ancien élève sur un petit écran ; Rose le reconnaît et porte la
+main à sa bouche.
+
+DIALOGUE — ANCIEN ÉLÈVE, enregistré : « Madame Rose, il y a quelque
+chose qu’on ne vous a jamais dit… »
+
+COUPE : suspendre avant la suite. Le message vidéo est un contenu
+personnel de la fête, pas une fonction de KadioCard.
+
+01:00–01:15 — Publicité 5 : le côté commerçant
+
+00–04 s : client qui retrouve sa carte dans le téléphone. Mention «
+Publicité KadioCard ».
+
+04–09 s : écran commerçant avec carte ajoutée, visite enregistrée et
+rappel prévu, seulement si ces états sont présents dans la version
+filmée. Données de démonstration clairement identifiées.
+
+09–12 s : commerçante qui ferme son ordinateur et accueille un client ;
+l’humain reste au centre.
+
+12–15 s : kadiocard.org et « Crée ta carte ».
+
+VOIX OFF : « Une carte dans leur téléphone. Un suivi dans votre espace.
+KadioCard réunit votre contact, la fidélité et les rappels selon votre
+offre. Commerçants, créez votre carte sur kadiocard.org. »
+
+MENTION : « Fonctions selon offre. Données de démonstration. » Aucun
+chiffre de rentabilité ou de fréquentation.
+
+01:15–01:30 — La phrase achevée
+
+IMAGE : retour exact sur le visage projeté, même volume sonore et même
+cadrage qu’avant la pause.
+
+DIALOGUE — ANCIEN ÉLÈVE : « …on a gardé les mots que vous nous avez
+donnés. Même quand on a perdu les cahiers. »
+
+JEU : Rose rit à travers ses larmes. Inès pose la main sur son épaule.
+Laisser un temps sans parole.
+
+01:30–01:48 — La place de chacun
+
+IMAGE : montage de retrouvailles : une poignée de main devenue étreinte
+; Sam qui sert le gâteau ; Awa qui remet une mèche de Rose ; Malik qui
+prend la photo de groupe sans se mettre devant.
+
+DIALOGUE — ROSE, à Awa : « Tout ça pour moi ? » AWA : « Tu nous as fait
+une place. On voulait te rendre la pareille. »
+
+SON : piano et bruits de fête ; pas de voix commerciale.
+
+01:48–02:08 — Le lien continue
+
+IMAGE : le lendemain, Awa ouvre le salon. Elle consulte brièvement les
+visites réellement enregistrées de sa journée précédente, ferme le
+tableau de bord et lève la tête : Rose entre avec une part de gâteau.
+
+DIALOGUE — ROSE : « Je ne venais pas pour les tampons. » AWA : « Je
+sais. » ROSE : « Mais je les garde quand même. »
+
+JEU : elles éclatent de rire. Le film distingue une relation réelle de
+la mécanique de fidélisation.
+
+02:08–02:20 — Fin de saison et prochaine histoire
+
+IMAGE : photo de groupe sur le mur. Malik entre, téléphone à la main,
+persuadé d’avoir une nouvelle information.
+
+DIALOGUE — MALIK : « Bon. Cette fois, il y a vraiment un mariage. » SAM,
+hors champ : « Tu as vérifié ? »
+
+FIN : regard caméra très bref de Malik, coupe. Carton de 3 secondes : «
+On se revoit ? » puis kadiocard.org et « Crée ta carte ». Fin de saison
+complète ; la nouvelle intrigue est une ouverture possible, pas une
+promesse de production déjà engagée.
+
+CONSIGNES POUR LA FABRICATION
+
+Préparer les plans sans perdre les personnages
+
+Créer une fiche visuelle par personnage : visage de face, profil,
+trois-quarts, silhouette, coiffure, tenue et expressions. Verrouiller
+ces références avant la génération vidéo. Préparer également un plan du
+salon, la position du miroir, du comptoir, de la porte, du café et de la
+salle. Le tiroir et l’enveloppe doivent rester du même côté d’un plan à
+l’autre.
+
+Générer des plans courts de quatre à huit secondes. Une unité de
+génération contient une action principale, un mouvement de caméra au
+maximum et un nombre limité de personnes au premier plan. Assembler
+ensuite les plans pour obtenir les séquences chronométrées. Ne pas
+demander toute une scène de vingt secondes avec trois échanges, deux
+déplacements et quatre personnages dans une seule génération.
+
+Exemple de consigne pour le premier plan : « Vidéo verticale 9:16,
+animation 3D semi-réaliste, salon de quartier chaleureux. Gros plan fixe
+sur un comptoir crème. Inès, tresses longues et manche vert sauge,
+glisse une enveloppe crème vers la main d’Awa, manche bordeaux. Avant
+qu’Awa ne la retourne, Inès bloque doucement l’enveloppe du bout des
+doigts. Action lisible et anatomie naturelle. Aucun texte ajouté, aucun
+changement de décor, durée quatre secondes. » Ajouter les références de
+personnages et de décor validées.
+
+Écrans, dialogues et montage
+
+Ne pas demander au générateur vidéo d’inventer des textes d’interface ou
+un QR fonctionnel. Produire les téléphones avec un écran remplaçable,
+puis intégrer les captures du produit en montage. Ne pas afficher de
+vrais noms, coordonnées ou historiques clients. Le QR utilisé dans les
+scènes peut être illustratif ; le domaine final doit être lisible et
+correct.
+
+Enregistrer les voix séparément avec les mêmes interprètes ou voix
+autorisées pour toute la série. Faire une lecture chronométrée avant
+l’animation définitive. Préserver les silences et les réactions ; si une
+scène dépasse, raccourcir une réplique au lieu d’accélérer
+artificiellement toutes les voix.
+
+Sous-titres courts, deux lignes au maximum, placés au-dessus des boutons
+des réseaux sociaux. Ils reprennent le dialogue, sans ajouter un second
+discours commercial. Vérifier aussi le film sans son : il faut
+comprendre l’enveloppe cachée, le rappel, la progression des visites, le
+regard sur la photo et la surprise. Le son enrichit ces actions, il ne
+doit pas être leur seul mode d’explication.
+
+La pause publicitaire a une identité nette : fondu très court vers le
+bordeaux, signature sonore de deux notes et label « Publicité KadioCard
+». À la sortie, retrouver exactement le geste suspendu, sans
+récapitulatif de dix secondes. Éviter de couper un mot ou une syllabe
+pour fabriquer artificiellement le suspense.
+
+Réemploi précis des publicités existantes
+
+Dans la vidéo de 46,4 secondes, les zones autour de 9–18 s offrent les
+références visuelles du scan et du portefeuille ; autour de 21 s, le
+rappel ; autour de 24 s, les huit tampons ; autour de 27 s, les points ;
+autour de 30–33 s, le tableau de bord ; autour de 45 s, le domaine
+final. Ces repères proviennent d’un échantillonnage d’images : fixer les
+coupes finales à l’image près au montage, sans couper la voix d’origine
+au milieu d’une phrase.
+
+Dans la vidéo de 25,2 secondes, les zones autour de 6 s, 12 s et 24 s
+fournissent respectivement les références carte dans le téléphone,
+tableau de bord et appel à créer sa carte. Recomposer les capsules avec
+une nouvelle voix continue et une musique commune. Ne pas juxtaposer des
+phrases audio tronquées.
+
+Les tarifs visibles dans les deux films correspondent à l’affichage
+public consulté en dollars canadiens : Essentielle 94 $ le premier mois
+puis 15 $/mois ; Pro 268 $ puis 39 $/mois ; Premium 458 $ puis 79
+$/mois, taxes en sus. Les scripts ne les annoncent pas pour éviter une
+surcharge et pour rester réutilisables. Si une variante tarifaire est
+produite, afficher à la fois le premier mois, le montant récurrent, la
+devise, les taxes et l’offre concernée. Ne pas associer « dès 15 $ » à
+une scène de relances Pro sans préciser la différence d’offre.
+
+Contrôle de continuité de la saison
+
+Épisode 1 : l’enveloppe est remise ; Inès ajoute la carte ; Malik
+invente la piste du mariage. Épisode 2 : Inès retrouve le salon grâce au
+rappel ; le diadème renforce le malentendu. Épisode 3 : Rose possède
+déjà sept visites ; sa huitième n’est ajoutée qu’après sa prestation du
+samedi ; elle veut rentrer. Épisode 4 : le café retarde son départ ; les
+points du café ne se mélangent pas aux visites du salon ; la photo
+révèle le lien scolaire. Épisode 5 : la surprise remercie l’enseignante
+; la scène du lendemain ferme la relation entre Rose et Awa.
+
+Ne pas faire apparaître le huitième tampon avant l’épisode 3. Garder la
+photo, le foulard doré, la boîte et le diadème identiques. Les messages
+privés entre organisateurs passent par leur messagerie personnelle. Le
+produit ne lit jamais le secret et ne révèle pas qui assiste à la fête.
+
+Publication et évaluation
+
+Publier dans l’ordre, avec la partie dans le titre et la même
+composition de couverture. Proposition : espacer les épisodes de deux à
+trois jours, puis ajuster selon les réactions. Conserver les épisodes
+précédents faciles à retrouver sur le profil. Chaque description associe
+une question sur l’histoire et une invitation commerciale distincte.
+
+Partie 1 : « Malik a-t-il vraiment compris ce qui se prépare ?
+Commerçants : découvrez KadioCard sur kadiocard.org. » Partie 2 : « Rose
+a entendu le mot de trop… Retrouvez la suite dans la partie 3. » Partie
+3 : « Elle veut partir. Comment vont-ils la retenir ? » Partie 4 : «
+Elle reconnaît la photo. Va-t-elle comprendre ? » Partie 5 : « Certains
+liens méritent de durer. Votre commerce aussi peut garder le contact :
+kadiocard.org. »
+
+Mesurer séparément l’intérêt pour l’histoire et l’intérêt pour le
+produit : personnes encore présentes avant la pause, sorties pendant la
+publicité, retour à la fiction, visionnage jusqu’au bout, visites du
+site et demandes réellement reçues. Ne pas déduire des ventes des seules
+vues. Si la pause provoque une chute nette, tester une variante plus
+courte en conservant l’information essentielle et l’identification
+publicitaire.
+
+Validation avant tournage
+
+Confirmer la façon exacte de valider une visite, les conditions du soin
+offert, les règles des points, les états du tableau de bord et les
+actions disponibles sur la carte. Remplacer les interfaces conceptuelles
+par la version du produit utilisée à la date du tournage. Valider les
+voix, la musique, la palette et les visages une fois pour toute la
+saison. Puis produire d’abord l’épisode 1 complet, y compris sa pause,
+afin de vérifier le rythme avant les quatre suivants.
+
+Livrables de production prévus : cinq épisodes maîtres de 2 min 20 s,
+cinq capsules publicitaires de 15 s réutilisables séparément, cinq
+couvertures et les sous-titres. Le présent document contient les scripts
+; il ne constitue pas la génération de ces vidéos.
