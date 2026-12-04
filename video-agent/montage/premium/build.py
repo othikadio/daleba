@@ -3770,7 +3770,7 @@ elif F == "kcep1":
 .phn { position: absolute; left: 50%; top: 200px; width: 640px; height: 1300px; margin-left: -320px; border-radius: 88px; background: #1A1514; border: 14px solid #2a2220; box-shadow: 0 50px 120px rgba(0,0,0,.6); overflow: hidden; }
 .phn .nt { position: absolute; left: 50%; top: 16px; width: 170px; height: 36px; margin-left: -85px; border-radius: 20px; background: #000; z-index: 5; }
 .pg { position: absolute; inset: 0; padding: 80px 26px 26px; background: linear-gradient(180deg, #3a1015, #1A1514 40%); }
-.kc { border-radius: 30px; padding: 30px 32px; background: radial-gradient(120% 120% at 100% 0%, #8a1a28 0%, #6B0F1A 45%, #3a0a10 100%); position: relative; overflow: hidden; }
+.kc { color: #F4F1EC; border-radius: 30px; padding: 30px 32px; background: radial-gradient(120% 120% at 100% 0%, #8a1a28 0%, #6B0F1A 45%, #3a0a10 100%); position: relative; overflow: hidden; }
 .kc .l { font: 500 22px PF; letter-spacing: .2em; color: #F4F1EC; } .kc .m { position: absolute; right: 26px; top: 24px; width: 64px; height: 64px; border-radius: 50%; border: 2px solid #D6C7B2; display: grid; place-items: center; font: 600 20px IS; }
 .kc .n { margin-top: 30px; font: 500 52px PF; } .kc .v { margin-top: 18px; font: 600 22px IS; letter-spacing: .2em; } .kc .d { display: flex; gap: 10px; margin-top: 10px; } .kc .d i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(244,241,236,.7); }
 .kc .s { margin-top: 8px; font: 400 22px IS; } .kc .p { margin-top: 16px; font: 400 24px IS; }
@@ -3794,7 +3794,7 @@ elif F == "kcep1":
 #paper i { display: block; height: 10px; border-radius: 5px; background: #e5ddd2; margin-top: 12px; }
 #pubph { position: absolute; left: 50%; top: 300px; width: 600px; height: 1180px; margin-left: -300px; border-radius: 84px; background: #1A1514; border: 14px solid #3a2c28; overflow: hidden; visibility: hidden; }
 #pubph .pg { padding-top: 80px; }
-.act { display: flex; gap: 16px; margin-top: 26px; } .act div { flex: 1; height: 90px; border-radius: 24px; background: #F4F1EC; color: #1A1514; display: grid; place-items: center; font: 700 28px IS; }
+.act { display: flex; gap: 16px; margin-top: 26px; } .act div { flex: 1; height: 90px; border-radius: 24px; background: #F4F1EC; color: #1A1514; display: grid; place-items: center; font: 700 24px IS; white-space: nowrap; }
 .act div.c { background: #9E1B2C; color: #fff; }
 #pubend { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; visibility: hidden; }
 #pubend .w { font: 500 120px/0.95 PF; } #pubend .w em { color: #D6C7B2; } #pubend .u { margin-top: 24px; font: 700 46px IS; } #pubend .c { margin-top: 24px; display: inline-block; padding: 24px 52px; border-radius: 999px; background: #F4F1EC; color: #1A1514; font: 700 40px IS; }

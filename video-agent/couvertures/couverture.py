@@ -38,6 +38,7 @@ C.update({
  "kcard2": dict(fond="fond_kcard_v2.jpg", a="#9E1B2C", b="#D6C7B2", serif="playfair-display-latin-500-italic.woff2", l=[("s", "TA CARTE TRAVAILLE"), ("B", "KADIO CARD"), ("I", "pendant que tu dors")], pill="Rappels · fidélité · stats", brand="KADIOCARD.ORG"),
  "kcard_en": dict(fond="fond_kcard_v2.jpg", a="#9E1B2C", b="#D6C7B2", serif="playfair-display-latin-500-italic.woff2", l=[("s", "DIGITAL BUSINESS CARD"), ("B", "KADIO CARD"), ("I", "that never gets lost")], pill="Reminders · loyalty · points", brand="KADIOCARD.ORG"),
  "kcard2_en": dict(fond="fond_kcard_v2.jpg", a="#9E1B2C", b="#D6C7B2", serif="playfair-display-latin-500-italic.woff2", l=[("s", "YOUR CARD WORKS"), ("B", "KADIO CARD"), ("I", "while you sleep")], pill="Reminders · loyalty · stats", brand="KADIOCARD.ORG"),
+ "kcep1": dict(fond="fond_kcep1.jpg", a="#9E1B2C", b="#D6C7B2", serif="playfair-display-latin-500-italic.woff2", l=[("s", "PARTIE 1"), ("B", "L'ENVELOPPE"), ("I", "interdite")], pill="Une série KadioCard", brand="KADIOCARD.ORG"),
  "serv_coupe": dict(fond=PH + "s_coupe.jpg", a="#13294b", b="#9cc2ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE"), ("B", "& BARBE"), ("I", "nette & dessinée")], pill="50 $ · 60 $"),
 })
 n = sys.argv[1]; c = C[n]
