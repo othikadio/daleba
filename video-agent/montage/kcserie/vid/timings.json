@@ -1,0 +1,137 @@
+{
+ "A": {
+  "in": 0,
+  "out": 3.2,
+  "subs": []
+ },
+ "B": {
+  "in": 0,
+  "out": 4.6,
+  "subs": [
+   [
+    0.2,
+    4.4,
+    "Si Rose voit ça, on est fichus."
+   ]
+  ]
+ },
+ "C": {
+  "in": 0,
+  "out": 7.9,
+  "subs": [
+   [
+    0.2,
+    4.3,
+    "Samedi, dix-huit heures ?"
+   ],
+   [
+    4.5,
+    7.8,
+    "Oui. Et personne ne lui dit rien."
+   ]
+  ]
+ },
+ "D": {
+  "in": 0,
+  "out": 4.8,
+  "subs": [
+   [
+    0.2,
+    4.6,
+    "Moi, quand on dit « personne », je me sens visé."
+   ]
+  ]
+ },
+ "E": {
+  "in": 0,
+  "out": 3.4,
+  "subs": []
+ },
+ "F": {
+  "in": 0,
+  "out": 4.5,
+  "subs": [
+   [
+    0.2,
+    4.3,
+    "J'avais ton numéro quelque part…"
+   ]
+  ]
+ },
+ "G": {
+  "in": 0,
+  "out": 4.7,
+  "subs": [
+   [
+    0.2,
+    4.5,
+    "Laisse. Prends ma carte dans ton téléphone."
+   ]
+  ]
+ },
+ "H": {
+  "in": 0,
+  "out": 4.6,
+  "subs": [
+   [
+    0.2,
+    4.4,
+    "Son sac a des archives municipales."
+   ]
+  ]
+ },
+ "I": {
+  "in": 0.6,
+  "out": 6.6,
+  "subs": [
+   [
+    0.4,
+    2.7,
+    "Voilà. Cette fois, je te retrouve."
+   ],
+   [
+    3.4,
+    5.9,
+    "Et moi, je retrouve mon comptoir."
+   ]
+  ]
+ },
+ "J": {
+  "in": 0,
+  "out": 4.7,
+  "subs": [
+   [
+    0.2,
+    4.5,
+    "Attends… c'est un mariage ?"
+   ]
+  ]
+ },
+ "K": {
+  "in": 0,
+  "out": 4.8,
+  "subs": [
+   [
+    0.1,
+    1.7,
+    "Chut !"
+   ],
+   [
+    1.8,
+    4.6,
+    "Surtout, tais-toi."
+   ]
+  ]
+ },
+ "L": {
+  "in": 0,
+  "out": 4.8,
+  "subs": [
+   [
+    0.2,
+    4.6,
+    "Qu'est-ce que je ne dois pas savoir ?"
+   ]
+  ]
+ }
+}
