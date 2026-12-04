@@ -3727,6 +3727,121 @@ const G6 = M.b6[0]; show("#endc", G6 + .4, null); fin("#endc .cta", G6 + .4, .5,
 fin("#endc .url", G6 + .8, .45, { opacity: 0, y: 20 }, { opacity: 1, y: 0 }); cue(G6, "bass.wav", .4);
 """
     open(os.path.join(D, "index.html"), "w").write(page("KADIO CARD 2", css, body, js, T, ("m31", 0)))
+elif F == "kcep1":
+    # Série KadioCard — Partie 1 « L'enveloppe interdite » : plans Wan dialogués + inserts téléphone (vraie carte) + pause pub 15 s + carton de fin
+    import subprocess, importlib.util
+    SD = os.path.join(R, "..", "kcserie"); spec = importlib.util.spec_from_file_location("pl", os.path.join(SD, "plans_ep1.py")); pl = importlib.util.module_from_spec(spec); spec.loader.exec_module(pl)
+    PL = {p[0]: p for p in pl.PLANS}
+    probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
+    TR = json.load(open(os.path.join(SD, "vid", "timings.json")))  # {clé: {"in":a,"out":b,"subs":[[t0,t1,texte],...]}}
+    ORDER = ["A", "B", "C", "D", "E", "F", "G", "H", "INS", "I", "J", "K", "L", "PUB", "M", "N", "O", "P", "Q", "R", "S", "END"]
+    t, M, clips, vo, subs = 0.0, {}, [], [], []
+    for k in ORDER:
+        if k == "INS": d = 6.2
+        elif k == "PUB": d = round(probe(os.path.join(SD, "vo", "pub1.wav")) / 1.0 + 1.6, 2); d = max(d, 15.0)
+        elif k == "END": d = 3.6
+        else:
+            tm = TR[k]; a, b = tm["in"], tm["out"]; d = round(b - a, 2); src = os.path.join(SD, "vid", k + ".mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", src, "-an", "-vf", "fps=30", "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-pix_fmt", "yuv420p", os.path.join(D, k + ".mp4")], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", src, "-vn", "-ac", "1", "-ar", "48000", "-af", f"afade=t=in:d=0.04,afade=t=out:st={d - .1:.2f}:d=0.1", os.path.join(D, k + ".wav")], check=True)
+            clips.append((k, round(t, 2), d)); vo.append(dict(file=k + ".wav", t=round(t, 2)))
+            for s0, s1, tx in tm["subs"]: subs.append((round(t + s0, 2), round(t + s1, 2), tx))
+        M[k] = (round(t, 2), d); t += d
+    shutil.copy(os.path.join(SD, "vo", "pub1.wav"), D); vo.append(dict(file="pub1.wav", t=round(M["PUB"][0] + .9, 2)))
+    shutil.copy(os.path.join(SD, "ref", "p4_qr.jpg"), os.path.join(D, "qr.jpg"))
+    T = round(t, 2); json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    css = """
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: IS; src: url(fonts/instrument-sans-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: PF; src: url(fonts/playfair-display-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+#root { background: #1A1514; color: #F4F1EC; font-family: IS; }
+.clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sub { position: absolute; left: 60px; right: 60px; top: 1500px; text-align: center; font: 700 52px/1.22 IS; color: #fff; visibility: hidden; z-index: 40;
+  text-shadow: 0 0 18px rgba(0,0,0,.75), 0 3px 10px rgba(0,0,0,.9); }
+.sub b { display: block; font: 600 30px IS; letter-spacing: .14em; color: #D6C7B2; margin-bottom: 6px; text-transform: uppercase; }
+#ep { position: absolute; left: 60px; top: 120px; z-index: 45; visibility: hidden; }
+#ep .k { font: 600 26px IS; letter-spacing: .3em; color: #D6C7B2; } #ep .t { font: italic 500 64px/1.05 PF; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,.6); }
+/* inserts téléphone */
+.ins { position: absolute; inset: 0; visibility: hidden; z-index: 20; background: radial-gradient(90% 60% at 50% 40%, #5a0f18, #1A1514); }
+.ins img.bgq { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph { }
+.phn { position: absolute; left: 50%; top: 200px; width: 640px; height: 1300px; margin-left: -320px; border-radius: 88px; background: #1A1514; border: 14px solid #2a2220; box-shadow: 0 50px 120px rgba(0,0,0,.6); overflow: hidden; }
+.phn .nt { position: absolute; left: 50%; top: 16px; width: 170px; height: 36px; margin-left: -85px; border-radius: 20px; background: #000; z-index: 5; }
+.pg { position: absolute; inset: 0; padding: 80px 26px 26px; background: linear-gradient(180deg, #3a1015, #1A1514 40%); }
+.kc { border-radius: 30px; padding: 30px 32px; background: radial-gradient(120% 120% at 100% 0%, #8a1a28 0%, #6B0F1A 45%, #3a0a10 100%); position: relative; overflow: hidden; }
+.kc .l { font: 500 22px PF; letter-spacing: .2em; color: #F4F1EC; } .kc .m { position: absolute; right: 26px; top: 24px; width: 64px; height: 64px; border-radius: 50%; border: 2px solid #D6C7B2; display: grid; place-items: center; font: 600 20px IS; }
+.kc .n { margin-top: 30px; font: 500 52px PF; } .kc .v { margin-top: 18px; font: 600 22px IS; letter-spacing: .2em; } .kc .d { display: flex; gap: 10px; margin-top: 10px; } .kc .d i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(244,241,236,.7); }
+.kc .s { margin-top: 8px; font: 400 22px IS; } .kc .p { margin-top: 16px; font: 400 24px IS; }
+.fm { margin-top: 22px; border-radius: 30px; padding: 26px; background: #F6F3EE; color: #1A1514; }
+.fm .h { font: 500 38px/1.1 PF; } .fm .x { margin-top: 10px; font: 400 21px/1.35 IS; color: #645955; }
+.fm .lb { margin-top: 14px; font: 600 20px IS; color: #645955; } .fm .in { margin-top: 6px; height: 64px; border-radius: 16px; border: 2px solid #D6C7B2; background: #F1ECE5; padding: 0 18px; display: flex; align-items: center; font: 400 26px IS; color: #1A1514; }
+.fm .in .ph2 { color: #9a908a; } .fm .bt { margin-top: 18px; height: 76px; border-radius: 999px; background: #6B0F1A; color: #fff; display: grid; place-items: center; font: 700 26px IS; }
+.wl { position: absolute; inset: 0; background: #F2F2F7; padding: 90px 26px; color: #111; }
+.wl .t { font: 700 40px IS; } .wl .s2 { font: 400 24px IS; color: #666; margin-top: 6px; }
+.wl .kc { margin-top: 30px; } .wl .ad { margin-top: 30px; height: 80px; border-radius: 18px; background: #111; color: #fff; display: grid; place-items: center; font: 700 28px IS; position: relative; }
+.wl .ok { position: absolute; inset: 0; border-radius: 18px; background: #1f8a4c; display: grid; place-items: center; opacity: 0; }
+.tag2 { position: absolute; left: 0; right: 0; top: 1560px; text-align: center; font: 600 26px IS; letter-spacing: .08em; color: #D6C7B2; z-index: 30; }
+#finger { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(0,0,0,.4); z-index: 60; visibility: hidden; left: 0; top: 0; }
+/* pause pub */
+#pub { position: absolute; inset: 0; visibility: hidden; z-index: 50; background: radial-gradient(90% 60% at 50% 40%, #6B0F1A, #2a0d10 60%, #120c0b); overflow: hidden; }
+#pub .lab { position: absolute; left: 50px; top: 90px; padding: 10px 20px; border-radius: 10px; border: 2px solid #D6C7B2; font: 600 24px IS; letter-spacing: .2em; color: #D6C7B2; }
+#seat { position: absolute; left: 0; right: 0; top: 700px; height: 700px; }
+#seat .a, #seat .b { position: absolute; top: 0; width: 560px; height: 700px; border-radius: 60px; background: linear-gradient(180deg, #2a2220, #120c0b); box-shadow: inset 0 0 60px rgba(0,0,0,.6); }
+#seat .a { left: -60px; } #seat .b { right: -60px; }
+#paper { position: absolute; left: 380px; top: 520px; width: 320px; height: 190px; border-radius: 10px; background: #fff; color: #1A1514; padding: 22px; font: 600 26px IS; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+#paper i { display: block; height: 10px; border-radius: 5px; background: #e5ddd2; margin-top: 12px; }
+#pubph { position: absolute; left: 50%; top: 300px; width: 600px; height: 1180px; margin-left: -300px; border-radius: 84px; background: #1A1514; border: 14px solid #3a2c28; overflow: hidden; visibility: hidden; }
+#pubph .pg { padding-top: 80px; }
+.act { display: flex; gap: 16px; margin-top: 26px; } .act div { flex: 1; height: 90px; border-radius: 24px; background: #F4F1EC; color: #1A1514; display: grid; place-items: center; font: 700 28px IS; }
+.act div.c { background: #9E1B2C; color: #fff; }
+#pubend { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; visibility: hidden; }
+#pubend .w { font: 500 120px/0.95 PF; } #pubend .w em { color: #D6C7B2; } #pubend .u { margin-top: 24px; font: 700 46px IS; } #pubend .c { margin-top: 24px; display: inline-block; padding: 24px 52px; border-radius: 999px; background: #F4F1EC; color: #1A1514; font: 700 40px IS; }
+#pub .conf { position: absolute; left: 0; right: 0; bottom: 120px; text-align: center; font: 600 24px IS; color: rgba(244,241,236,.75); }
+/* fin */
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 60; background: #1A1514; display: grid; place-items: center; text-align: center; }
+#end .k { font: 600 28px IS; letter-spacing: .3em; color: #D6C7B2; } #end .t { margin-top: 18px; font: italic 500 90px/1.05 PF; } #end .s { margin-top: 50px; font: 500 34px PF; letter-spacing: .2em; color: #D6C7B2; } #end .u { margin-top: 10px; font: 600 30px IS; color: rgba(244,241,236,.8); }
+"""
+    body = "".join(f'<video id="v{k}" class="clip" src="{k}.mp4" muted playsinline data-start="{s}" data-duration="{d}" data-track-index="{i % 2}"></video>' for i, (k, s, d) in enumerate(clips))
+    body += '<div id="ep"><div class="k">KADIOCARD · PARTIE 1</div><div class="t">L\'enveloppe<br>interdite</div></div>'
+    KC = '<div class="kc"><div class="l">KADIO CARD</div><div class="m">KC</div><div class="n">Atelier Lumière</div><div class="v">0 / 8 VISITES</div><div class="d">' + "<i></i>" * 8 + '</div><div class="s">Soin offert</div><div class="p">+1 514 919-5970</div></div>'
+    body += '<div class="ins" id="i1"><img class="bgq" src="qr.jpg"></div>'
+    body += ('<div class="ins" id="i2"><div class="phn"><div class="nt"></div><div class="pg">' + KC + '<div class="fm"><div class="h">Recevez votre carte et vos rappels</div><div class="x">Votre nom, puis un courriel ou un cellulaire. Le commerce s\'en sert pour vos rappels.</div>'
+             '<div class="lb">Nom</div><div class="in"><span id="ty1"></span><span class="ph2" id="ph1">Votre nom</span></div><div class="lb">Cellulaire</div><div class="in"><span id="ty2"></span><span class="ph2" id="ph2">514 555-1234</span></div>'
+             '<div class="bt" id="bt">Continuer vers mon portefeuille</div></div></div></div></div>')
+    body += '<div class="ins" id="i3"><div class="phn"><div class="nt"></div><div class="wl"><div class="t">Portefeuille</div><div class="s2">Ajouter cette carte ?</div>' + KC + '<div class="ad" id="ad">Ajouter<div class="ok">✓ Carte ajoutée</div></div></div></div><div class="tag2">Ajout confirmé par la cliente</div></div>'
+    body += ('<div id="pub"><div class="lab">PUBLICITÉ KADIOCARD</div><div id="seat"><div class="a"></div><div class="b"></div></div><div id="paper">Atelier Lumière<i></i><i style="width:60%"></i></div>'
+             '<div id="pubph"><div class="pg">' + KC + '<div class="act"><div class="c" id="pc">Appeler</div><div id="pr">Prendre rendez-vous</div></div></div></div>'
+             '<div id="pubend"><div><div class="w">KADIO<br><em>CARD</em></div><div class="u">kadiocard.org</div><div class="c">Crée ta carte</div></div></div><div class="conf">Ajout à la carte confirmé par le client</div></div>')
+    body += '<div id="finger"></div>'
+    body += "".join(f'<div class="sub" id="u{i}">{e(s[2])}</div>' for i, s in enumerate(subs))
+    body += '<div id="end"><div><div class="k">À SUIVRE</div><div class="t">Partie 2<br>Le rendez-vous oublié</div><div class="s">KADIO CARD</div><div class="u">kadiocard.org</div></div></div>'
+    js = "const M = " + json.dumps(M) + ", SUBS = " + json.dumps(subs) + ";\n" + """
+SUBS.forEach(function (s, i) { show("#u" + i, s[0], s[1]); fin("#u" + i, s[0], .15, { opacity: 0, y: 10 }, { opacity: 1, y: 0, ease: "power2.out" }); });
+show("#ep", M.B[0] + .3, M.B[0] + 3.6); fin("#ep > div", M.B[0] + .3, .5, { opacity: 0, x: -30 }, { opacity: 1, x: 0, stagger: .15, ease: "power3.out" }); tl.to("#ep", { opacity: 0, duration: .3 }, M.B[0] + 3.3); tl.set("#ep", { opacity: 1 }, 0);
+cue(.05, "cut_hit_sub.wav", .25); cue(M.B[0] + .3, "chime.wav", .18);
+// inserts téléphone : scan, formulaire, ajout confirmé
+const I0 = M.INS[0]; show("#i1", I0, I0 + 1.8); tl.fromTo("#i1 img", { scale: 1.05 }, { scale: 1.2, duration: 1.8, ease: "none", immediateRender: false }, I0); cue(I0 + .5, "shutter.wav", .3);
+show("#i2", I0 + 1.8, I0 + 4.1); fin("#i2 .phn", I0 + 1.8, .35, { y: 300, opacity: 0 }, { y: 0, opacity: 1, ease: "power3.out" });
+function typ(id, ph, txt, t0, dt) { for (let j = 1; j <= txt.length; j++) tl.call(function () { document.getElementById(id).textContent = txt.slice(0, j); document.getElementById(ph).style.display = "none"; }, null, t0 + j * dt);
+  tl.call(function () { document.getElementById(id).textContent = ""; document.getElementById(ph).style.display = ""; }, null, 0); }
+typ("ty1", "ph1", "Inès", I0 + 2.3, .08); typ("ty2", "ph2", "514 555-0198", I0 + 2.75, .05); cue(I0 + 2.3, "type-click.wav", .2);
+function tap(x, y, t) { tl.set("#finger", { x: x - 48, y: y - 48 }, t - .3); show("#finger", t - .3, t + .3); fin("#finger", t - .3, .25, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1 }); tl.to("#finger", { scale: .8, duration: .08 }, t); tl.to("#finger", { scale: 1, duration: .1 }, t + .08); cue(t, "click.wav", .3); }
+tap(540, 1390, I0 + 3.75);
+show("#i3", I0 + 4.1, I0 + 6.2); fin("#i3 .phn", I0 + 4.1, .3, { x: 400, opacity: 0 }, { x: 0, opacity: 1, ease: "power3.out" }); tap(540, 200 + 90 + 40 + 60 + 30 + 400 + 30 + 40, I0 + 5.0);
+fin("#ad .ok", I0 + 5.05, .3, { opacity: 0 }, { opacity: 1 }); cue(I0 + 5.1, "notif-positive.wav", .3); fin("#i3 .tag2", I0 + 5.1, .3, { opacity: 0 }, { opacity: 1 });
+// pause pub 15 s
+const P0 = M.PUB[0], PD = M.PUB[1]; show("#pub", P0, P0 + PD); fin("#pub", P0, .35, { opacity: 0 }, { opacity: 1 }); cue(P0, "whoosh-cine.wav", .3);
+show("#seat", P0, P0 + 3.2); show("#paper", P0, P0 + 3.2); fin("#paper", P0 + .3, 2.4, { y: -300, rotation: -10 }, { y: 520, rotation: 25, ease: "power2.in" }); cue(P0 + 2.4, "swoosh-wind.wav", .25);
+show("#pubph", P0 + 3.2, P0 + PD - 3.4); fin("#pubph", P0 + 3.2, .5, { y: 900 }, { y: 0, ease: "power4.out" }); cue(P0 + 3.3, "pop-bubble.wav", .2);
+tap(540 - 130, 300 + 80 + 470 + 26 + 45, P0 + 6.6); tap(540 + 130, 300 + 80 + 470 + 26 + 45, P0 + 8.4);
+show("#pubend", P0 + PD - 3.4, P0 + PD); fin("#pubend .w", P0 + PD - 3.4, .5, { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, ease: "power3.out" }); cue(P0 + PD - 3.4, "bass.wav", .35);
+fin("#pubend .c", P0 + PD - 2.6, .4, { scale: 0 }, { scale: 1, ease: "back.out(2)" });
+// fin
+const E0 = M.END[0]; show("#end", E0, null); fin("#end", E0, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .t", E0 + .2, .6, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(E0 + .2, "chime.wav", .25);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("KadioCard Partie 1", css, body, js, T, ("kcep1_mus", 0)))
 elif F == "contrat":
     # Vidéo explicative du contrat de partenariat (pour les partenaires) : chapitres, cartes animées, voix off, sous-titres mot à mot
     import soundfile as sf, subprocess, difflib, re
