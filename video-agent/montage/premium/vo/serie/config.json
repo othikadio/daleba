@@ -379,5 +379,49 @@
    "FX.mur(V[6] - .05, 2.0, { images: [\"photos/s_stitch.jpg\", \"photos/s_locks.jpg\", \"photos/s_creative.jpg\", \"photos/s_design.jpg\", \"photos/s_coupe.jpg\", \"photos/d_boucles.jpg\", \"photos/d_fin.jpg\", \"photos/b1.jpg\", \"photos/b2.jpg\", \"photos/b4.jpg\", \"photos/b6.jpg\", \"photos/b8.jpg\", \"photos/l1.jpg\", \"photos/l2.jpg\", \"photos/h_twists.jpg\", \"photos/h_locks.jpg\", \"photos/h_nattes.jpg\", \"photos/h_croises.jpg\"], n: 56, total: 0 }); (function(){ const c = document.querySelectorAll(\"#root .fx-count\"); c[c.length-1].style.display = \"none\"; })();",
    "FX.cadran(V[9] + .1, 2.6, { libelles: [\"LONGUEUIL\", \"ST-JÉRÔME\", \"MONTRÉAL\", \"BROSSARD\"], cible: 0 }); (function(){ const d = document.querySelectorAll(\"#root .fx-dial\"); const k = d[d.length - 1]; k.style.top = \"60px\"; k.style.zoom = \".72\"; k.style.left = \"190px\"; })();"
   ]
+ },
+ "fetes": {
+  "pal": [
+   "#e0303f",
+   "#a3081c",
+   "#4d0410",
+   "#a3081c",
+   "#f2c230",
+   "#7a0615"
+  ],
+  "acci": "#f6d36b",
+  "serif": "bodoni-moda-latin-700-italic.woff2",
+  "mus": [
+   "m1005",
+   0
+  ],
+  "end": [
+   "Prête pour",
+   "les fêtes."
+  ],
+  "prix": [
+   [
+    "Dès 60 $",
+    "Nattes design"
+   ],
+   [
+    "65 $",
+    "Entretien locks"
+   ],
+   [
+    "Sur RDV",
+    "Knotless"
+   ]
+  ],
+  "spec": [
+   "[acc] Dans/s deux=2/G semaines/B | [v:14839] c'est/s Noël/I | [p:s_creative:bw] et/s tes/s cheveux/B ils/s sont/s prêts=prêts_?/I",
+   "[v:23095] Les/s soupers/I les/s photos/s de/s famille/B | [v:48636] le/s jour/s de/s l'An/I | [white] pas/s le/s temps/s de/s stresser/B",
+   "[acc] Chez/s Kadio/B Coiffure/s | [white] on/s a/s trois=3/G coiffures/B | [v:14116] qui/s tiennent/s toutes/s les/s fêtes/I",
+   "[p:noel/h1:f=50,40,1.0] Des/s knotless/B | [p:noel/h1:f=50,85,1.5] avec/s des/s boucles/I au/s bout/s | [p:s_design:f=50,40,1.0] Des/s nattes/s design/B | [p:h_croises:f=50,40,1.2:bw] tracées/s à/s la/s main/I | [p:h_locks:f=50,40,1.0] Des/s locks/B bien/s entretenues/I | [white] propres/B et/s nettes/I",
+   "[acc] En/s décembre/G | [p:s_locks:bw] les/s places/s partent/s vite/I | [acc] Réserve/s ta/s place/B maintenant/I"
+  ],
+  "fx": [
+   "FX.commentaires(TE + 1.9, TT - TE - 1.9, { top: 1480, liste: [[\"kadiocoiffure\", \"Commente FÊTES pour réserver 👇\"], [\"client\", \"FÊTES 🎄\"]] });"
+  ]
  }
 }

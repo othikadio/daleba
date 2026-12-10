@@ -34,6 +34,7 @@ C.update({
 "sv_anc3": dict(fond="fond_sv_anc3.jpg", a="#2b8bff", b="#9cc8ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "BARREL TWISTS"), ("B", "SUR LOCKS"), ("I", "une par une")], pill="Sur rendez-vous"),
 "sv_anc4": dict(fond="fond_sv_anc4.jpg", a="#13a89e", b="#8ff0e6", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "KADIO COIFFURE"), ("B", "FLAT TWISTS"), ("I", "torsadés à plat")], pill="Sur rendez-vous"),
 "sv_anc5": dict(fond="fond_sv_anc5.jpg", a="#8e5cff", b="#c9b3ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "TRESSES"), ("B", "FULANI"), ("I", "+ contour barbier")], pill="Sur rendez-vous"),
+"serv_fetes": dict(fond="fond_serv_fetes.jpg", a="#a3081c", b="#f2c230", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "PRÊTE POUR"), ("B", "LES FÊTES"), ("I", "tes cheveux sont prêts ?")], pill="Réserve ta place"),
 "argile": dict(fond="fond_argile.jpg", a="#b8860b", b="#f2c230", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "PLAQUES, PELLICULES ?"), ("B", "ARGILE"), ("I", "jaune sur la racine")], pill="Soin sur rendez-vous"),
 "sv_anc6": dict(fond="fond_sv_anc6.jpg", a="#e0601f", b="#ffb48a", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "NATTES"), ("B", "DESIGN"), ("I", "tracé à la main")], pill="Dès 60 $"),
 "sv_dos": dict(fond="fond_sv_dos.jpg", a="#4a8fe0", b="#a9cbf5", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "LOCKS"), ("B", "VUE DE DOS"), ("I", "séparations bien carrées")], pill="Club locks 65 $/mois"),
