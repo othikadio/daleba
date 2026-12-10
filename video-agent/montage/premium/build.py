@@ -2967,7 +2967,7 @@ elif F == "argile":
 #ttl .S { font: 700 50px ID; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
 #ttl .I { font: italic 700 132px/1 SR; color: var(--o); text-shadow: 0 6px 30px rgba(0,0,0,.6); }
 #ttl .w { display: inline-block; margin: 0 .12em; }
-.sb { position: absolute; left: 40px; right: 40px; top: 990px; text-align: center; z-index: 30; visibility: hidden; }
+.sb { position: absolute; left: 40px; right: 40px; top: 930px; text-align: center; z-index: 30; visibility: hidden; }
 .sb span { display: inline-block; padding: 18px 30px; border-radius: 26px; background: rgba(0,0,0,.6); border: 3px solid var(--o); font: 900 52px/1.15 ID; letter-spacing: -.01em; }
 #tag { position: absolute; right: 60px; bottom: 790px; z-index: 41; padding: 10px 22px; border-radius: 12px; background: #e5483b; color: #fff; font: 900 30px ID; letter-spacing: .12em; visibility: hidden; }
 #tag i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #fff; margin-right: 10px; vertical-align: 2px; }
@@ -2993,7 +2993,7 @@ elif F == "argile":
     js = "const SUB = " + json.dumps(SUB) + ", S = " + json.dumps(S_) + ", TE = " + str(TE) + ", VD = " + str(VD) + ", AE = " + str(AE) + ";\n" + """
 const Z = [[0, 1.12, 1.0, 5], [5, 1.0, 1.1, 4], [9, 1.08, 1.0, 10], [19, 1.0, 1.1, 8], [27, 1.06, 1.0, 4.3]];
 Z.forEach(function (z) { tl.fromTo("#vw", { scale: z[1] }, { scale: z[2], duration: z[3], ease: "sine.inOut", immediateRender: false }, z[0]); }); tl.set("#vw", { scale: Z[0][1] }, 0);
-fin("#anc", .3, .5, { x: 520 }, { x: 0, ease: "power3.out" }); cue(.3, "whoosh-fast.wav", .2);
+fin("#anc", .3, .5, { x: 520 }, { x: 0, ease: "power3.out" }); tl.to("#anc", { opacity: 0, duration: .3 }, AE - .3); tl.set("#anc", { opacity: 1 }, 0); cue(.3, "whoosh-fast.wav", .2);
 [5, 9, 19, 27].forEach(function (t) { cue(t, "whoosh-fast.wav", .14); });
 show("#ttl", .2, 4.6); fin("#ttl .S .w", .25, .3, { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: .08, ease: "power3.out" }); cue(.2, "whoosh-cine.wav", .25);
 fin("#ttl .I .w", .7, .45, { opacity: 0, scale: 1.4, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", stagger: .1, ease: "power3.out" }); cue(.7, "bass.wav", .3);
