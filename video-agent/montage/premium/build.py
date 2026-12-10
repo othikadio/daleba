@@ -2974,8 +2974,8 @@ elif F == "argile":
 #ttl .S { font: 700 50px ID; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
 #ttl .I { font: italic 700 132px/1 SR; color: var(--o); text-shadow: 0 6px 30px rgba(0,0,0,.6); }
 #ttl .w { display: inline-block; margin: 0 .12em; }
-.sb { position: absolute; left: 40px; right: 40px; top: 930px; text-align: center; z-index: 30; visibility: hidden; }
-.sb span { display: inline-block; padding: 18px 30px; border-radius: 26px; background: rgba(0,0,0,.6); border: 3px solid var(--o); font: 900 52px/1.15 ID; letter-spacing: -.01em; }
+.sb { position: absolute; left: 36px; width: 520px; bottom: 300px; text-align: center; z-index: 30; visibility: hidden; }
+.sb span { display: inline-block; padding: 16px 26px; border-radius: 24px; background: rgba(0,0,0,.62); border: 3px solid var(--o); font: 900 48px/1.15 ID; letter-spacing: -.01em; }
 #clean { position: absolute; left: 50px; top: 190px; z-index: 25; visibility: hidden; padding: 26px 34px; border-radius: 28px; background: rgba(0,0,0,.62); border: 3px solid var(--o); font: 900 50px/1.5 ID; }
 #clean b { color: var(--o); }
 #tag { position: absolute; right: 60px; bottom: 790px; z-index: 41; padding: 10px 22px; border-radius: 12px; background: #e5483b; color: #fff; font: 900 30px ID; letter-spacing: .12em; visibility: hidden; }
