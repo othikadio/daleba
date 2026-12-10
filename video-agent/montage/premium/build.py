@@ -2929,21 +2929,28 @@ fin("#end .f", 18.0, .5, { opacity: 0, y: 30 }, { opacity: 1, y: 0 }); cue(18.0,
 """
     open(os.path.join(D, "index.html"), "w").write(page("KadioCard, édition des fêtes", css, body, js, T, ("m866", 0)))
 elif F == "argile":
-    # Soin à l'argile jaune : rush du salon + le présentateur de KADIO 20H en incrustation (bas droite, voix et lèvres natives) + sous-titres
+    # Soin à l'argile jaune : rush du salon + présentateur KADIO 20H en incrustation (lèvres synchronisées sur notre voix off) + sous-titres
     import subprocess, re
     AD = os.path.join(R, "..", "argile")
-    shutil.copy(os.path.join(R, "rushs", "argile.mp4"), os.path.join(D, "rush.mp4"))
+    shutil.copy(os.path.join(R, "rushs", "argile2.mp4"), os.path.join(D, "rush.mp4"))
     probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
     VD = round(probe(os.path.join(D, "rush.mp4")) - .05, 2)
-    LA = json.load(open(os.path.join(AD, "lignes_anchor.json"))); K = list(LA); TXT = [LA[k] for k in K]
-    vo, t, LINES = [], .5, []
-    for k in K:
-        src = os.path.join(AD, "vid", k + ".mp4"); d = round(probe(src) - .05, 2)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", "chromakey=0x00FF00:0.16:0.06,despill=type=green,format=yuva420p", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "3M", "-auto-alt-ref", "0", os.path.join(D, k + ".webm")], check=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", "48000", "-af", f"afade=t=in:d=0.03,afade=t=out:st={d - .1:.2f}:d=0.1", os.path.join(D, k + ".wav")], check=True)
-        vo.append(dict(file=k + ".wav", t=round(t, 2))); LINES.append((round(t, 2), d)); t += d
+    TXT = [t.replace("Kadyo", "Kadio") for t in json.load(open(os.path.join(AD, "lignes2.json")))]; K = [f"c{i}" for i in range(len(TXT))]
+    # rush : plaques 0–10,2 · préparation 10,2–15,5 · application 15,5–31,9 · résultat 31,9–53,6 · profil 53,6–57,9
+    ST = [.5, 10.5, 15.8, 0, 0, 32.2, 45.5]
+    vo, t, LINES = [], 0, []
+    for i, k in enumerate(K):
+        w = os.path.join(AD, "vo2", "final", k + ".wav"); shutil.copy(w, os.path.join(D, k + ".wav")); d = probe(w)
+        t0 = round(max(ST[i], t + .35), 2); vo.append(dict(file=k + ".wav", t=t0)); LINES.append((t0, d)); t = t0 + d
     json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
-    AE = round(t, 2); TE = VD; T = round(max(TE + 3.8, AE + 1.2), 2)
+    AE = round(t + .6, 2); TE = VD; T = round(max(TE + 3.8, AE + 1.0), 2)
+    # clips du présentateur : chacun tient sa dernière image jusqu'au clip suivant (pas de trou à l'écran)
+    CL = []
+    for i, k in enumerate(K):
+        src = os.path.join(AD, "vid2", k + ".mp4"); cd = probe(src) - .05
+        nxt = LINES[i + 1][0] if i + 1 < len(K) else AE; dur = round(nxt - LINES[i][0], 2); pad = max(0, dur - cd + .1)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", f"tpad=stop_mode=clone:stop_duration={pad:.2f},chromakey=0x00FF00:0.16:0.06,despill=type=green,format=yuva420p", "-t", f"{dur:.2f}", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "3M", "-auto-alt-ref", "0", os.path.join(D, k + ".webm")], check=True)
+        CL.append((LINES[i][0], dur))
     # sous-titres : morceaux de ≤ 6 mots, coupés à la ponctuation, temps au prorata des lettres (la parole commence ~0,4 s après le début du clip)
     SUB = []
     for (t0, d), s in zip(LINES, TXT):
@@ -2953,7 +2960,7 @@ elif F == "argile":
             w = p.split()
             while len(w) > 6: n = (len(w) + 1) // 2 if len(w) <= 12 else 6; ch.append(" ".join(w[:n])); w = w[n:]
             ch.append(" ".join(w))
-        tot = sum(len(c) for c in ch); a0 = t0 + .35; dd0 = d - .6
+        tot = sum(len(c) for c in ch); a0 = t0 + .05; dd0 = d - .1
         for c in ch: dd = dd0 * len(c) / tot; SUB.append((round(a0, 2), round(a0 + dd, 2), c)); a0 += dd
     css = """
 @font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
@@ -2969,6 +2976,8 @@ elif F == "argile":
 #ttl .w { display: inline-block; margin: 0 .12em; }
 .sb { position: absolute; left: 40px; right: 40px; top: 930px; text-align: center; z-index: 30; visibility: hidden; }
 .sb span { display: inline-block; padding: 18px 30px; border-radius: 26px; background: rgba(0,0,0,.6); border: 3px solid var(--o); font: 900 52px/1.15 ID; letter-spacing: -.01em; }
+#clean { position: absolute; left: 50px; top: 190px; z-index: 25; visibility: hidden; padding: 26px 34px; border-radius: 28px; background: rgba(0,0,0,.62); border: 3px solid var(--o); font: 900 50px/1.5 ID; }
+#clean b { color: var(--o); }
 #tag { position: absolute; right: 60px; bottom: 790px; z-index: 41; padding: 10px 22px; border-radius: 12px; background: #e5483b; color: #fff; font: 900 30px ID; letter-spacing: .12em; visibility: hidden; }
 #tag i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #fff; margin-right: 10px; vertical-align: 2px; }
 #anc { position: absolute; right: 0; bottom: 0; width: 520px; height: 790px; overflow: hidden; z-index: 40; }
@@ -2985,19 +2994,21 @@ elif F == "argile":
 """
     Wd = lambda s: "".join(f'<span class="w">{e(x)}</span>' for x in s.split())
     body = f'<div id="vw"><video id="rush" class="v clip" src="rush.mp4" muted playsinline data-start="0" data-duration="{VD}" data-track-index="0"></video></div>'
+    body += '<div id="clean"><b>✓</b> Racine propre<br><b>✓</b> Plaques décollées<br><b>✓</b> Cuir chevelu apaisé</div>'
     body += f'<div id="ttl"><div class="S">{Wd("Plaques, pellicules ?")}</div><div class="I">{Wd("l’argile jaune")}</div></div>'
     body += "".join(f'<div class="sb" id="u{i}"><span>{e(c)}</span></div>' for i, (a, b, c) in enumerate(SUB))
     body += '<div id="end"><div class="k">Soin<em>argile jaune.</em></div><div class="pr"><div>Sur<small>rendez-vous</small></div><div>Kadio<small>Coiffure</small></div></div><div class="a">615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div><div class="c">Réserve ton soin</div></div>'
-    body += '<div id="tag"><i></i>KADIO 20H · EN DIRECT</div><div id="anc">' + "".join(f'<video id="v{k}" src="{k}.webm" muted playsinline data-start="{LINES[i][0]}" data-duration="{LINES[i][1]}" data-track-index="{2 + i % 2}"></video>' for i, k in enumerate(K)) + '</div>'
+    body += '<div id="tag"><i></i>KADIO 20H · EN DIRECT</div><div id="anc">' + "".join(f'<video id="v{k}" src="{k}.webm" muted playsinline data-start="{CL[i][0]}" data-duration="{CL[i][1]}" data-track-index="{2 + i % 2}"></video>' for i, k in enumerate(K)) + '</div>'
     S_ = [[l[0], l[1]] for l in LINES]
     js = "const SUB = " + json.dumps(SUB) + ", S = " + json.dumps(S_) + ", TE = " + str(TE) + ", VD = " + str(VD) + ", AE = " + str(AE) + ";\n" + """
-const Z = [[0, 1.12, 1.0, 5], [5, 1.0, 1.1, 4], [9, 1.08, 1.0, 10], [19, 1.0, 1.1, 8], [27, 1.06, 1.0, 4.3]];
+const Z = [[0, 1.12, 1.0, 10.2], [10.2, 1.0, 1.08, 5.3], [15.5, 1.06, 1.0, 16.4], [31.9, 1.0, 1.1, 21.7], [53.6, 1.06, 1.0, 4.3]];
 Z.forEach(function (z) { tl.fromTo("#vw", { scale: z[1] }, { scale: z[2], duration: z[3], ease: "sine.inOut", immediateRender: false }, z[0]); }); tl.set("#vw", { scale: Z[0][1] }, 0);
 fin("#anc", .3, .5, { x: 520 }, { x: 0, ease: "power3.out" }); tl.to("#anc", { opacity: 0, duration: .3 }, AE - .3); tl.set("#anc", { opacity: 1 }, 0); cue(.3, "whoosh-fast.wav", .2);
-[5, 9, 19, 27].forEach(function (t) { cue(t, "whoosh-fast.wav", .14); });
+[10.2, 15.5, 31.9, 53.6].forEach(function (t) { cue(t, "whoosh-fast.wav", .14); });
 show("#ttl", .2, 4.6); fin("#ttl .S .w", .25, .3, { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: .08, ease: "power3.out" }); cue(.2, "whoosh-cine.wav", .25);
 fin("#ttl .I .w", .7, .45, { opacity: 0, scale: 1.4, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", stagger: .1, ease: "power3.out" }); cue(.7, "bass.wav", .3);
-tl.to("#ttl", { opacity: 0, y: -30, duration: .3 }, 4.3); tl.set("#ttl", { opacity: 1, y: 0 }, 0);
+tl.to("#ttl", { opacity: 0, y: -30, duration: .3 }, 4.3);
+show("#clean", 46.5, 53.4); fin("#clean", 46.5, .5, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, ease: "back.out(2.4)" }); cue(46.5, "pop-bubble.wav", .2); tl.to("#clean", { opacity: 0, duration: .3 }, 53.1); tl.set("#ttl", { opacity: 1, y: 0 }, 0);
 SUB.forEach(function (s, i) { show("#u" + i, s[0], s[1]); fin("#u" + i + " span", s[0], .18, { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.5)" }); });
 show("#tag", .9, AE); fin("#tag", .9, .35, { scale: 0 }, { scale: 1, ease: "back.out(2.5)" }); tl.to("#tag i", { opacity: .2, duration: .5, yoyo: true, repeat: Math.floor(T / 1) }, 1.3);
 show("#end", TE, null); fin("#end", TE, .45, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(TE, "whoosh-cine.wav", .28);
