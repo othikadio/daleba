@@ -3017,6 +3017,68 @@ fin("#end .pr div", TE + .8, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stag
 fin("#end .a", TE + 1.3, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.6, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio, soin argile jaune", css, body, js, T, ("m324", 0)))
+elif F.startswith("kcv_"):
+    # KadioCard — 5 formats « vidéo virale produit » (rush, unboxing, géant, satisfying, POV) : clips IA + texte d'accroche + carte de fin
+    import subprocess
+    KV = os.path.join(R, "..", "kcviral", "vid"); FM = F[4:]
+    CFG = {
+     "rush": dict(c=[("rush", 0, 5)], mus=("m1000", 0), tx=[(.3, 2.5, "Tout le monde", "la veut."), (2.6, 5, "Ta carte d'affaires,", "version numérique.")]),
+     "unboxing": dict(c=[("unboxing", 0, 5), ("unboxing2", 0, 4.6)], mus=("m134", 0), tx=[(.3, 4.8, "Ce soir, on dévoile…", "la carte."), (5.0, 9.6, "La carte d'affaires", "qui ne se perd jamais.")]),
+     "geant": dict(c=[("geant", 0, 6)], mus=("m169", 0), tx=[(.3, 3.0, "Ta carte d'affaires", "en géant."), (3.1, 6, "Impossible", "de la rater.")]),
+     "satisfying": dict(c=[("satisfying", 0, 4.3)], mus=("m130", 0), tx=[(.3, 2.2, "Un geste.", "Zéro papier."), (2.3, 4.3, "Ta carte,", "dans leur téléphone.")]),
+     "pov": dict(c=[("pov1", 0, 5), ("pov2", 0, 5)], mus=("m1001", 0), tx=[(.3, 4.9, "POV :", "ta carte travaille 24h/24."), (5.0, 10, "Même quand", "tu te reposes.")],
+                 chips=[(1.4, 4.9, "9 h", "Une cliente ajoute ta carte à son téléphone"), (6.2, 10, "21 h", "Rappel envoyé automatiquement")]),
+    }[FM]
+    vo, t, CL = [], 0.0, []
+    for i, (k, a, d) in enumerate(CFG["c"]):
+        src = os.path.join(KV, k + ".mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", src, "-an", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,cas=0.35,fps=30" + (",tpad=stop_mode=clone:stop_duration=0.7" if i == len(CFG["c"]) - 1 else ""), "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", os.path.join(D, f"c{i}.mp4")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", src, "-vn", "-ac", "1", "-ar", "48000", "-af", f"volume=-9dB,afade=t=in:d=0.1,afade=t=out:st={d - .3:.2f}:d=0.3", os.path.join(D, f"c{i}.wav")], check=True)
+        vo.append(dict(file=f"c{i}.wav", t=round(t, 2))); CL.append((round(t, 2), d)); t += d
+    json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
+    TE = round(t, 2); T = round(TE + 3.4, 2)
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { background: #000; color: #fff; font-family: ID; }
+.v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#shade { position: absolute; inset: 0; z-index: 5; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.35)); }
+.tx { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; z-index: 20; visibility: hidden; }
+.tx .a { font: 900 62px/1.05 ID; letter-spacing: -.02em; text-shadow: 0 4px 28px rgba(0,0,0,.7); }
+.tx .b { font: italic 700 86px/1.02 SR; color: #f3d9a4; text-shadow: 0 6px 34px rgba(0,0,0,.7); }
+.tx .w { display: inline-block; margin: 0 .12em; }
+.chip { position: absolute; left: 70px; right: 70px; top: 1340px; z-index: 22; visibility: hidden; display: flex; gap: 22px; align-items: center; padding: 26px 30px; border-radius: 34px; background: rgba(255,255,255,.93); color: #2a0a10; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.chip b { flex: none; padding: 14px 20px; border-radius: 20px; background: #7a0f1f; color: #fff; font: 900 40px ID; }
+.chip span { font: 700 40px/1.2 ID; }
+#tag { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); z-index: 21; font: 700 30px ID; letter-spacing: .32em; color: rgba(255,255,255,.9); text-shadow: 0 2px 14px rgba(0,0,0,.6); white-space: nowrap; }
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 40; background: radial-gradient(120% 90% at 25% 15%, #8e1a2a 0%, #5a0d18 50%, #24050a 100%); }
+#end .lg { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 900 46px ID; letter-spacing: .34em; }
+#end .k { position: absolute; left: 70px; right: 70px; top: 610px; text-align: center; font: italic 700 120px/1.02 SR; color: #f3d9a4; }
+#end .pl { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; font: 700 42px ID; color: rgba(255,255,255,.9); }
+#end .c { position: absolute; left: 50%; top: 1180px; transform: translateX(-50%); padding: 32px 70px; border-radius: 999px; background: #fff; color: #5a0d18; font: 900 64px ID; letter-spacing: -.02em; white-space: nowrap; }
+"""
+    Wd = lambda s_: "".join(f'<span class="w">{e(x)}</span>' for x in s_.split())
+    body = "".join(f'<video id="vc{i}" class="v clip" src="c{i}.mp4" muted playsinline data-start="{a}" data-duration="{round(d + (.6 if i == len(CL) - 1 else 0), 2)}" data-track-index="{i % 2}"></video>' for i, (a, d) in enumerate(CL))
+    body += '<div id="shade"></div><div id="tag">KADIO CARD</div>'
+    body += "".join(f'<div class="tx" id="t{i}"><div class="a">{Wd(a_)}</div><div class="b">{Wd(b_)}</div></div>' for i, (_, _, a_, b_) in enumerate(CFG["tx"]))
+    body += "".join(f'<div class="chip" id="p{i}"><b>{e(h)}</b><span>{e(x)}</span></div>' for i, (_, _, h, x) in enumerate(CFG.get("chips", [])))
+    body += '<div id="end"><div class="lg">KADIO CARD</div><div class="k">La carte d’affaires qui ne se perd jamais.</div><div class="pl">Rappels · Fidélité · Stats</div><div class="c">kadiocard.org</div></div>'
+    js = "const TX = " + json.dumps([[a, b] for a, b, _, _ in CFG["tx"]]) + ", CH = " + json.dumps([[a, b] for a, b, _, _ in CFG.get("chips", [])]) + ", CL = " + json.dumps(CL) + ", TE = " + str(TE) + ";\n" + """
+CL.forEach(function (c, i) { if (i) cue(c[0] - .05, "whoosh-fast.wav", .16); });
+TX.forEach(function (x, i) { const p = "#t" + i; show(p, x[0], x[1]);
+  fin(p + " .a .w", x[0], .3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: .06, ease: "power3.out" });
+  fin(p + " .b .w", x[0] + .35, .45, { opacity: 0, scale: 1.35, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", stagger: .08, ease: "power3.out" });
+  cue(x[0] + .35, i ? "pop-bubble.wav" : "bass.wav", .22); });
+CH.forEach(function (x, i) { const p = "#p" + i; show(p, x[0], x[1]); fin(p, x[0], .45, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, ease: "back.out(2)" }); cue(x[0], "notif-positive.wav", .3); });
+fin("#tag", .1, .5, { opacity: 0 }, { opacity: 1 });
+show("#end", TE, null); fin("#end", TE, .45, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(TE, "whoosh-cine.wav", .28);
+fin("#end .lg", TE + .3, .4, { opacity: 0, letterSpacing: ".6em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#end .k", TE + .45, .55, { opacity: 0, scale: 1.15, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .45, "bass.wav", .3);
+fin("#end .pl", TE + 1.0, .4, { opacity: 0, y: 20 }, { opacity: 1, y: 0 });
+fin("#end .c", TE + 1.3, .5, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, ease: "back.out(2.2)" }); cue(TE + 1.3, "pop-bubble.wav", .25);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("KadioCard, " + FM, css, body, js, T, CFG["mus"]))
 elif F == "mur":
     # Mise en scène animée « Le mur » (Kadio Network, recrutement partenaires) : scènes générées + dialogues + cartes
     import subprocess
