@@ -2709,6 +2709,90 @@ fin("#end .pr div", TE + .9, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stag
 fin("#end .a", TE + 1.4, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.7, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Kadio, vidéo du salon", css, body, js, T, C["mus"]))
+elif F == "avent":
+    # Fêtes 1 : « Le calendrier de l'Avent Kadio » — 6 portes, 5 coiffures + la porte 24 (réserve ta place)
+    HS = [("h1", "French curls", 3), ("h2", "Knotless", 8), ("h3", "Barrel twists", 12), ("h5", "Fulani", 17), ("h6", "Nattes design", 21)]
+    CW, CH, GX, GY, X0, Y0 = 430, 380, 40, 40, 80, 620
+    cell = lambda k: (X0 + (k % 2) * (CW + GX), Y0 + (k // 2) * (CH + GY))
+    T = 19.5; D0 = 2.7; STEP = 2.25
+    css = """
+#root { --bg: #8E0F22; --fg: #fff; background: radial-gradient(130% 90% at 50% 25%, #D21F3C 0%, #A3132A 45%, #6E0A1B 100%); font-family: Outfit; }
+.sn { position: absolute; border-radius: 50%; background: #fff; z-index: 5; }
+#ttl { position: absolute; left: 0; right: 0; top: 150px; text-align: center; z-index: 10; }
+#ttl .k { font: 800 34px Outfit; letter-spacing: .42em; color: #F6D58E; }
+#ttl .a { font: 900 128px/0.95 Outfit; letter-spacing: -.03em; margin-top: 18px; text-shadow: 0 10px 40px rgba(0,0,0,.25); }
+#ttl .b { font: 400 150px/1 Vibes; color: #F6D58E; margin-top: -10px; }
+.cell { position: absolute; width: 430px; height: 380px; perspective: 1400px; z-index: 12; visibility: hidden; }
+.cell .in { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: #3b0710; box-shadow: inset 0 0 0 6px rgba(246,213,142,.7); }
+.cell .in img { width: 100%; height: 100%; object-fit: cover; }
+.cell .in .q { position: absolute; inset: 0; display: grid; place-items: center; font: 900 120px Outfit; color: #F6D58E; background: radial-gradient(circle, #1E6B4A, #0f3d29); }
+.door { position: absolute; inset: 0; border-radius: 28px; transform-origin: 0% 50%; backface-visibility: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); overflow: hidden; }
+.door.r { background: #F7EDE0; color: #B3122E; } .door.g { background: #1E6B4A; color: #F6D58E; }
+.door:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 34px; margin-left: -17px; background: #E8B64C; }
+.door:after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 34px; margin-top: -17px; background: #E8B64C; }
+.door b { position: absolute; z-index: 2; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; display: grid; place-items: center; font: 900 96px Outfit; background: inherit; box-shadow: 0 0 0 10px #E8B64C; }
+.big { position: absolute; inset: 0; z-index: 50; visibility: hidden; }
+.big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.big .lb { position: absolute; left: 0; right: 0; top: 1330px; text-align: center; }
+.big .lb span { display: inline-block; padding: 26px 56px; border-radius: 999px; background: #F7EDE0; color: #B3122E; font: 900 78px Outfit; letter-spacing: -.02em; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.big .lb i { display: block; margin-bottom: 14px; font: 400 92px Vibes; color: #F6D58E; text-shadow: 0 4px 24px rgba(0,0,0,.6); font-style: normal; }
+.big:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.55)); }
+.big .lb { z-index: 3; }
+#end { position: absolute; inset: 0; z-index: 60; visibility: hidden; background: radial-gradient(130% 90% at 50% 30%, #23805A 0%, #16583D 55%, #0d3825 100%); }
+#end .n { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 900 250px/1 Outfit; color: #F6D58E; }
+#end .n small { display: block; font: 800 38px Outfit; letter-spacing: .4em; color: #fff; margin-top: 10px; }
+#end .h { position: absolute; left: 60px; right: 60px; top: 760px; text-align: center; font: 900 96px/1 Outfit; letter-spacing: -.03em; }
+#end .h em { display: block; font: 400 118px/1.1 Vibes; color: #F6D58E; font-style: normal; }
+#end .c { position: absolute; left: 50%; top: 1180px; transform: translateX(-50%); padding: 34px 70px; border-radius: 999px; background: #D21F3C; color: #fff; font: 900 60px Outfit; white-space: nowrap; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+#end .a { position: absolute; left: 0; right: 0; top: 1390px; text-align: center; font: 700 40px/1.6 Outfit; color: rgba(255,255,255,.9); }
+#end .w { display: inline-block; }
+"""
+    import random; rnd = random.Random(24)
+    SN = [(rnd.randint(0, 1080), rnd.randint(-1900, 1900), rnd.choice([8, 10, 12, 16, 20]), rnd.uniform(.35, .9)) for _ in range(46)]
+    body = "".join(f'<div class="sn" id="sn{i}" style="left:{x}px;top:-40px;width:{s}px;height:{s}px;opacity:{o:.2f}"></div>' for i, (x, y, s, o) in enumerate(SN))
+    body += '<div id="ttl"><div class="k">KADIO COIFFURE</div><div class="a">LE CALENDRIER</div><div class="b">de l\'Avent</div></div>'
+    for k in range(6):
+        x, y = cell(k)
+        inner = f'<img src="photos/noel/{HS[k][0]}.jpg">' if k < 5 else '<div class="q">?</div>'
+        num = HS[k][2] if k < 5 else 24
+        body += f'<div class="cell" id="c{k}" style="left:{x}px;top:{y}px"><div class="in">{inner}</div><div class="door {"rg"[k % 2 ^ (k // 2) % 2]}" id="d{k}"><b>{num}</b></div></div>'
+    for k in range(5):
+        body += f'<div class="big" id="g{k}"><img src="photos/noel/{HS[k][0]}.jpg"><div class="lb"><i>Jour {HS[k][2]}</i><span>{e(HS[k][1])}</span></div></div>'
+    body += '<div id="end"><div class="n">24<small>DÉCEMBRE</small></div><div class="h"><span class="w">Ta coiffure</span> <span class="w">des fêtes</span><em>t\'attend</em></div><div class="c">Réserve ta place</div><div class="a">Les places partent vite avant Noël<br>514 919-5970 · kadiocoiffure.com<br>615, Antoinette-Robidoux · Longueuil</div></div>'
+    rects = [cell(k) for k in range(6)]
+    js = "const SN = " + json.dumps(SN) + ", R = " + json.dumps(rects) + ", D0 = " + str(D0) + ", ST = " + str(STEP) + ";\n" + """
+SN.forEach(function (s, i) { const sp = 150 + (i % 5) * 45, d = 2000 / sp, ph = ((s[1] + 1900) / 3800) * d, el = "#sn" + i;
+  tl.set(el, { y: 2000 * ph / d }, 0); tl.to(el, { y: 2000, duration: d - ph, ease: "none" }, 0);
+  for (let t = d - ph; t < T; t += d) tl.fromTo(el, { y: 0 }, { y: 2000, duration: d, ease: "none", immediateRender: false }, t);
+  tl.fromTo(el, { x: 0 }, { x: (i % 2 ? 1 : -1) * 60, duration: T, ease: "sine.inOut", immediateRender: false }, 0); });
+fin("#ttl .k", .05, .5, { opacity: 0, y: -30 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(0, "whoosh-cine.wav", .3);
+fin("#ttl .a", .25, .55, { opacity: 0, scale: 1.4, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(.25, "bass.wav", .35);
+fin("#ttl .b", .65, .6, { opacity: 0, y: 40, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, ease: "back.out(2)" }); cue(.65, "sparkle.wav", .35);
+for (let k = 0; k < 6; k++) { show("#c" + k, 1.05 + k * .12, null); fin("#c" + k, 1.05 + k * .12, .5, { scale: 0, rotation: k % 2 ? 8 : -8 }, { scale: 1, rotation: 0, ease: "back.out(2.2)" }); cue(1.05 + k * .12, "pop-bubble.wav", .14); }
+for (let k = 0; k < 5; k++) {
+  const t = D0 + k * ST, x = R[k][0], y = R[k][1], cl = "inset(" + y + "px " + (1080 - x - 430) + "px " + (1920 - y - 380) + "px " + x + "px round 28px)";
+  tl.to("#c" + k, { scale: 1.06, duration: .15, yoyo: true, repeat: 1, ease: "sine.inOut" }, t - .3); cue(t - .3, "click.wav", .25);
+  fin("#d" + k, t, .55, { rotationY: 0 }, { rotationY: -118, ease: "power3.inOut" }); cue(t, "doorbell.wav", .18); cue(t + .1, "sparkle.wav", .3);
+  show("#g" + k, t + .4, t + ST - .05);
+  fin("#g" + k, t + .4, .55, { clipPath: cl }, { clipPath: "inset(0px 0px 0px 0px round 0px)", ease: "power4.inOut" }); cue(t + .4, "whoosh-fast.wav", .25);
+  fin("#g" + k + " img", t + .4, ST - .4, { scale: 1.15 }, { scale: 1.0, ease: "sine.out" });
+  fin("#g" + k + " .lb i", t + .8, .45, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" });
+  fin("#g" + k + " .lb span", t + .9, .45, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, ease: "back.out(2.4)" }); cue(t + .9, "pop-hard.wav", .2);
+  tl.to("#g" + k, { clipPath: cl, duration: .4, ease: "power3.in" }, t + ST - .45); tl.set("#g" + k, { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 0); cue(t + ST - .45, "woosh-air.wav", .18);
+}
+const T5 = D0 + 5 * ST;
+tl.to("#c5", { rotation: 4, duration: .08, yoyo: true, repeat: 5, ease: "sine.inOut" }, T5 - .2); cue(T5 - .2, "vibre.wav", .3);
+fin("#d5", T5 + .3, .55, { rotationY: 0 }, { rotationY: -118, ease: "power3.inOut" }); cue(T5 + .3, "doorbell.wav", .2); cue(T5 + .45, "sparkle.wav", .35);
+const TE = T5 + 1.2;
+show("#end", TE, null); fin("#end", TE, .6, { clipPath: "circle(0% at 72% 85%)" }, { clipPath: "circle(150% at 72% 85%)", ease: "power3.inOut" }); cue(TE, "whoosh-cine.wav", .3);
+fin("#end .n", TE + .4, .55, { opacity: 0, scale: 1.6, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .4, "bass.wav", .35);
+fin("#end .h .w", TE + .9, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .12, ease: "power3.out" }); cue(TE + .9, "whoosh-fast.wav", .2);
+fin("#end .h em", TE + 1.3, .55, { opacity: 0, scale: .6, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, ease: "back.out(2)" }); cue(TE + 1.3, "sparkle.wav", .35);
+fin("#end .c", TE + 1.8, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.4)" }); cue(TE + 1.8, "pop-long.wav", .25);
+tl.to("#end .c", { scale: 1.06, duration: .5, yoyo: true, repeat: 3, ease: "sine.inOut" }, TE + 2.4);
+fin("#end .a", TE + 2.2, .5, { opacity: 0, y: 20 }, { opacity: 1, y: 0 });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio, calendrier de l'Avent", css, body, js, T, ("m916", 0)))
 elif F == "mur":
     # Mise en scène animée « Le mur » (Kadio Network, recrutement partenaires) : scènes générées + dialogues + cartes
     import subprocess
