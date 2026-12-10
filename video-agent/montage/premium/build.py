@@ -2937,7 +2937,7 @@ elif F == "argile":
     VD = round(probe(os.path.join(D, "rush.mp4")) - .05, 2)
     TXT = [t.replace("Kadyo", "Kadio") for t in json.load(open(os.path.join(AD, "lignes2.json")))]; K = [f"c{i}" for i in range(len(TXT))]
     # rush : plaques 0–10,2 · préparation 10,2–15,5 · application 15,5–31,9 · résultat 31,9–53,6 · profil 53,6–57,9
-    ST = [.5, 10.5, 15.8, 0, 0, 32.2, 45.5]
+    ST = [.5, 8.8, 15.8, 0, 0, 32.2, 45.5]
     vo, t, LINES = [], 0, []
     for i, k in enumerate(K):
         w = os.path.join(AD, "vo2", "final", k + ".wav"); shutil.copy(w, os.path.join(D, k + ".wav")); d = probe(w)
