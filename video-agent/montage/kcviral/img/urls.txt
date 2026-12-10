@@ -7,3 +7,13 @@ pov2 ok img/pov2.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9
 unboxing ok img/unboxing.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26207-2117-75b3-a607-e83d8f4e2026/85b181c6-7f58-41de-9f6f-e8d005239141.png
 unboxing2 ok img/unboxing2.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26207-20be-70d8-8d02-785d2d19134b/7b579973-bf07-4937-8676-12f5f5059244.png
 geant ok img/geant.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26207-2127-7dfe-91d8-53f4538da7d6/3225f933-09e5-4396-8177-0d9127ac6c5e.png
+d1 ok img/d1.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26223-89e3-76ad-a200-37f17ca45dd9/26d667ff-025f-46f0-9c7a-5e98e1ac851d.png
+d2 ok img/d2.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26223-89f7-7fae-a51e-5da3e476a08c/d732573d-2b55-4421-b9e5-bbee10f1fdbb.png
+d3 ok img/d3.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26223-89cf-7aa3-a38d-c9ab97cba2d4/61638dc0-9d34-44da-befb-cc91561a9cff.png
+d4 ok img/d4.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26223-89d7-736d-ae31-d5b521348538/bbc9941e-1bbe-438a-a02e-778498fbecde.png
+d5 ok img/d5.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26223-89c9-7fa3-9bef-4cf79e049cd9/bf196f0b-ed87-4625-9369-acffb511ae7f.png
+d6 ok img/d6.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26223-89f4-7f6d-8557-8eba8275e36e/643cba91-f9a1-42aa-8c11-e5b527c07515.png
+d7 ok img/d7.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26223-89db-73ec-bef0-2a74aeec8ada/da9130cf-d21e-4118-a2d4-d98b87aa8b80.png
+d3 ok img/d3.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26224-0ce9-79d2-bf7e-7977406a18f4/bf1a4c4e-4470-49f3-bbdb-9c3bfe0b4f8f.png
+d5 ok img/d5.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26224-0d03-7a9d-9fbb-d06a57d14330/a671163a-5803-4239-a002-ec2e7f32bbf4.png
+d7 ok img/d7.png https://d3u0tzju9qaucj.cloudfront.net/53d6cf3c-5bfb-413d-a9a2-972b809196f9/01a26224-0cd7-70d7-9dca-09b9aafaaba4/401fc617-f6bc-4686-a37f-e7ca56e8cd20.png
