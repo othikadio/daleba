@@ -3134,7 +3134,7 @@ elif F == "kcdemo":
 .dash h4 { margin: 0 0 20px; font: 900 32px ID; } .dash h4 em { font: italic 700 32px SR; color: #6b1020; }
 .dash .r { display: flex; align-items: center; gap: 18px; margin: 16px 0; font: 700 28px ID; }
 .dash .r span { width: 210px; } .dash .r div { height: 34px; border-radius: 12px; background: linear-gradient(90deg, #6b1020, #a3364a); transform-origin: 0 50%; }
-.paper { font: 900 120px/1 ID; text-align: center; text-shadow: 0 8px 40px rgba(0,0,0,.6); } .paper em { display: block; font: italic 700 96px SR; color: var(--cr); }
+.paper { font: 900 110px/1.05 ID; text-align: center; text-shadow: 0 8px 40px rgba(0,0,0,.6); } .paper em { display: block; font: italic 700 96px SR; color: var(--cr); }
 .sb { position: absolute; left: 40px; right: 40px; bottom: 300px; text-align: center; z-index: 30; visibility: hidden; }
 .sb span { display: inline-block; padding: 16px 28px; border-radius: 24px; background: rgba(0,0,0,.62); border: 3px solid var(--cr); font: 900 48px/1.15 ID; }
 #end { position: absolute; inset: 0; visibility: hidden; z-index: 40; background: radial-gradient(120% 90% at 25% 15%, #8e1a2a 0%, #5a0d18 50%, #24050a 100%); }
@@ -3161,7 +3161,7 @@ elif F == "kcdemo":
     body = "".join(f'<video id="vd{i}" class="v clip" src="d{i}.mp4" muted playsinline data-start="{a}" data-duration="{round(d + (.6 if i == 6 else 0), 2)}" data-track-index="{i % 2}"></video>' for i, (a, d) in enumerate(SC_))
     body += '<div id="shade"></div><div id="tag">KADIO CARD</div>'
     body += "".join(f'<div class="step" id="st{i}">{h}</div>' for i, h in enumerate(STEP) if h)
-    body += "".join(f'<div class="ov" id="ov{i}"' + (' style="top:620px"' if i == 0 else "") + f'>{h}</div>' for i, h in enumerate(OV) if h)
+    body += "".join(f'<div class="ov" id="ov{i}"' + (' style="top:600px;left:40px;width:1000px;margin-left:0"' if i == 0 else "") + f'>{h}</div>' for i, h in enumerate(OV) if h)
     body += "".join(f'<div class="sb" id="u{i}"><span>{e(c)}</span></div>' for i, (a, b, c) in enumerate(SUB))
     body += '<div id="end"><div class="lg">KADIO CARD</div><div class="k">Crée ta carte.</div><div class="pr"><div>15 $<small>Essentielle /mois</small></div><div>39 $<small>Pro /mois</small></div><div>79 $<small>Premium /mois</small></div></div><div class="p1">1er mois : 94 $ · 268 $ · 458 $</div><div class="c">kadiocard.org</div><div class="m">Fonctions selon l’offre · Données de démonstration</div></div>'
     js = "const SC = " + json.dumps(SC_) + ", SUB = " + json.dumps(SUB) + ", TE = " + str(TE) + ", HAS = " + json.dumps([bool(h) for h in OV]) + ", HST = " + json.dumps([bool(h) for h in STEP]) + ";\n" + """
