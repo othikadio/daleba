@@ -2929,29 +2929,22 @@ fin("#end .f", 18.0, .5, { opacity: 0, y: 30 }, { opacity: 1, y: 0 }); cue(18.0,
 """
     open(os.path.join(D, "index.html"), "w").write(page("KadioCard, édition des fêtes", css, body, js, T, ("m866", 0)))
 elif F == "argile":
-    # Soin à l'argile jaune : rush du salon + voix off + Kadi le reporter (bas droite, bouche synchronisée) + sous-titres
-    import subprocess, soundfile as sf, re
-    AD = os.path.join(R, "..", "argile", "vo")
+    # Soin à l'argile jaune : rush du salon + le présentateur de KADIO 20H en incrustation (bas droite, voix et lèvres natives) + sous-titres
+    import subprocess, re
+    AD = os.path.join(R, "..", "argile")
     shutil.copy(os.path.join(R, "rushs", "argile.mp4"), os.path.join(D, "rush.mp4"))
     probe = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
     VD = round(probe(os.path.join(D, "rush.mp4")) - .05, 2)
-    TXT = [j["text"] for j in json.load(open(os.path.join(R, "..", "argile", "jobs.json")))]
-    ST = [.5, 5.2, 9.3, 19.3, 27.2]
-    vo, t, LINES = [], 0, []
-    for i in range(5):
-        f = f"a{i+1}.wav"; shutil.copy(os.path.join(AD, f), D); d = probe(os.path.join(D, f))
-        t0 = round(max(ST[i], t + .3), 2); vo.append(dict(file=f, t=t0)); LINES.append((t0, d)); t = t0 + d
+    LA = json.load(open(os.path.join(AD, "lignes_anchor.json"))); K = list(LA); TXT = [LA[k] for k in K]
+    vo, t, LINES = [], .5, []
+    for k in K:
+        src = os.path.join(AD, "vid", k + ".mp4"); d = round(probe(src) - .05, 2)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", "chromakey=0x00FF00:0.16:0.06,despill=type=green,format=yuva420p", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "3M", "-auto-alt-ref", "0", os.path.join(D, k + ".webm")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", "48000", "-af", f"afade=t=in:d=0.03,afade=t=out:st={d - .1:.2f}:d=0.1", os.path.join(D, k + ".wav")], check=True)
+        vo.append(dict(file=k + ".wav", t=round(t, 2))); LINES.append((round(t, 2), d)); t += d
     json.dump(vo, open(os.path.join(D, "vo.json"), "w"))
-    TE = VD; T = round(max(TE + 3.8, t + 1.0), 2)
-    # bouche de Kadi : enveloppe RMS à 15 i/s
-    MOUTH = []
-    for i, (t0, d) in enumerate(LINES):
-        a, sr = sf.read(os.path.join(D, f"a{i+1}.wav"), always_2d=True); a = a.mean(1); hop = sr // 15
-        env = np.array([np.sqrt(np.mean(a[k:k + hop] ** 2)) for k in range(0, len(a) - hop, hop)])
-        env = np.clip(env / (np.percentile(env, 95) + 1e-9), 0, 1)
-        MOUTH += [[round(t0 + k / 15, 3), round(float(v), 2)] for k, v in enumerate(env)]
-        MOUTH.append([round(t0 + d + .05, 3), 0])
-    # sous-titres : morceaux de ≤ 6 mots, coupés à la ponctuation, temps au prorata des lettres
+    AE = round(t, 2); TE = VD; T = round(max(TE + 3.8, AE + 1.2), 2)
+    # sous-titres : morceaux de ≤ 6 mots, coupés à la ponctuation, temps au prorata des lettres (la parole commence ~0,4 s après le début du clip)
     SUB = []
     for (t0, d), s in zip(LINES, TXT):
         parts = [p.strip() for p in re.split(r"(?<=[,.?:!])\s+", s) if p.strip()]
@@ -2960,9 +2953,9 @@ elif F == "argile":
             w = p.split()
             while len(w) > 6: n = (len(w) + 1) // 2 if len(w) <= 12 else 6; ch.append(" ".join(w[:n])); w = w[n:]
             ch.append(" ".join(w))
-        tot = sum(len(c) for c in ch); a0 = t0
-        for c in ch: dd = d * len(c) / tot; SUB.append((round(a0, 2), round(a0 + dd, 2), c)); a0 += dd
-    css = CHAR_CSS + """
+        tot = sum(len(c) for c in ch); a0 = t0 + .35; dd0 = d - .6
+        for c in ch: dd = dd0 * len(c) / tot; SUB.append((round(a0, 2), round(a0 + dd, 2), c)); a0 += dd
+    css = """
 @font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
 @font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
 @font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
@@ -2974,41 +2967,44 @@ elif F == "argile":
 #ttl .S { font: 700 50px ID; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
 #ttl .I { font: italic 700 132px/1 SR; color: var(--o); text-shadow: 0 6px 30px rgba(0,0,0,.6); }
 #ttl .w { display: inline-block; margin: 0 .12em; }
-.sb { position: absolute; left: 40px; right: 400px; top: 1250px; text-align: center; z-index: 30; visibility: hidden; }
+.sb { position: absolute; left: 40px; right: 40px; top: 990px; text-align: center; z-index: 30; visibility: hidden; }
 .sb span { display: inline-block; padding: 18px 30px; border-radius: 26px; background: rgba(0,0,0,.6); border: 3px solid var(--o); font: 900 52px/1.15 ID; letter-spacing: -.01em; }
-#tag { position: absolute; right: 40px; bottom: 560px; z-index: 41; padding: 10px 22px; border-radius: 12px; background: #e5483b; color: #fff; font: 900 30px ID; letter-spacing: .12em; visibility: hidden; }
+#tag { position: absolute; right: 60px; bottom: 790px; z-index: 41; padding: 10px 22px; border-radius: 12px; background: #e5483b; color: #fff; font: 900 30px ID; letter-spacing: .12em; visibility: hidden; }
 #tag i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #fff; margin-right: 10px; vertical-align: 2px; }
-#kadi { z-index: 40; }
+#anc { position: absolute; right: 0; bottom: 0; width: 520px; height: 790px; overflow: hidden; z-index: 40; }
+#anc video { position: absolute; left: 0; top: -40px; width: 520px; }
+#anc:before { content: ""; position: absolute; left: 30px; right: 30px; bottom: 40px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(242,194,48,.35), rgba(242,194,48,0)); }
 #end { position: absolute; inset: 0; visibility: hidden; z-index: 35; background: radial-gradient(120% 90% at 30% 20%, #3a2a08 0%, #1a1305 60%, #0b0803 100%); }
-#end .k { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font: 900 140px/0.95 ID; letter-spacing: -.05em; }
+#end .k { position: absolute; left: 0; right: 0; top: 260px; text-align: center; font: 900 140px/0.95 ID; letter-spacing: -.05em; }
 #end .k em { display: block; font: italic 700 140px SR; color: var(--o); }
-#end .pr { position: absolute; left: 90px; right: 90px; top: 830px; display: flex; gap: 24px; }
+#end .pr { position: absolute; left: 90px; right: 90px; top: 660px; display: flex; gap: 24px; }
 #end .pr div { flex: 1; padding: 30px 0; border-radius: 28px; background: #fff; color: #000; text-align: center; font: 900 56px/1.1 ID; }
 #end .pr small { display: block; font: 700 28px ID; color: #555; }
-#end .a { position: absolute; left: 0; right: 0; top: 1100px; text-align: center; font: 700 38px/1.55 ID; color: rgba(255,255,255,.85); }
-#end .c { position: absolute; left: 90px; top: 1290px; padding: 28px 56px; border-radius: 999px; background: var(--o); color: #000; font: 900 48px ID; white-space: nowrap; }
+#end .a { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font: 700 38px/1.55 ID; color: rgba(255,255,255,.85); }
+#end .c { position: absolute; left: 50%; transform: translateX(-50%); top: 1050px; padding: 28px 56px; border-radius: 999px; background: var(--o); color: #000; font: 900 48px ID; white-space: nowrap; }
 """
     Wd = lambda s: "".join(f'<span class="w">{e(x)}</span>' for x in s.split())
     body = f'<div id="vw"><video id="rush" class="v clip" src="rush.mp4" muted playsinline data-start="0" data-duration="{VD}" data-track-index="0"></video></div>'
     body += f'<div id="ttl"><div class="S">{Wd("Plaques, pellicules ?")}</div><div class="I">{Wd("l’argile jaune")}</div></div>'
     body += "".join(f'<div class="sb" id="u{i}"><span>{e(c)}</span></div>' for i, (a, b, c) in enumerate(SUB))
     body += '<div id="end"><div class="k">Soin<em>argile jaune.</em></div><div class="pr"><div>Sur<small>rendez-vous</small></div><div>Kadio<small>Coiffure</small></div></div><div class="a">615, Antoinette-Robidoux · Longueuil<br>514 919-5970 · kadiocoiffure.com</div><div class="c">Réserve ton soin</div></div>'
-    body += '<div id="tag"><i></i>KADI · EN DIRECT</div>' + CHAR_SVG
+    body += '<div id="tag"><i></i>KADIO 20H · EN DIRECT</div><div id="anc">' + "".join(f'<video id="v{k}" src="{k}.webm" muted playsinline data-start="{LINES[i][0]}" data-duration="{LINES[i][1]}" data-track-index="{2 + i % 2}"></video>' for i, k in enumerate(K)) + '</div>'
     S_ = [[l[0], l[1]] for l in LINES]
-    js = "const MOUTH = " + json.dumps(MOUTH) + ", SUB = " + json.dumps(SUB) + ", S = " + json.dumps(S_) + ", TE = " + str(TE) + ", VD = " + str(VD) + ";\n" + """
+    js = "const SUB = " + json.dumps(SUB) + ", S = " + json.dumps(S_) + ", TE = " + str(TE) + ", VD = " + str(VD) + ", AE = " + str(AE) + ";\n" + """
 const Z = [[0, 1.12, 1.0, 5], [5, 1.0, 1.1, 4], [9, 1.08, 1.0, 10], [19, 1.0, 1.1, 8], [27, 1.06, 1.0, 4.3]];
 Z.forEach(function (z) { tl.fromTo("#vw", { scale: z[1] }, { scale: z[2], duration: z[3], ease: "sine.inOut", immediateRender: false }, z[0]); }); tl.set("#vw", { scale: Z[0][1] }, 0);
+fin("#anc", .3, .5, { x: 520 }, { x: 0, ease: "power3.out" }); cue(.3, "whoosh-fast.wav", .2);
 [5, 9, 19, 27].forEach(function (t) { cue(t, "whoosh-fast.wav", .14); });
 show("#ttl", .2, 4.6); fin("#ttl .S .w", .25, .3, { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: .08, ease: "power3.out" }); cue(.2, "whoosh-cine.wav", .25);
 fin("#ttl .I .w", .7, .45, { opacity: 0, scale: 1.4, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", stagger: .1, ease: "power3.out" }); cue(.7, "bass.wav", .3);
 tl.to("#ttl", { opacity: 0, y: -30, duration: .3 }, 4.3); tl.set("#ttl", { opacity: 1, y: 0 }, 0);
 SUB.forEach(function (s, i) { show("#u" + i, s[0], s[1]); fin("#u" + i + " span", s[0], .18, { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.5)" }); });
-show("#tag", .9, null); fin("#tag", .9, .35, { scale: 0 }, { scale: 1, ease: "back.out(2.5)" }); tl.to("#tag i", { opacity: .2, duration: .5, yoyo: true, repeat: Math.floor(T / 1) }, 1.3);
+show("#tag", .9, AE); fin("#tag", .9, .35, { scale: 0 }, { scale: 1, ease: "back.out(2.5)" }); tl.to("#tag i", { opacity: .2, duration: .5, yoyo: true, repeat: Math.floor(T / 1) }, 1.3);
 show("#end", TE, null); fin("#end", TE, .45, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "power4.inOut" }); cue(TE, "whoosh-cine.wav", .28);
 fin("#end .k", TE + .3, .5, { opacity: 0, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(TE + .3, "bass.wav", .3);
 fin("#end .pr div", TE + .8, .4, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .15, ease: "back.out(2)" }); cue(TE + .8, "pop-bubble.wav", .2);
 fin("#end .a", TE + 1.3, .5, { opacity: 0 }, { opacity: 1 }); fin("#end .c", TE + 1.6, .5, { scale: 0 }, { scale: 1, ease: "back.out(2.2)" });
-""" + CHAR_JS.replace("if (i === 2 || i === 3 || i === 6)", "if (i === 0 || i === 2 || i === 4)")
+"""
     open(os.path.join(D, "index.html"), "w").write(page("Kadio, soin argile jaune", css, body, js, T, ("m324", 0)))
 elif F == "mur":
     # Mise en scène animée « Le mur » (Kadio Network, recrutement partenaires) : scènes générées + dialogues + cartes
