@@ -1,0 +1,5 @@
+# voix et visage du propriétaire : gardés hors du dépôt
+*.wav
+*.mp4
+*.png
+*.jpg
