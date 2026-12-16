@@ -3185,6 +3185,103 @@ fin("#end .k", TE + .5, .55, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "p
 fin("#end .c", TE + 1.0, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 1.0, "pop-bubble.wav", .22);
 """
     open(os.path.join(D, "index.html"), "w").write(page("Boho braids", css, body, js, T, ("m431", 13.6)))
+elif F in ("noel1", "merci"):
+    # Kadio Coiffure — fêtes : 1) « Ton look des fêtes » coupé sur le beat ; 2) « Merci pour 2026 », doux et chaleureux. Neige + paillettes dorées, sans voix
+    import subprocess, random
+    PH = os.path.join(R, "photos"); rnd = random.Random(7)
+    if F == "noel1":
+        BEAT = 0.65; PL = [("h_croises", 2.6)] + [(p, 2 * BEAT) for p in ["s_stitch", "h_locks", "d_boucles", "b14", "h_zigzag", "s_design", "noel/h1", "ext_apres", "d_brillance"]] + [("clip", 3.6)]
+        MUS = ("m431", 13.95); FIN = 3.8
+    else:
+        BEAT = 0.667; PL = [("lounge", 3.4)] + [(p, 4 * BEAT) for p in ["h_nattes", "d_dessus", "bt1", "noel/h2", "h_twists", "s_locks", "h_locks"]]
+        MUS = ("m699", 0.6); FIN = 5.6
+    SC_, t = [], 0.0
+    for i, (p, d) in enumerate(PL):
+        if p == "clip":
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2.0", "-t", str(d + .3), "-i", os.path.join(R, "..", "braids", "net_b.mp4"), "-an", "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.7:5:5:0,eq=contrast=1.06:saturation=1.1,fps=30", "-c:v", "libx264", "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", os.path.join(D, f"c{i}.mp4")], check=True)
+            SC_.append(("vid", round(t, 2), d))
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(PH, p + ".jpg"), "-vf", "scale=1188:2112:force_original_aspect_ratio=increase:flags=lanczos,crop=1188:2112,unsharp=3:3:0.5,eq=contrast=1.05:saturation=1.08", "-q:v", "2", os.path.join(D, f"p{i}.jpg")], check=True)
+            SC_.append(("img", round(t, 2), d))
+        t += d
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    TE = round(t, 2); T = round(TE + FIN, 2)
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { background: #000; color: #fff; font-family: ID; --or: #f2c46b; }
+.v, .ph { position: absolute; left: -54px; top: -96px; width: 1188px; height: 2112px; object-fit: cover; }
+.v { left: 0; top: 0; width: 100%; height: 100%; }
+.ph { visibility: hidden; transform-origin: 50% 45%; }
+#vig { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+#shade { position: absolute; left: 0; right: 0; top: 0; height: 820px; z-index: 7; visibility: hidden; background: linear-gradient(180deg, rgba(0,0,0,.66), rgba(0,0,0,0)); }
+#shb { position: absolute; left: 0; right: 0; bottom: 0; height: 620px; z-index: 7; visibility: hidden; background: linear-gradient(0deg, rgba(0,0,0,.66), rgba(0,0,0,0)); }
+.snow { position: absolute; border-radius: 50%; background: #fff; z-index: 45; pointer-events: none; }
+.spk { position: absolute; z-index: 46; width: 46px; height: 46px; pointer-events: none; }
+#ti { position: absolute; left: 50px; right: 50px; top: 240px; text-align: center; z-index: 20; visibility: hidden; }
+#ti .a { font: 900 34px ID; letter-spacing: .34em; color: rgba(255,255,255,.92); }
+#ti .b { margin-top: 18px; font: italic 700 118px/1.02 SR; color: var(--or); text-shadow: 0 6px 34px rgba(0,0,0,.6); }
+.ln { position: absolute; left: 60px; right: 60px; bottom: 300px; text-align: center; z-index: 20; visibility: hidden; font: italic 700 84px/1.08 SR; color: #fff; text-shadow: 0 4px 26px rgba(0,0,0,.7); }
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 40; background: radial-gradient(120% 90% at 25% 15%, #3a2a14 0%, #1a1208 55%, #0a0704 100%); }
+#end .lg { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 900 46px ID; letter-spacing: .34em; }
+#end .k { position: absolute; left: 50px; right: 50px; top: 620px; text-align: center; font: italic 700 120px/1.02 SR; color: var(--or); }
+#end .s { position: absolute; left: 60px; right: 60px; top: 920px; text-align: center; font: 700 44px/1.3 ID; color: rgba(255,255,255,.9); }
+#end .c { position: absolute; left: 50%; top: 1110px; transform: translateX(-50%); padding: 30px 64px; border-radius: 999px; background: var(--or); color: #1d1208; font: 900 60px ID; white-space: nowrap; }
+#end .w { position: absolute; left: 0; right: 0; top: 1290px; text-align: center; font: 700 40px ID; letter-spacing: .06em; color: rgba(255,255,255,.85); }
+"""
+    body = ""
+    for i, (k, a, d) in enumerate(SC_):
+        if k == "img": body += f'<img id="m{i}" class="ph" src="p{i}.jpg">'
+        else: body += f'<video id="m{i}" class="v clip" src="c{i}.mp4" muted playsinline data-start="{a}" data-duration="{round(d + .3, 2)}" data-track-index="{i % 2}"></video>'
+    body += '<div id="vig"></div><div id="shade"></div><div id="shb"></div>'
+    NS = 46
+    for k in range(NS):
+        s = rnd.uniform(5, 14); body += f'<div class="snow" id="sn{k}" style="left:{rnd.uniform(0, 1080):.0f}px;top:0;width:{s:.1f}px;height:{s:.1f}px;opacity:{rnd.uniform(.35, .85):.2f};filter:blur({0 if s < 9 else 1.5}px)"></div>'
+    STAR = '<svg viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0Z" fill="#f7d98b"/></svg>'
+    NK = 14
+    SPK = [(rnd.uniform(80, 1000), rnd.uniform(140, 1700), rnd.uniform(0, T - 1)) for _ in range(NK)]
+    for k, (x, y, _) in enumerate(SPK): body += f'<div class="spk" id="sk{k}" style="left:{x:.0f}px;top:{y:.0f}px">{STAR}</div>'
+    if F == "noel1":
+        body += '<div id="ti"><div class="a">KADIO COIFFURE</div><div class="b">Ton look des fêtes</div></div>'
+        body += '<div class="ln" id="l1">Brille pour les fêtes</div>'
+        body += '<div id="end"><div class="lg">KADIO COIFFURE</div><div class="k">Réserve ton look des fêtes</div><div class="c">514 919-5970</div><div class="w">kadiocoiffure.com</div></div>'
+    else:
+        body += '<div id="ti"><div class="a">KADIO COIFFURE</div><div class="b">Merci pour 2026</div></div>'
+        body += '<div class="ln" id="l1">Merci pour chaque rendez-vous</div><div class="ln" id="l2">et pour votre confiance</div>'
+        body += '<div id="end"><div class="lg">KADIO COIFFURE</div><div class="k">Joyeuses fêtes</div><div class="s">On se retrouve en 2027 ✨</div><div class="c">514 919-5970</div><div class="w">kadiocoiffure.com</div></div>'
+    SNOW = [(k, rnd.uniform(-300, 1900), rnd.uniform(140, 260), rnd.uniform(-60, 60)) for k in range(NS)]
+    js = "const SC = " + json.dumps(SC_) + ", TE = " + str(TE) + ", NOEL = " + ("true" if F == "noel1" else "false") + ", SNOW = " + json.dumps(SNOW) + ", SPK = " + json.dumps(SPK) + ";\n" + """
+SC.forEach(function (s, i) { const a = s[1], b = s[1] + s[2];
+  if (s[0] === "img") { show("#m" + i, a, b + .05);
+    if (NOEL && i) { fin("#m" + i, a, .35, { scale: 1.14 }, { scale: 1.04, ease: "power3.out" }); fin("#m" + i, a + .35, s[2] - .3, { scale: 1.04 }, { scale: 1.0, ease: "none" }); }
+    else fin("#m" + i, a, s[2] + .05, { scale: 1.08 }, { scale: 1.0, ease: "none" });
+    if (!NOEL && i) fin("#m" + i, a, .5, { opacity: 0 }, { opacity: 1, ease: "power1.inOut" }); }
+  if (i) cue(a - .05, NOEL ? "whoosh-fast.wav" : "woosh-air.wav", NOEL ? .13 : .08);
+});
+SNOW.forEach(function (s) { const per = 1960 / s[2]; let t0 = 0, y0 = s[1];
+  while (t0 < T) { const rest = (1960 - y0) / s[2], d = Math.min(rest, T - t0);
+    tl.fromTo("#sn" + s[0], { y: y0, x: 0 }, { y: y0 + d * s[2], x: s[3] * d / per, duration: d, ease: "none", immediateRender: t0 === 0 }, t0);
+    t0 += rest; y0 = -40; } });
+SPK.forEach(function (p, k) { const a = p[2]; tl.set("#sk" + k, { scale: 0, opacity: 0 }, 0);
+  tl.fromTo("#sk" + k, { scale: 0, opacity: 0, rotation: 0 }, { scale: 1, opacity: 1, rotation: 45, duration: .35, ease: "power2.out", immediateRender: false }, a);
+  tl.to("#sk" + k, { scale: 0, opacity: 0, rotation: 90, duration: .45, ease: "power2.in" }, a + .4); });
+const TI = NOEL ? 2.5 : 3.3;
+show("#shade", 0, TI); show("#ti", .2, TI);
+fin("#ti .a", .2, .5, { opacity: 0, letterSpacing: ".6em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#ti .b", .45, .6, { opacity: 0, scale: 1.12, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(.45, "sparkle.wav", .3); cue(.45, "bass.wav", .2);
+if (NOEL) { const a = SC[4][1], b = SC[8][1]; show("#shb", a, b); show("#l1", a + .1, b); fin("#l1", a + .1, .5, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" }); }
+else { const a1 = SC[1][1] + .4, b1 = SC[3][1], a2 = SC[4][1] + .4, b2 = SC[6][1];
+  show("#shb", a1, b2); show("#l1", a1, b1); show("#l2", a2, b2);
+  fin("#l1", a1, .7, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: "power2.out" }); fin("#l2", a2, .7, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: "power2.out" }); }
+show("#end", TE, null); fin("#end", TE, .5, { opacity: 0 }, { opacity: 1, ease: "power2.out" }); cue(TE, "whoosh-cine.wav", .22);
+fin("#end .lg", TE + .3, .45, { opacity: 0, letterSpacing: ".6em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#end .k", TE + .5, .6, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(TE + .5, "chime.wav", .22);
+let tc = TE + 1.0; if (!NOEL) { fin("#end .s", TE + 1.0, .5, { opacity: 0 }, { opacity: 1 }); tc = TE + 1.6; }
+fin("#end .c", tc, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(tc, "pop-bubble.wav", .22);
+fin("#end .w", tc + .4, .5, { opacity: 0 }, { opacity: 1 });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Ton look des fêtes" if F == "noel1" else "Merci pour 2026", css, body, js, T, MUS))
 elif F == "kcdemo":
     # KadioCard — mise en situation : la propriétaire d'Atelier Lumière, de la carte papier perdue au client qui revient ; écrans réels en surimpression, voix off, sous-titres en bas
     import subprocess, re, soundfile as sf
