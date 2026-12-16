@@ -3184,7 +3184,7 @@ fin("#end .lg", TE + .3, .45, { opacity: 0, letterSpacing: ".6em" }, { opacity: 
 fin("#end .k", TE + .5, .55, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(TE + .5, "bass.wav", .26);
 fin("#end .c", TE + 1.0, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 1.0, "pop-bubble.wav", .22);
 """
-    open(os.path.join(D, "index.html"), "w").write(page("Boho braids", css, body, js, T, ("m134", 0)))
+    open(os.path.join(D, "index.html"), "w").write(page("Boho braids", css, body, js, T, ("m431", 13.6)))
 elif F == "kcdemo":
     # KadioCard — mise en situation : la propriétaire d'Atelier Lumière, de la carte papier perdue au client qui revient ; écrans réels en surimpression, voix off, sous-titres en bas
     import subprocess, re, soundfile as sf

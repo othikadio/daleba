@@ -476,5 +476,44 @@
   ],
   "source": "https://mixkit.co/free-stock-music/ (id 1068)",
   "licence": "Mixkit Free License"
+ },
+ "431": {
+  "fichier": "musiques/m431.mp3",
+  "titre": "G Eazy NBA type",
+  "duree": 97.0,
+  "ambiances": [
+   "trap",
+   "hip-hop",
+   "confiant",
+   "tendance"
+  ],
+  "source": "https://mixkit.co/free-stock-music/ (id 431)",
+  "licence": "Mixkit Free License"
+ },
+ "403": {
+  "fichier": "musiques/m403.mp3",
+  "titre": "Head Bang",
+  "duree": 104.3,
+  "ambiances": [
+   "trap",
+   "hip-hop",
+   "énergique",
+   "tendance"
+  ],
+  "source": "https://mixkit.co/free-stock-music/ (id 403)",
+  "licence": "Mixkit Free License"
+ },
+ "476": {
+  "fichier": "musiques/m476.mp3",
+  "titre": "Waka Floka Type",
+  "duree": 97.3,
+  "ambiances": [
+   "trap",
+   "hip-hop",
+   "basse lourde",
+   "tendance"
+  ],
+  "source": "https://mixkit.co/free-stock-music/ (id 476)",
+  "licence": "Mixkit Free License"
  }
 }
