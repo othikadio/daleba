@@ -3133,6 +3133,58 @@ fin("#end .k", TE + .5, .55, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "p
 fin("#end .c", TE + 1.0, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 1.0, "pop-bubble.wav", .22);
 """
     open(os.path.join(D, "index.html"), "w").write(page("Repousses de petites locs", css, body, js, T, ("m169", 0)))
+elif F == "braids":
+    # Kadio Coiffure — boho braids : le travail en grand (fond flouté à la main sur les personnes), un seul titre, une carte de fin ; musique + bruitages, sans voix
+    import subprocess
+    LR = os.path.join(R, "..", "braids")
+    PL = [("vid", "net_b.mp4", 0.0, 9.5), ("vid", "net_a.mp4", 0.0, 11.2)]
+    VF = {k: "scale=1080:1920:flags=lanczos,unsharp=5:5:0.7:5:5:0" for k in ("net_a.mp4", "net_b.mp4")}
+    SC_, t = [], 0.0
+    for i, it in enumerate(PL):
+        if it[0] == "img":
+            shutil.copy(os.path.join(LR, it[1]), os.path.join(D, f"p{i}.jpg")); d = it[2]
+        else:
+            d = it[3]; last = i == len(PL) - 1
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(it[2]), "-t", str(d), "-i", os.path.join(LR, it[1]), "-an", "-filter_complex", VF[it[1]] + ",eq=contrast=1.06:saturation=1.1,fps=30" + (",tpad=stop_mode=clone:stop_duration=0.8" if last else ""), "-c:v", "libx264", "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", os.path.join(D, f"c{i}.mp4")], check=True)
+        SC_.append((it[0], round(t, 2), d)); t += d
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    TE = round(t, 2); T = round(TE + 3.4, 2)
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { background: #000; color: #fff; font-family: ID; --or: #f2c46b; }
+.v, .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph { visibility: hidden; transform-origin: 50% 45%; }
+#shade { position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: 5; visibility: hidden; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+#ti { position: absolute; left: 50px; right: 50px; top: 230px; text-align: center; z-index: 20; visibility: hidden; }
+#ti .a { font: 900 34px ID; letter-spacing: .34em; color: rgba(255,255,255,.92); }
+#ti .b { margin-top: 18px; font: italic 700 116px/1.02 SR; color: var(--or); text-shadow: 0 6px 34px rgba(0,0,0,.6); }
+#end { position: absolute; inset: 0; visibility: hidden; z-index: 40; background: radial-gradient(120% 90% at 25% 15%, #3a2a14 0%, #1a1208 55%, #0a0704 100%); }
+#end .lg { position: absolute; left: 0; right: 0; top: 620px; text-align: center; font: 900 50px ID; letter-spacing: .34em; }
+#end .k { position: absolute; left: 60px; right: 60px; top: 720px; text-align: center; font: italic 700 112px/1.02 SR; color: var(--or); }
+#end .c { position: absolute; left: 50%; top: 1060px; transform: translateX(-50%); padding: 30px 64px; border-radius: 999px; background: var(--or); color: #1d1208; font: 900 60px ID; white-space: nowrap; }
+"""
+    body = ""
+    for i, (k, a, d) in enumerate(SC_):
+        if k == "img": body += f'<img id="m{i}" class="ph" src="p{i}.jpg">'
+        else: body += f'<video id="m{i}" class="v clip" src="c{i}.mp4" muted playsinline data-start="{a}" data-duration="{round(d + (.8 if i == len(SC_) - 1 else 0), 2)}" data-track-index="{i % 2}"></video>'
+    body += '<div id="shade"></div><div id="ti"><div class="a">KADIO COIFFURE</div><div class="b">Boho braids</div></div>'
+    body += '<div id="end"><div class="lg">KADIO COIFFURE</div><div class="k">Sur rendez-vous</div><div class="c">514 919-5970</div></div>'
+    js = "const SC = " + json.dumps(SC_) + ", TE = " + str(TE) + ";\n" + """
+SC.forEach(function (s, i) { const a = s[1], b = s[1] + s[2];
+  if (s[0] === "img") { show("#m" + i, a, b + .05); fin("#m" + i, a, s[2] + .05, { scale: 1.07 }, { scale: 1.0, ease: "none" }); }
+  if (i) cue(a - .05, "whoosh-fast.wav", .14);
+});
+show("#shade", 0, 2.9); show("#ti", .2, 2.9);
+fin("#ti .a", .2, .5, { opacity: 0, letterSpacing: ".6em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#ti .b", .45, .6, { opacity: 0, scale: 1.12, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(.45, "bass.wav", .26);
+show("#end", TE, null); fin("#end", TE, .5, { opacity: 0 }, { opacity: 1, ease: "power2.out" }); cue(TE, "whoosh-cine.wav", .24);
+fin("#end .lg", TE + .3, .45, { opacity: 0, letterSpacing: ".6em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#end .k", TE + .5, .55, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(TE + .5, "bass.wav", .26);
+fin("#end .c", TE + 1.0, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 1.0, "pop-bubble.wav", .22);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Boho braids", css, body, js, T, ("m134", 0)))
 elif F == "kcdemo":
     # KadioCard — mise en situation : la propriétaire d'Atelier Lumière, de la carte papier perdue au client qui revient ; écrans réels en surimpression, voix off, sous-titres en bas
     import subprocess, re, soundfile as sf
