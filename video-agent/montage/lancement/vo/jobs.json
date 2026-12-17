@@ -1,0 +1,74 @@
+[
+ {
+  "text": "Découvrez Kadyo Network, le réseau qui vous permet de choisir votre coiffure, votre professionnel, et votre lieu de rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v0_s11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 11,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ },
+ {
+  "text": "Découvrez Kadyo Network, le réseau qui vous permet de choisir votre coiffure, votre professionnel, et votre lieu de rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v0_s7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 7,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ },
+ {
+  "text": "Chez votre coiffeuse, directement chez vous, ou dans notre salon. C'est vous qui choisissez.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v1_s11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 11,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ },
+ {
+  "text": "Chez votre coiffeuse, directement chez vous, ou dans notre salon. C'est vous qui choisissez.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v1_s7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 7,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ },
+ {
+  "text": "Des professionnels formés selon les standards Kadyo. Des tarifs annoncés avant votre rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v2_s11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 11,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ },
+ {
+  "text": "Des professionnels formés selon les standards Kadyo. Des tarifs annoncés avant votre rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v2_s7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 7,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ },
+ {
+  "text": "Kadyo. Votre coiffure, à votre façon.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v3_s11.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 11,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ },
+ {
+  "text": "Kadyo. Votre coiffure, à votre façon.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/v3_s7.wav",
+  "ref": "/home/user/daleba/video-agent/voix/refs-fr/ref_siwis-medium.wav",
+  "seed": 7,
+  "ex": 0.6,
+  "cfg": 0.5,
+  "temp": 0.8
+ }
+]
