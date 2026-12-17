@@ -1,0 +1,110 @@
+[
+ {
+  "text": "Découvrez Kadyo Network… le réseau qui vous permet de choisir votre coiffure, votre professionnel, et votre lieu de rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r0_s3.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 3,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Découvrez Kadyo Network… le réseau qui vous permet de choisir votre coiffure, votre professionnel, et votre lieu de rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r0_s7.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 7,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Découvrez Kadyo Network… le réseau qui vous permet de choisir votre coiffure, votre professionnel, et votre lieu de rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r0_s11.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 11,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Chez votre coiffeuse, directement chez vous, ou dans notre salon… c'est vous qui choisissez.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r1_s3.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 3,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Chez votre coiffeuse, directement chez vous, ou dans notre salon… c'est vous qui choisissez.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r1_s7.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 7,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Chez votre coiffeuse, directement chez vous, ou dans notre salon… c'est vous qui choisissez.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r1_s11.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 11,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Des professionnels formés selon les standards Kadyo. Des tarifs annoncés avant votre rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r2_s3.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 3,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Des professionnels formés selon les standards Kadyo. Des tarifs annoncés avant votre rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r2_s7.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 7,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Des professionnels formés selon les standards Kadyo. Des tarifs annoncés avant votre rendez-vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r2_s11.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 11,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Kadyo. Votre coiffure… à votre façon.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r3_s3.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 3,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Kadyo. Votre coiffure… à votre façon.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r3_s7.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 7,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Kadyo. Votre coiffure… à votre façon.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/r3_s11.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 11,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ }
+]

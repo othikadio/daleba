@@ -3514,14 +3514,14 @@ elif F == "lancement":
     for i, (k, s0, d) in enumerate(PL):
         if k == "e3": shutil.copy(os.path.join(L, "img", "e3.png"), os.path.join(D, "e3.png"))
         elif k != "ui":
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s0), "-t", str(d + .2), "-i", os.path.join(L, "vid", k + ".mp4"), "-an", "-vf", VS, "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p", os.path.join(D, f"c{i}.mp4")], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s0), "-t", str(d + .7), "-i", os.path.join(L, "vid", k + ".mp4"), "-an", "-vf", VS, "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p", os.path.join(D, f"c{i}.mp4")], check=True)
         SC_.append((k, round(t, 2), d)); t += d
     TE = round(t, 2); T = round(TE + 6.3, 2)
     st = {k: a for k, a, _ in SC_}
-    for k in ("a", "b", "f"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(L, "vid", k + ".mp4"), "-vn", "-ac", "1", "-ar", "48000", os.path.join(D, f"dlg_{k}.wav")], check=True)
-    for k in range(4): shutil.copy(os.path.join(L, "vo", f"n{k}.wav"), os.path.join(D, f"n{k}.wav"))
+    for k in ("a", "b", "f"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(L, "vid", k + ".mp4"), "-vn", "-ac", "1", "-ar", "48000", "-af", "highpass=f=85,afftdn=nr=8:nf=-45,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.2:g=2,equalizer=f=7500:t=q:w=1:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,aecho=0.85:0.5:23|41:0.12|0.07", os.path.join(D, f"dlg_{k}.wav")], check=True)
+    for k in range(4): shutil.copy(os.path.join(L, "vo", f"m{k}.wav"), os.path.join(D, f"n{k}.wav"))
     VO = [dict(file="dlg_a.wav", t=st["a"]), dict(file="dlg_b.wav", t=st["b"]), dict(file="n0.wav", t=st["ui"] + .6), dict(file="n1.wav", t=st["d1"] + .4),
-          dict(file="n2.wav", t=st["e1"] + .5), dict(file="dlg_f.wav", t=st["f"]), dict(file="n3.wav", t=TE + .9)]
+          dict(file="n2.wav", t=st["e1"] - .3), dict(file="dlg_f.wav", t=st["f"]), dict(file="n3.wav", t=TE + .9)]
     json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
     SUB = [(st["a"] + .3, st["a"] + 7.4, "Sérieusement… il faut encore que je sorte pour aller me faire coiffer ?"), (st["b"] + .1, st["b"] + 5.8, "Mais pourquoi tu sors ? Fais venir ta coiffeuse."),
            (st["b"] + 5.8, st["b"] + 8.0, "Comment ça ?"), (st["f"] + .1, st["f"] + 5.0, "Regarde ! Et je ne suis même pas sortie de chez moi !")]
@@ -3535,7 +3535,7 @@ elif F == "lancement":
 .ph { visibility: hidden; transform-origin: 50% 40%; }
 .sub { position: absolute; left: 70px; right: 70px; bottom: 260px; text-align: center; z-index: 30; visibility: hidden; font: 700 46px/1.25 ID; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 0 24px rgba(0,0,0,.55); }
 .tag { position: absolute; left: 50%; bottom: 220px; transform: translateX(-50%); z-index: 30; visibility: hidden; padding: 22px 46px; border-radius: 999px; background: #fff; color: var(--ink); font: 900 46px ID; white-space: nowrap; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
-#ui { position: absolute; inset: 0; visibility: hidden; background: radial-gradient(110% 80% at 50% 30%, #ffe3d6 0%, #fff4e6 60%); }
+#ui { position: absolute; inset: 0; visibility: hidden; z-index: 10; background: radial-gradient(110% 80% at 50% 30%, #ffe3d6 0%, #fff4e6 60%); }
 #ph { position: absolute; left: 230px; top: 300px; width: 620px; height: 1270px; border-radius: 86px; background: var(--ink); padding: 22px; box-shadow: 0 50px 110px rgba(27,27,58,.35); }
 #scr { position: relative; width: 100%; height: 100%; border-radius: 66px; overflow: hidden; background: #fff; }
 .sx { position: absolute; inset: 0; padding: 120px 44px 40px; visibility: hidden; background: #fff; }
@@ -3565,8 +3565,8 @@ elif F == "lancement":
     body = ""
     for i, (k, a, d) in enumerate(SC_):
         if k == "ui": continue
-        if k == "e3": body += f'<img id="m{i}" class="ph" src="e3.png">'
-        else: body += f'<video id="m{i}" class="v clip" src="c{i}.mp4" muted playsinline data-start="{a}" data-duration="{round(d + .2, 2)}" data-track-index="{i % 2}"></video>'
+        if k == "e3": body += f'<img id="m{i}" class="ph" src="e3.png" style="z-index:{20 + i}">'
+        else: body += f'<video id="m{i}" class="v clip" src="c{i}.mp4" muted playsinline data-start="{a}" data-duration="{round(d + .7, 2)}" data-track-index="{i % 2}" style="z-index:{i + 1 if i < 2 else 20 + i}"></video>'
     MAP = "".join(f'<i style="left:{x}px;top:0;width:{w}px;height:100%"></i>' for x, w in ((90, 26), (300, 34), (470, 22))) + "".join(f'<i style="top:{y}px;left:0;height:{h}px;width:100%"></i>' for y, h in ((150, 30), (380, 24), (560, 30)))
     MAP += "".join(f'<div class="pin" id="pn{j}" style="left:{x}px;top:{y}px"></div>' for j, (x, y) in enumerate(((140, 210), (360, 90), (250, 430))))
     SX = [f'<div class="h">KADIO NETWORK</div><div class="t">La coiffure vient à toi</div><div class="map">{MAP}</div>',
@@ -3579,11 +3579,12 @@ elif F == "lancement":
     for j, (k, s) in enumerate(TAG): body += f'<div class="tag" id="g{j}">{e(s)}</div>'
     body += '<div class="fl" id="fl0"></div><div id="end"><div class="lg">KADIO</div><div class="k">Votre coiffure,<br>à votre façon.</div><div id="ep"><div>KADIO</div></div><div class="url">KADIO.CA</div></div>'
     js = "const SC = " + json.dumps(SC_) + ", ST = " + json.dumps(st) + ", SUB = " + json.dumps(SUB) + ", TAG = " + json.dumps(TAG) + ", TE = " + str(TE) + ";\n" + """
-SC.forEach(function (s, i) { if (s[0] === "e3") { show("#m" + i, s[1], s[1] + s[2] + .05); kb("#m" + i, s[1], s[2] + .05, { scale: 1.12, y: 30 }, { scale: 1.0, y: 0 }); } });
+SC.forEach(function (s, i) { if (s[0] === "e3") { show("#m" + i, s[1], s[1] + s[2] + .5); kb("#m" + i, s[1], s[2] + .05, { scale: 1.12, y: 30 }, { scale: 1.0, y: 0 }); } });
 SUB.forEach(function (s, j) { show("#u" + j, s[0], s[1]); fin("#u" + j, s[0], .25, { opacity: 0, y: 14 }, { opacity: 1, y: 0 }); });
 TAG.forEach(function (g, j) { const a = ST[g[0]]; show("#g" + j, a + .25, a + 3.15); fin("#g" + j, a + .25, .45, { opacity: 0, y: 40, scale: .8 }, { opacity: 1, y: 0, scale: 1, ease: "back.out(2)" }); cue(a + .25, "pop-bubble.wav", .16); if (j) cue(a - .05, "whoosh-fast.wav", .12); });
-const U = ST.ui; show("#ui", U, U + 10);
-fin("#ph", U, .8, { y: 900, rotation: 8 }, { y: 0, rotation: 0, ease: "power3.out" }); cue(U, "whoosh-cine.wav", .2);
+const U = ST.ui; show("#ui", U - .45, U + 10.5); fin("#ui", U - .45, .45, { opacity: 0 }, { opacity: 1, ease: "sine.inOut" });
+SC.forEach(function (s, i) { if (i && s[0] !== "ui" && SC[i - 1][0] !== "ui" || s[0] === "d1") fin("#m" + i, s[1], .45, { opacity: 0 }, { opacity: 1, ease: "sine.inOut" }); });
+fin("#ph", U, .8, { y: 1700, rotation: 8 }, { y: 0, rotation: 0, ease: "power3.out" }); cue(U, "whoosh-cine.wav", .2);
 fin("#ph", U + .8, 9.2, { scale: 1 }, { scale: 1.06, ease: "sine.inOut" });
 const XS = [U, U + 2.2, U + 4.2, U + 6.2, U + 8.0], TP = [[240, 330], [110, 470], [300, 600], [440, 610]];
 XS.forEach(function (a, j) { show("#x" + j, a, j < 4 ? XS[j + 1] : U + 10); if (j) { fin("#x" + j, a, .35, { x: 520 }, { x: 0, ease: "power3.out" }); cue(a, "click.wav", .25); } });

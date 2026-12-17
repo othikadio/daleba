@@ -2,3 +2,5 @@
 *.wav
 *.png
 !vo/n*.wav
+!vo/m*.wav
+!vo/ref_siwis_real.wav
