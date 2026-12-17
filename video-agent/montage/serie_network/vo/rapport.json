@@ -119,11 +119,11 @@
   "tail": 0.98
  },
  "c3_4": {
-  "f": "c3_4_s7.wav",
-  "score": 0.938,
-  "hyp": "Pour confirmer, vous payez un dépôt de 1% en ligne. Votre place est réservée.",
-  "end": 5.82,
-  "tail": 1.14
+  "f": "c3_4_s11.wav",
+  "score": 1.0,
+  "hyp": "Pour confirmer, vous payez un dépôt de 20 % en ligne. Votre place est réservée.",
+  "end": 6.06,
+  "tail": 1.1
  },
  "c3_5": {
   "f": "c3_5_s7.wav",
