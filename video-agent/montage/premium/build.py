@@ -3600,6 +3600,162 @@ fin("#ep", TE + 1.2, .9, { y: 700, rotation: -8, opacity: 0 }, { y: 0, rotation:
 fin("#end .url", TE + 2.2, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 2.2, "pop-bubble.wav", .22);
 """
     open(os.path.join(D, "index.html"), "w").write(page("La coiffure change au Québec", css, body, js, T, ("mlanc", 0)))
+elif F == "lancement_md":
+    # KADIO Network — « La coiffure change au Québec », version 100 % motion design : conversation texto, écran de réservation, 3 lieux, promesses, finale ; même voix off que la version réaliste
+    import random
+    L = os.path.join(R, "..", "lancement")
+    for k in range(4): shutil.copy(os.path.join(L, "vo", f"m{k}.wav"), os.path.join(D, f"n{k}.wav"))
+    shutil.copy(os.path.join(L, "img", "f1.png"), os.path.join(D, "f1.png"))
+    U, O, P, Fz = 14.2, 26.6, 33.6, 41.0; TE = 47.0; T = round(TE + 6.3, 2)
+    json.dump([dict(file="n0.wav", t=U + .4), dict(file="n1.wav", t=O + .2), dict(file="n2.wav", t=P + .2), dict(file="n3.wav", t=TE + .9)], open(os.path.join(D, "vo.json"), "w"))
+    IC = {"sc": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg>',
+          "ho": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
+          "st": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3.5 9 5.5 4h13l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.6-3-3zM5 12v9h14v-9M10 21v-5h4v5"/></svg>',
+          "ok": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>'}
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { background: #fff4e6; color: #1b1b3a; font-family: ID; --ink: #1b1b3a; --co: #ff5a5f; --bl: #2f5bff; --vi: #7c5cff; --bx: #7a1f3d; }
+.sc { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+.night { background: linear-gradient(170deg, #3d63ff 0%, #2440c9 50%, #1a2a8a 100%); }
+.snow { position: absolute; border-radius: 50%; background: #fff; top: 0; }
+.chip { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); padding: 18px 36px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; font: 700 38px ID; white-space: nowrap; }
+.hd { position: absolute; left: 60px; right: 60px; top: 220px; display: flex; align-items: center; gap: 26px; padding-bottom: 34px; border-bottom: 2px solid rgba(255,255,255,.22); color: #fff; }
+.av { width: 96px; height: 96px; border-radius: 50%; background: #ffaacb; color: var(--bx); font: 900 46px/96px ID; text-align: center; }
+.hd b { font: 900 46px ID; } .hd small { display: block; font: 700 28px ID; opacity: .75; margin-top: 4px; }
+.bb { position: absolute; max-width: 780px; padding: 30px 40px; border-radius: 46px; font: 700 50px/1.22 ID; visibility: hidden; box-shadow: 0 14px 34px rgba(10,20,80,.25); }
+.bb.me { right: 60px; background: var(--co); color: #fff; border-bottom-right-radius: 12px; transform-origin: 100% 100%; }
+.bb.it { left: 60px; background: #fff; color: var(--ink); border-bottom-left-radius: 12px; transform-origin: 0 100%; }
+.ty { position: absolute; left: 60px; padding: 30px 38px; border-radius: 46px; border-bottom-left-radius: 12px; background: #fff; visibility: hidden; display: flex; gap: 14px; }
+.ty i { width: 22px; height: 22px; border-radius: 50%; background: #9aa3c7; }
+.lk { padding: 0; overflow: hidden; width: 700px; }
+.lk .top { background: linear-gradient(135deg, var(--co), #ffaacb); padding: 40px 40px 34px; color: #fff; }
+.lk .top em { font: 900 28px ID; font-style: normal; letter-spacing: .22em; } .lk .top div { font: 900 62px/1.05 ID; margin-top: 12px; }
+.lk .bt { padding: 26px 40px; font: 700 34px ID; color: #6a6f8f; }
+.tap { position: absolute; width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,.35); border: 5px solid #fff; z-index: 5; visibility: hidden; }
+#ui { background: radial-gradient(110% 80% at 50% 30%, #ffe3d6 0%, #fff4e6 60%); }
+#ph { position: absolute; left: 230px; top: 300px; width: 620px; height: 1270px; border-radius: 86px; background: var(--ink); padding: 22px; box-shadow: 0 50px 110px rgba(27,27,58,.35); }
+#scr { position: relative; width: 100%; height: 100%; border-radius: 66px; overflow: hidden; background: #fff; }
+.sx { position: absolute; inset: 0; padding: 120px 44px 40px; visibility: hidden; background: #fff; }
+.sx .h { font: 900 30px ID; letter-spacing: .2em; color: var(--co); }
+.sx .t { margin-top: 18px; font: 900 58px/1.05 ID; letter-spacing: -.02em; }
+.chips { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 18px; }
+.chips b { padding: 20px 30px; border-radius: 999px; background: #f2eef8; font: 700 34px ID; }
+.chips b.on, .rw.on, .sl b.on { background: var(--co); color: #fff; }
+.rw { margin-top: 22px; padding: 34px 30px; border-radius: 28px; background: #f2eef8; font: 700 38px ID; }
+.sl { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sl b { padding: 30px 0; text-align: center; border-radius: 24px; background: #f2eef8; font: 900 40px ID; }
+.map { margin-top: 34px; height: 640px; border-radius: 34px; background: #e9f4ef; position: relative; overflow: hidden; }
+.map i { position: absolute; background: #fff; }
+.pin { position: absolute; width: 64px; height: 64px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--co); box-shadow: 0 8px 16px rgba(0,0,0,.2); }
+.ok { margin-top: 90px; text-align: center; }
+.ok i { display: inline-block; width: 170px; height: 170px; border-radius: 50%; background: #2bbf7a; padding: 30px; }
+.ok p { margin-top: 40px; font: 700 44px/1.4 ID; }
+.utap { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,90,95,.35); border: 4px solid var(--co); z-index: 5; visibility: hidden; }
+.lbl { position: absolute; left: 0; right: 0; top: 130px; text-align: center; font: 900 40px ID; letter-spacing: .24em; color: var(--co); }
+#op .tt { position: absolute; left: 70px; right: 70px; top: 210px; text-align: center; font: 900 104px/1 ID; letter-spacing: -.03em; }
+#op .tt em { font: italic 700 112px SR; color: var(--co); }
+.card { position: absolute; left: 70px; right: 70px; height: 300px; border-radius: 56px; display: flex; align-items: center; gap: 40px; padding: 0 50px; color: #fff; visibility: hidden; box-shadow: 0 30px 60px rgba(27,27,58,.18); }
+.card .ic { flex: none; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,.22); padding: 36px; }
+.card b { display: block; font: 900 62px/1.05 ID; } .card small { display: block; margin-top: 12px; font: 700 36px ID; opacity: .9; }
+#pr { background: var(--bl); color: #fff; }
+#pr .ring { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.14); }
+.pm { position: absolute; left: 80px; right: 80px; display: flex; gap: 40px; align-items: flex-start; visibility: hidden; }
+.pm .ck { flex: none; width: 140px; height: 140px; border-radius: 50%; background: #2bbf7a; padding: 26px; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+.pm div { font: 900 78px/1.05 ID; letter-spacing: -.02em; } .pm div em { display: block; font: italic 700 70px/1.1 SR; color: #ffc9d4; margin-top: 8px; }
+.pic { position: absolute; right: 60px; top: 420px; width: 600px; height: 780px; border-radius: 46px; border-bottom-right-radius: 12px; overflow: hidden; visibility: hidden; border: 10px solid var(--co); transform-origin: 100% 100%; box-shadow: 0 20px 50px rgba(10,20,80,.35); }
+.pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hrt { position: absolute; width: 120px; height: 120px; visibility: hidden; }
+#end { background: radial-gradient(120% 90% at 50% 20%, #9b2c50 0%, var(--bx) 55%, #4d1026 100%); color: #fff4e6; text-align: center; z-index: 50; }
+#end .lg { position: absolute; left: 0; right: 0; top: 330px; font: 900 170px ID; letter-spacing: .12em; }
+#end .k { position: absolute; left: 60px; right: 60px; top: 560px; font: italic 700 92px/1.05 SR; color: #ffc9d4; }
+#end .url { position: absolute; left: 50%; top: 1640px; transform: translateX(-50%); padding: 26px 60px; border-radius: 999px; background: #fff4e6; color: var(--bx); font: 900 60px ID; letter-spacing: .06em; white-space: nowrap; }
+#ep { position: absolute; left: 330px; top: 820px; width: 420px; height: 760px; border-radius: 64px; background: #1b1b3a; padding: 16px; box-shadow: 0 40px 90px rgba(0,0,0,.45); }
+#ep div { width: 100%; height: 100%; border-radius: 50px; background: linear-gradient(160deg, #ff5a5f, #ffaacb); display: flex; align-items: center; justify-content: center; font: 900 76px ID; letter-spacing: .1em; color: #fff; }
+.fl { position: absolute; inset: 0; background: #fff; z-index: 45; visibility: hidden; }
+"""
+    rnd = random.Random(4); SN = []
+    snow = lambda p: "".join(f'<div class="snow" id="{p}{k}" style="left:{rnd.uniform(0, 1080):.0f}px;width:{s:.1f}px;height:{s:.1f}px;opacity:{rnd.uniform(.3, .8):.2f};filter:blur({0 if s < 9 else 1.5}px)"></div>' for k in range(36) for s in [rnd.uniform(5, 15)])
+    HDR = '<div class="chip">Samedi · 8 h 12 · −22 °C</div><div class="hd"><div class="av">J</div><div><b>Jess</b><small>en ligne</small></div></div>'
+    # scène 1 : conversation
+    B1 = [("me", 420, "Sérieusement… il faut encore que je sorte pour aller me faire coiffer ?", 1.0), ("it", 720, "Mais pourquoi tu sors ?", 4.6), ("it", 850, "Fais venir ta coiffeuse.", 6.2), ("me", 1000, "Comment ça ?", 8.2)]
+    body = '<div class="sc night" id="s1"><div id="cv">' + snow("a") + HDR
+    body += "".join(f'<div class="bb {k}" id="b{j}" style="top:{y}px">{e(s)}</div>' for j, (k, y, s, _) in enumerate(B1))
+    body += '<div class="ty" id="ty0" style="top:720px"><i></i><i></i><i></i></div><div class="ty" id="ty1" style="top:1130px"><i></i><i></i><i></i></div>'
+    body += '<div class="bb it lk" id="lk" style="top:1130px"><div class="top"><em>KADIO NETWORK</em><div>La coiffure vient à toi</div></div><div class="bt">kadio.ca · réserver</div></div>'
+    body += '<div class="tap" id="tp0" style="left:420px;top:1260px"></div></div></div>'
+    # scène 2 : réservation
+    MAP = "".join(f'<i style="left:{x}px;top:0;width:{w}px;height:100%"></i>' for x, w in ((90, 26), (300, 34), (470, 22))) + "".join(f'<i style="top:{y}px;left:0;height:{h}px;width:100%"></i>' for y, h in ((150, 30), (380, 24), (560, 30)))
+    MAP += "".join(f'<div class="pin" id="pn{j}" style="left:{x}px;top:{y}px"></div>' for j, (x, y) in enumerate(((140, 210), (360, 90), (250, 430))))
+    SX = [f'<div class="h">KADIO NETWORK</div><div class="t">La coiffure vient à toi</div><div class="map">{MAP}</div>',
+          '<div class="h">KADIO NETWORK</div><div class="t">Quelle coiffure ?</div><div class="chips"><b class="on">Knotless</b><b>Twists</b><b>Locs</b><b>Nattes</b><b>Barbier</b><b>Mise en plis</b></div>',
+          '<div class="h">KADIO NETWORK</div><div class="t">Où ?</div><div class="rw">Chez ma coiffeuse</div><div class="rw on">À domicile</div><div class="rw">Au salon KADIO</div>',
+          '<div class="h">KADIO NETWORK</div><div class="t">Disponibilités</div><div class="sl"><b>9 h</b><b class="on">10 h</b><b>13 h</b><b>15 h</b><b>16 h 30</b><b>18 h</b></div>',
+          f'<div class="h">KADIO NETWORK</div><div class="ok"><i>{IC["ok"]}</i><p>Knotless<br>Samedi · 10 h<br>À domicile</p></div>']
+    body += '<div class="sc" id="ui"><div id="ph"><div id="scr">' + "".join(f'<div class="sx" id="x{j}">{h}</div>' for j, h in enumerate(SX)) + '<div class="utap" id="utp"></div></div></div></div>'
+    # scène 3 : trois lieux
+    CA = [("sc", "Chez ta coiffeuse", "Dans son espace", "var(--bl)", 560), ("ho", "À domicile", "Elle vient chez toi", "var(--co)", 900), ("st", "Au salon KADIO", "Longueuil", "var(--vi)", 1240)]
+    body += '<div class="sc" id="op"><div class="lbl">KADIO NETWORK</div><div class="tt">Où <em>tu veux.</em></div>' + "".join(f'<div class="card" id="cd{j}" style="top:{y}px;background:{c}"><div class="ic">{IC[i]}</div><div><b>{e(a)}</b><small>{e(b)}</small></div></div>' for j, (i, a, b, c, y) in enumerate(CA)) + '</div>'
+    # scène 4 : promesses
+    body += '<div class="sc" id="pr">' + "".join(f'<div class="ring" style="left:{540 - r}px;top:{960 - r}px;width:{2 * r}px;height:{2 * r}px"></div>' for r in (300, 520, 760, 1000))
+    body += f'<div class="pm" id="pm0" style="top:470px"><div class="ck">{IC["ok"]}</div><div>Des pros formées<em>aux standards KADIO</em></div></div>'
+    body += f'<div class="pm" id="pm1" style="top:1050px"><div class="ck">{IC["ok"]}</div><div>Le prix affiché<em>avant ton rendez-vous</em></div></div></div>'
+    # scène 5 : finale
+    body += '<div class="sc night" id="s5">' + snow("c") + HDR + '<div class="pic" id="pic"><img src="f1.png"></div>'
+    body += '<div class="bb me" id="b5" style="top:1240px">Regarde ! Et je ne suis même pas sortie de chez moi !</div>'
+    body += '<div class="bb it" id="b6" style="top:1520px">T’es trop belle !!</div>'
+    body += '<svg class="hrt" id="hr" style="left:520px;top:1500px" viewBox="0 0 24 24"><path fill="#ff5a5f" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>'
+    body += '<div class="fl" id="fl0"></div><div class="sc" id="end"><div class="lg">KADIO</div><div class="k">Votre coiffure,<br>à votre façon.</div><div id="ep"><div>KADIO</div></div><div class="url">KADIO.CA</div></div>'
+    js = f"const U = {U}, O = {O}, P = {P}, Fz = {Fz}, TE = {TE}, B1 = " + json.dumps(B1) + ";\n" + """
+function snowfall(p, t0, t1) { for (let k = 0; k < 36; k++) { const el = "#" + p + k, v = 90 + (k * 37 % 120), y0 = (k * 211) % 1900, d0 = (1960 - y0) / v, sw = (k % 2 ? 1 : -1) * (20 + k % 30);
+  tl.fromTo(el, { y: y0, x: 0 }, { y: 1960, x: sw, duration: d0, ease: "none", immediateRender: t0 === 0 }, t0);
+  tl.fromTo(el, { y: -40, x: 0 }, { y: 1960, x: -sw, duration: 2000 / v, ease: "none", repeat: Math.ceil((t1 - t0) / (2000 / v)), immediateRender: false }, t0 + d0); } }
+// scène 1
+show("#s1", 0, U + .1); snowfall("a", 0, U); fin(".chip", .1, .5, { opacity: 0, y: -30 }, { opacity: 1, y: 0 }); fin(".hd", .2, .5, { opacity: 0 }, { opacity: 1 });
+function typing(id, a, b) { show(id, a, b); fin(id, a, .25, { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); tl.fromTo(id + " i", { y: 0 }, { y: -12, duration: .22, yoyo: true, repeat: Math.floor((b - a) / .44) * 2 - 1, stagger: .12, ease: "sine.inOut", immediateRender: false }, a); }
+typing("#ty0", 3.4, 4.6); typing("#ty1", 9.3, 10.4);
+B1.forEach(function (b, j) { show("#b" + j, b[3], null); fin("#b" + j, b[3], .4, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.2)" }); cue(b[3], b[0] === "me" ? "pop-bubble.wav" : "click.wav", b[0] === "me" ? .25 : .3); });
+cue(.95, "vibre.wav", .1);
+show("#lk", 10.4, null); fin("#lk", 10.4, .5, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(10.4, "notif-positive.wav", .22);
+show("#tp0", 12.4, 12.9); fin("#tp0", 12.4, .5, { scale: .4, opacity: 1 }, { scale: 1.4, opacity: 0, ease: "power2.out" }); cue(12.4, "click.wav", .3);
+fin("#cv", 12.7, 1.5, { scale: 1, transformOrigin: "50% 66%" }, { scale: 3.2, transformOrigin: "50% 66%", ease: "power3.in" }); cue(13.3, "whoosh-cine.wav", .22);
+// scène 2
+show("#ui", U - .4, O + .5); fin("#ui", U - .4, .45, { opacity: 0 }, { opacity: 1, ease: "sine.inOut" });
+fin("#ph", U, .8, { y: 1700, rotation: 8 }, { y: 0, rotation: 0, ease: "power3.out" });
+fin("#ph", U + .8, O - U - .8, { scale: 1 }, { scale: 1.06, ease: "sine.inOut" });
+const XS = [U, 18.5, 21.6, 23.4, 25.0], TP = [[240, 330], [110, 470], [300, 600], [440, 610]];
+XS.forEach(function (a, j) { show("#x" + j, a, j < 4 ? XS[j + 1] : O + .5); if (j) { fin("#x" + j, a, .35, { x: 520 }, { x: 0, ease: "power3.out" }); cue(a, "click.wav", .25); } });
+for (let j = 0; j < 3; j++) { fin("#pn" + j, U + .9 + j * .25, .4, { scale: 0, y: -40 }, { scale: 1, y: 0, ease: "back.out(2.6)" }); cue(U + .9 + j * .25, "pop-bubble.wav", .1); }
+TP.forEach(function (p, j) { const a = XS[j + 1] - .45; tl.set("#utp", { left: p[0], top: p[1] }, a); show("#utp", a, a + .4); fin("#utp", a, .4, { scale: .4, opacity: 1 }, { scale: 1.3, opacity: 0, ease: "power2.out" }); });
+cue(XS[4], "notif-positive.wav", .22); fin(".ok i", XS[4], .5, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, ease: "back.out(2.4)" });
+// scène 3
+show("#op", O, P + .5); fin("#op", O, .5, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", ease: "power3.inOut" }); cue(O, "whoosh-fast.wav", .18);
+fin("#op .tt", O + .3, .6, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power3.out" });
+[O + .2, O + 1.75, O + 3.4].forEach(function (a, j) { show("#cd" + j, a, null); fin("#cd" + j, a, .55, { x: j % 2 ? 1100 : -1100, rotation: j % 2 ? 6 : -6 }, { x: 0, rotation: 0, ease: "back.out(1.4)" }); cue(a, "woosh-air.wav", .14); cue(a + .4, "pop-bubble.wav", .14);
+  fin("#cd" + j + " .ic", a + .45, .5, { scale: .3, rotation: -90 }, { scale: 1, rotation: 0, ease: "back.out(2.5)" }); });
+fin("#op .card", O + 4.6, .35, { scale: 1 }, { scale: 1.04, yoyo: true, repeat: 1, stagger: .12, ease: "sine.inOut" });
+// scène 4
+show("#pr", P, Fz + .5); fin("#pr", P, .45, { y: 1920 }, { y: 0, ease: "power3.out" }); cue(P, "whoosh-cine.wav", .18);
+tl.fromTo("#pr .ring", { scale: .6, opacity: 0 }, { scale: 1.1, opacity: 1, duration: Fz - P, stagger: .4, ease: "sine.out", immediateRender: false }, P);
+[P + .3, P + 3.9].forEach(function (a, j) { show("#pm" + j, a, null); fin("#pm" + j, a, .5, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "power3.out" });
+  fin("#pm" + j + " .ck", a + .25, .5, { scale: 0 }, { scale: 1, ease: "back.out(3)" }); cue(a + .25, "notif-positive.wav", .18); });
+// scène 5
+show("#s5", Fz, TE + .4); fin("#s5", Fz, .5, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "power3.inOut" }); snowfall("c", Fz, TE + .4); cue(Fz, "whoosh-fast.wav", .16);
+show("#pic", Fz + .6, null); fin("#pic", Fz + .6, .55, { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(1.8)" }); cue(Fz + .6, "shutter.wav", .2);
+kb("#pic img", Fz + .6, TE - Fz, { scale: 1.12 }, { scale: 1 });
+show("#b5", Fz + 1.6, null); fin("#b5", Fz + 1.6, .4, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.2)" }); cue(Fz + 1.6, "pop-bubble.wav", .25);
+show("#b6", Fz + 4.0, null); fin("#b6", Fz + 4.0, .4, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.2)" }); cue(Fz + 4.0, "click.wav", .3);
+show("#hr", Fz + 4.5, null); fin("#hr", Fz + 4.5, .5, { scale: 0 }, { scale: 1, ease: "back.out(3.5)" }); cue(Fz + 4.5, "sparkle.wav", .2);
+// fin
+show("#fl0", TE - .12, TE + .25); fin("#fl0", TE - .12, .37, { opacity: 0 }, { opacity: 0, keyframes: [{ opacity: .9, duration: .12 }, { opacity: 0, duration: .25 }] });
+show("#end", TE, null); fin("#end", TE, .4, { opacity: 0 }, { opacity: 1 }); cue(TE, "whoosh-cine.wav", .22);
+fin("#end .lg", TE + .2, .7, { opacity: 0, letterSpacing: ".5em" }, { opacity: 1, letterSpacing: ".12em", ease: "power3.out" }); cue(TE + .2, "bass.wav", .28);
+fin("#end .k", TE + .8, .6, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" });
+fin("#ep", TE + 1.2, .9, { y: 700, rotation: -8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, ease: "power3.out" }); cue(TE + 1.2, "woosh-air.wav", .16);
+fin("#end .url", TE + 2.2, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 2.2, "pop-bubble.wav", .22);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("La coiffure change au Québec — motion design", css, body, js, T, ("m699", 0.6)))
 elif F == "kcdemo":
     # KadioCard — mise en situation : la propriétaire d'Atelier Lumière, de la carte papier perdue au client qui revient ; écrans réels en surimpression, voix off, sous-titres en bas
     import subprocess, re, soundfile as sf
