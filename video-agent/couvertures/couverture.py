@@ -52,6 +52,7 @@ C.update({
  "serv_coupe": dict(fond=PH + "s_coupe.jpg", a="#13294b", b="#9cc2ff", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "COUPE"), ("B", "& BARBE"), ("I", "nette & dessinée")], pill="50 $ · 60 $"),
  "noel1": dict(fond=PH + "h_croises.jpg", a="#b8860b", b="#f2c46b", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "TON LOOK"), ("B", "DES FÊTES"), ("I", "réserve ta place")], pill="514 919-5970"),
  "merci": dict(fond=PH + "h_twists.jpg", a="#b8860b", b="#f2c46b", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "MERCI POUR"), ("B", "2026"), ("I", "joyeuses fêtes")], pill="On se retrouve en 2027"),
+ "services": dict(fond=PH + "h_croises.jpg", a="#ff5a5f", b="#ffb3d1", serif="bodoni-moda-latin-700-italic.woff2", l=[("s", "KADIO COIFFURE"), ("B", "NOS SERVICES"), ("I", "tresses · locs · barbier")], pill="514 919-5970"),
 })
 n = sys.argv[1]; c = C[n]
 lines = "".join(f'<div class="{k}"' + (f' style="font-size:{min(190, int(1550 / len(t)))}px;white-space:nowrap"' if k == "B" else f' style="font-size:{min(150, int(1650 / len(t)))}px;white-space:nowrap"' if k == "I" else "") + f'>{t}</div>' for k, t in c["l"])

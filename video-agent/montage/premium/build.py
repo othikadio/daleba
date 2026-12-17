@@ -3282,6 +3282,101 @@ fin("#end .c", tc, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: 
 fin("#end .w", tc + .4, .5, { opacity: 0 }, { opacity: 1 });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Ton look des fêtes" if F == "noel1" else "Merci pour 2026", css, body, js, T, MUS))
+elif F == "services":
+    # Kadio Coiffure — tous nos services en motion design : cartes photo en parallaxe, titres animés, volets dorés sur le beat ; musique + bruitages, sans voix
+    import subprocess
+    PH = os.path.join(R, "photos"); BEAT = 60 / 129.0; SL = round(6 * BEAT, 3)
+    SV = [("Barbier", "coupe · barbe · contours", "b4", "b8", "#7fb8ff"),
+          ("Nattes & design", "tracés à la main", "h_croises", "s_stitch", "#ff9474"),
+          ("Twists", "barrel twists · twists courts", "h_twists", "bt1", "#9ee6c9"),
+          ("Knotless & tresses", "longues · bohème · signature", "noel/h1", "noel/h2", "#ffaacb"),
+          ("Locs", "entretien · retwist · sisterlocks", "h_locks", "s_locks", "#c7b8ff"),
+          ("Mise en plis", "brushing · boucles · défrisage", "d_boucles", "d_brillance", "#ffc58a"),
+          ("Enfants", "coupes & coiffures dès le plus jeune âge", "b12", "b10", "#8fe3f0")]
+    for i, s in enumerate(SV):
+        for j, p in enumerate(s[2:4]):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(PH, p + ".jpg"), "-vf", "scale=900:1200:force_original_aspect_ratio=increase:flags=lanczos,crop=900:1200,unsharp=3:3:0.5,eq=contrast=1.05:saturation=1.08", "-q:v", "2", os.path.join(D, f"s{i}_{j}.jpg")], check=True)
+    T0 = round(4 * BEAT * 1.5, 3)            # intro
+    TS = [round(T0 + i * SL, 3) for i in range(len(SV))]
+    TC = round(T0 + len(SV) * SL, 3)         # Club Kadio
+    TE = round(TC + 6 * BEAT, 3); T = round(TE + 4.2, 2)
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    css = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { background: #fff4e6; color: #1b1b3a; font-family: ID; --ink: #1b1b3a; --co: #ff5a5f; overflow: hidden; }
+.ln { position: absolute; height: 3px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); width: 900px; z-index: 2; }
+.sc { position: absolute; inset: 0; visibility: hidden; background: var(--c); }
+.idx { position: absolute; left: 80px; top: 150px; font: 900 30px ID; letter-spacing: .3em; color: rgba(27,27,58,.6); }
+.idx b { color: var(--ink); font-size: 64px; letter-spacing: 0; margin-right: 14px; }
+.bar { position: absolute; left: 80px; top: 240px; width: 140px; height: 8px; border-radius: 4px; background: var(--ink); transform-origin: 0 50%; }
+.c1, .c2 { position: absolute; border-radius: 34px; overflow: hidden; box-shadow: 0 30px 70px rgba(27,27,58,.28); }
+.c1 { left: 150px; top: 330px; width: 720px; height: 960px; }
+.c2 { left: 620px; top: 820px; width: 380px; height: 506px; border: 8px solid #fff; }
+.c1 img, .c2 img { width: 100%; height: 100%; object-fit: cover; }
+.tt { position: absolute; left: 70px; right: 70px; top: 1400px; font: italic 700 124px/1.0 SR; color: var(--ink); }
+.tt span { display: inline-block; }
+.st { position: absolute; left: 76px; right: 76px; top: 1560px; font: 700 42px ID; color: rgba(27,27,58,.78); letter-spacing: .02em; }
+.wp { position: absolute; top: -300px; width: 900px; height: 2600px; z-index: 60; visibility: hidden; transform: rotate(14deg); }
+#intro, #club, #end { position: absolute; inset: 0; visibility: hidden; text-align: center; }
+#intro { background: #ff5a5f; color: #fff; } #club { background: #2f5bff; color: #fff; } #end { background: #fff4e6; color: var(--ink); }
+#intro .a, #end .lg { position: absolute; left: 0; right: 0; font: 900 46px ID; letter-spacing: .34em; }
+#intro .a { top: 700px; }
+#intro .b { position: absolute; left: 40px; right: 40px; top: 790px; font: italic 700 150px/1.0 SR; color: #fff; }
+#intro .c { position: absolute; left: 0; right: 0; top: 1130px; font: 700 40px ID; letter-spacing: .18em; color: rgba(255,255,255,.9); }
+#club .k { position: absolute; left: 0; right: 0; top: 600px; font: 900 44px ID; letter-spacing: .34em; color: rgba(255,255,255,.9); }
+#club .t { position: absolute; left: 40px; right: 40px; top: 690px; font: italic 700 120px/1.02 SR; color: #fff; }
+#club .p { position: absolute; left: 50%; top: 1000px; transform: translateX(-50%); white-space: nowrap; font: 900 150px ID; letter-spacing: -.03em; }
+#club .p small { font-size: 54px; letter-spacing: 0; color: rgba(255,255,255,.85); }
+#club .n { position: absolute; left: 0; right: 0; top: 1200px; font: 700 34px ID; color: rgba(255,255,255,.7); }
+#end { z-index: 50; }
+#end .lg { top: 560px; }
+#end .k { position: absolute; left: 50px; right: 50px; top: 650px; font: italic 700 116px/1.02 SR; color: var(--co); }
+#end .ad { position: absolute; left: 0; right: 0; top: 930px; font: 700 40px/1.4 ID; color: rgba(27,27,58,.8); }
+#end .c { position: absolute; left: 50%; top: 1110px; transform: translateX(-50%); padding: 30px 64px; border-radius: 999px; background: var(--co); color: #fff; font: 900 60px ID; white-space: nowrap; }
+#end .w { position: absolute; left: 0; right: 0; top: 1290px; font: 700 40px ID; letter-spacing: .06em; color: var(--ink); }
+"""
+    body = "".join(f'<div class="ln" id="g{k}" style="top:{220 + k * 380}px;left:-900px"></div>' for k in range(5))
+    body += '<div id="intro"><div class="a">KADIO COIFFURE</div><div class="b">Tous nos services</div><div class="c">LONGUEUIL</div></div>'
+    for i, (n, sub, _, _, col) in enumerate(SV):
+        letters = "".join(f"<span>{ch if ch != ' ' else '&nbsp;'}</span>" for ch in n)
+        body += f'<div class="sc" id="s{i}" style="--c:{col}"><div class="idx"><b>{i + 1:02d}</b>/ {len(SV):02d}</div><div class="bar"></div><div class="c1"><img src="s{i}_0.jpg"></div><div class="c2"><img src="s{i}_1.jpg"></div><div class="tt" style="font-size:{min(124, int(1750 / len(n)))}px">{letters}</div><div class="st">{sub}</div></div>'
+        body += f'<div class="wp" id="w{i}" style="background:{col}"></div>'
+    body += '<div class="wp" id="w7" style="background:#2f5bff"></div><div class="wp" id="w8" style="background:#ff5a5f"></div>'
+    body += '<div id="club"><div class="k">CLUB KADIO</div><div class="t">Abonnements mensuels</div><div class="p"><small>dès </small>11,99 $<small>/mois</small></div><div class="n">Prix de départ · taxes incluses · détails sur le site</div></div>'
+    body += '<div id="end"><div class="lg">KADIO COIFFURE</div><div class="k">Réserve ta place</div><div class="ad">615, Antoinette-Robidoux · Longueuil</div><div class="c">514 919-5970</div><div class="w">kadiocoiffure.com</div></div>'
+    js = "const TS = " + json.dumps(TS) + ", SL = " + str(SL) + ", T0 = " + str(T0) + ", TC = " + str(TC) + ", TE = " + str(TE) + ", B = " + str(round(BEAT, 4)) + ";\n" + """
+for (let k = 0; k < 5; k++) tl.fromTo("#g" + k, { x: 0 }, { x: 2900, duration: 7 + k, ease: "none", repeat: Math.ceil(T / (7 + k)), immediateRender: true }, k * .9);
+show("#intro", 0, T0);
+fin("#intro .a", .15, .5, { opacity: 0, letterSpacing: ".7em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#intro .b", .4, .7, { opacity: 0, scale: 1.2, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "power3.out" }); cue(.4, "bass.wav", .26); cue(.4, "sparkle.wav", .22);
+fin("#intro .c", 1.0, .5, { opacity: 0, y: 20 }, { opacity: 1, y: 0 });
+function wipe(id, tc) { show(id, tc - .28, tc + .3); fin(id, tc - .28, .58, { x: -1700 }, { x: 1900, ease: "power2.inOut" }); cue(tc - .2, "whoosh-fast.wav", .16); }
+TS.forEach(function (a, i) { const s = "#s" + i, b = a + SL;
+  wipe("#w" + i, a); show(s, a, b);
+  fin(s + " .idx", a + .05, .4, { opacity: 0, x: -40 }, { opacity: 1, x: 0, ease: "power3.out" });
+  fin(s + " .bar", a + .1, .45, { scaleX: 0 }, { scaleX: 1, ease: "power3.out" });
+  fin(s + " .c1", a, .6, { y: 260, rotation: -6, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, ease: "power3.out" });
+  fin(s + " .c1 img", a, SL, { scale: 1.14 }, { scale: 1.0, ease: "none" });
+  fin(s + " .c2", a + 2 * B, .55, { x: 300, rotation: 12, opacity: 0 }, { x: 0, rotation: 4, opacity: 1, ease: "back.out(1.6)" }); cue(a + 2 * B, "pop-bubble.wav", .16);
+  fin(s + " .tt span", a + .15, .5, { opacity: 0, y: 70, rotationX: -80 }, { opacity: 1, y: 0, rotationX: 0, ease: "power3.out", stagger: .03 });
+  fin(s + " .st", a + .55, .45, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: "power2.out" });
+  fin(s + " .c1", b - .4, .4, { x: 0 }, { x: -60, ease: "power1.in" });
+});
+wipe("#w7", TC); show("#club", TC, TE);
+fin("#club .k", TC + .1, .45, { opacity: 0, letterSpacing: ".7em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#club .t", TC + .25, .55, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power3.out" });
+fin("#club .p", TC + 2 * B, .5, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TC + 2 * B, "bass.wav", .28);
+fin("#club .n", TC + 3 * B, .45, { opacity: 0 }, { opacity: 1 });
+wipe("#w8", TE); show("#end", TE, null);
+fin("#end .lg", TE + .2, .45, { opacity: 0, letterSpacing: ".6em" }, { opacity: 1, letterSpacing: ".34em" });
+fin("#end .k", TE + .4, .6, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(TE + .4, "chime.wav", .22);
+fin("#end .ad", TE + .8, .45, { opacity: 0 }, { opacity: 1 });
+fin("#end .c", TE + 1.1, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 1.1, "pop-bubble.wav", .22);
+fin("#end .w", TE + 1.5, .5, { opacity: 0 }, { opacity: 1 });
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Tous nos services", css, body, js, T, ("m403", 14.65)))
 elif F == "kcdemo":
     # KadioCard — mise en situation : la propriétaire d'Atelier Lumière, de la carte papier perdue au client qui revient ; écrans réels en surimpression, voix off, sous-titres en bas
     import subprocess, re, soundfile as sf
