@@ -3377,6 +3377,132 @@ fin("#end .c", TE + 1.1, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, 
 fin("#end .w", TE + 1.5, .5, { opacity: 0 }, { opacity: 1 });
 """
     open(os.path.join(D, "index.html"), "w").write(page("Tous nos services", css, body, js, T, ("m403", 14.65)))
+elif F.startswith("fmt_"):
+    # Kadio Coiffure — maquettes de formats pour la programmation : dispos du jour, avant/après, conseil, sondage A/B ; palette vive
+    import subprocess
+    PH = os.path.join(R, "photos")
+    def prep(src, dst, w, h):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(PH, src + ".jpg"), "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},unsharp=3:3:0.5,eq=contrast=1.05:saturation=1.08", "-q:v", "2", os.path.join(D, dst)], check=True)
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    base = """
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Bold.otf); font-weight: 700; }
+@font-face { font-family: ID; src: url(fonts/InterDisplay-Black.otf); font-weight: 900; }
+@font-face { font-family: SR; src: url(fonts/bodoni-moda-latin-700-italic.woff2); font-weight: 700; font-style: italic; }
+#root { color: #1b1b3a; font-family: ID; overflow: hidden; --ink: #1b1b3a; --co: #ff5a5f; }
+.br { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font: 900 34px ID; letter-spacing: .32em; }
+.ft { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); padding: 26px 56px; border-radius: 999px; background: var(--ink); color: #fff; font: 900 52px ID; white-space: nowrap; }
+.ex { position: absolute; right: 50px; top: 50px; padding: 10px 22px; border-radius: 999px; background: #fff; color: var(--co); font: 900 26px ID; letter-spacing: .14em; border: 3px solid var(--co); }
+"""
+    if F == "fmt_dispo":
+        T = 10.0; MUS = ("m431", 13.95)
+        SL = [("10 h 00", "Barbier", False), ("11 h 30", "Twists", True), ("13 h 30", "Knotless", False), ("16 h 00", "Locs", False)]
+        css = base + """
+#root { background: #9ee6c9; }
+.h1 { position: absolute; left: 70px; right: 70px; top: 260px; font: 900 132px/0.95 ID; letter-spacing: -.04em; }
+.h2 { position: absolute; left: 74px; top: 540px; font: italic 700 70px SR; color: #fff; background: var(--ink); padding: 6px 30px 14px; border-radius: 18px; }
+.sl { position: absolute; left: 70px; right: 70px; height: 170px; border-radius: 34px; background: #fff; box-shadow: 0 20px 50px rgba(27,27,58,.15); display: flex; align-items: center; padding: 0 44px; box-sizing: border-box; }
+.sl .t { font: 900 76px ID; letter-spacing: -.03em; width: 360px; }
+.sl .s { font: 700 46px ID; color: rgba(27,27,58,.7); flex: 1; }
+.sl .d { width: 34px; height: 34px; border-radius: 50%; background: #2bbf7a; }
+.sl.off { background: rgba(255,255,255,.55); }
+.sl.off .t, .sl.off .s { text-decoration: line-through; color: rgba(27,27,58,.4); }
+.sl.off .d { background: var(--co); }
+.sl .k { position: absolute; right: 100px; font: 900 30px ID; color: var(--co); letter-spacing: .12em; }
+"""
+        body = '<div class="ex">EXEMPLE</div><div class="br">KADIO COIFFURE</div><div class="h1">Dispos<br>aujourd\'hui</div><div class="h2">Jeudi 18 décembre</div>'
+        for i, (t, s, off) in enumerate(SL):
+            body += f'<div class="sl{" off" if off else ""}" id="q{i}" style="top:{720 + i * 200}px"><div class="t">{t}</div><div class="s">{s}</div>' + ('<div class="k">COMPLET</div>' if off else '') + '<div class="d"></div></div>'
+        body += '<div class="ft">514 919-5970</div>'
+        js = """
+fin(".br", .1, .4, { opacity: 0 }, { opacity: 1 });
+fin(".h1", .2, .6, { opacity: 0, x: -120 }, { opacity: 1, x: 0, ease: "power3.out" }); cue(.2, "whoosh-fast.wav", .16);
+fin(".h2", .7, .5, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(.7, "pop-bubble.wav", .2);
+for (let i = 0; i < 4; i++) { const a = 1.5 + i * .6; fin("#q" + i, a, .5, { opacity: 0, x: 600 }, { opacity: 1, x: 0, ease: "power3.out" }); cue(a, "type-click.wav", .3); }
+fin("#q1", 4.4, .35, { scale: 1 }, { scale: .96, ease: "power2.out" }); cue(4.4, "notif-positive.wav", .12);
+fin(".ft", 5.0, .5, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "back.out(1.8)" }); cue(5.0, "pop-bubble.wav", .22);
+fin(".ft", 6.2, 1.6, { scale: 1 }, { scale: 1.06, ease: "sine.inOut", yoyo: true, repeat: 1 });
+"""
+    elif F == "fmt_avap":
+        T = 9.5; MUS = ("m403", 14.65)
+        prep("ext_avant", "av.jpg", 1080, 1400); prep("ext_apres", "ap.jpg", 1080, 1400)
+        css = base + """
+#root { background: #ff5a5f; color: #fff; }
+.pv { position: absolute; left: 0; top: 300px; width: 1080px; height: 1400px; }
+.pv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#apw { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 100%); }
+#ln { position: absolute; top: 300px; width: 10px; height: 1400px; background: #fff; left: 1080px; box-shadow: 0 0 30px rgba(0,0,0,.3); }
+.lb { position: absolute; top: 340px; padding: 12px 30px; border-radius: 999px; font: 900 40px ID; letter-spacing: .14em; }
+#la { left: 40px; background: #fff; color: var(--co); } #lp { right: 40px; background: var(--ink); color: #fff; }
+.tt { position: absolute; left: 0; right: 0; top: 170px; text-align: center; font: italic 700 96px SR; }
+.ft { background: #fff; color: var(--co); bottom: 70px; }
+"""
+        body = '<div class="br" style="top:80px">KADIO COIFFURE</div><div class="tt">Extensions de locs</div><div class="pv"><img src="av.jpg"><div id="apw"><img src="ap.jpg"></div></div><div id="ln"></div><div class="lb" id="la">AVANT</div><div class="lb" id="lp">APRÈS</div><div class="ft">Sur rendez-vous</div>'
+        js = """
+fin(".tt", .1, .6, { opacity: 0, y: -40 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(.1, "whoosh-fast.wav", .16);
+fin(".pv", .1, 3.0, { scale: 1.04 }, { scale: 1.0, ease: "none" });
+fin("#la", .6, .4, { opacity: 0, x: -60 }, { opacity: 1, x: 0 });
+fin("#apw", 2.2, 1.4, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", ease: "power2.inOut" });
+fin("#ln", 2.2, 1.4, { left: 1080 }, { left: -10, ease: "power2.inOut" }); cue(2.2, "whoosh-cine.wav", .22);
+fin("#lp", 3.4, .4, { opacity: 0, x: 60 }, { opacity: 1, x: 0 }); cue(3.4, "bass.wav", .26);
+fin("#la", 3.4, .3, { opacity: 1 }, { opacity: 0 });
+fin("#apw", 5.4, .9, { clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 50%)", ease: "power2.inOut" });
+fin("#ln", 5.4, .9, { left: -10 }, { left: 535, ease: "power2.inOut" }); cue(5.4, "woosh-air.wav", .14);
+fin("#la", 6.0, .3, { opacity: 0 }, { opacity: 1 });
+fin(".ft", 6.6, .5, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "back.out(1.8)" }); cue(6.6, "pop-bubble.wav", .22);
+"""
+    elif F == "fmt_conseil":
+        T = 11.0; MUS = ("m699", 0.6)
+        prep("h_locks", "c.jpg", 760, 760)
+        css = base + """
+#root { background: #c7b8ff; }
+.tag { position: absolute; left: 70px; top: 230px; padding: 12px 30px; border-radius: 999px; background: var(--ink); color: #fff; font: 900 38px ID; letter-spacing: .16em; }
+.ci { position: absolute; left: 220px; top: 340px; width: 640px; height: 640px; border-radius: 50%; overflow: hidden; border: 14px solid #fff; box-shadow: 0 30px 70px rgba(27,27,58,.25); }
+.ci img { width: 100%; height: 100%; object-fit: cover; }
+.k { position: absolute; left: 70px; right: 70px; text-align: center; font: 900 84px/1.02 ID; letter-spacing: -.03em; }
+.k em { font: italic 700 92px SR; color: #fff; -webkit-text-stroke: 0; background: var(--ink); padding: 0 22px 10px; border-radius: 16px; }
+.k span { display: inline-block; }
+"""
+        L = [("Ton retwist,", 1090), ("toutes les", 1200), ("<em>4 à 6 semaines</em>", 1310), ("pour des racines nettes.", 1460)]
+        body = '<div class="ex">EXEMPLE</div><div class="br">KADIO COIFFURE</div><div class="tag">CONSEIL LOCS</div><div class="ci"><img src="c.jpg"></div>'
+        for i, (t, y) in enumerate(L): body += f'<div class="k" id="k{i}" style="top:{y}px">{t}</div>'
+        body += '<div class="ft" style="bottom:120px">514 919-5970</div>'
+        js = """
+fin(".tag", .1, .45, { opacity: 0, x: -80 }, { opacity: 1, x: 0, ease: "power3.out" }); cue(.1, "pop-bubble.wav", .2);
+fin(".ci", .3, .8, { opacity: 0, scale: .5, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, ease: "back.out(1.4)" }); cue(.3, "whoosh-fast.wav", .14);
+fin(".ci img", .3, 10.5, { scale: 1.15 }, { scale: 1.0, ease: "none" });
+[1.4, 2.6, 3.4, 5.0].forEach(function (a, i) { fin("#k" + i, a, .6, { opacity: 0, y: 50 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(a, "sweep-small.wav", .16); });
+fin(".ft", 7.2, .5, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "back.out(1.8)" }); cue(7.2, "chime.wav", .2);
+"""
+    else:  # fmt_ab
+        T = 10.0; MUS = ("m476", 9.95)
+        prep("h_croises", "a.jpg", 500, 760); prep("h_zigzag", "b.jpg", 500, 760)
+        css = base + """
+#root { background: #ffaacb; }
+.q { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; font: 900 96px/1.0 ID; letter-spacing: -.03em; }
+.q em { font: italic 700 104px SR; }
+.cd { position: absolute; top: 560px; width: 470px; height: 720px; border-radius: 34px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 70px rgba(27,27,58,.25); }
+.cd img { width: 100%; height: 100%; object-fit: cover; }
+#ca { left: 50px; } #cb { right: 50px; }
+.lt { position: absolute; top: 1210px; width: 140px; height: 140px; border-radius: 50%; background: var(--ink); color: #fff; font: 900 80px/140px ID; text-align: center; }
+#la { left: 215px; } #lb { right: 215px; background: var(--co); }
+.vs { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font: 900 60px ID; color: #fff; text-shadow: 0 4px 20px rgba(27,27,58,.4); }
+.cm { position: absolute; left: 60px; right: 60px; top: 1440px; text-align: center; font: 700 52px ID; }
+.cm b { background: #fff; padding: 4px 18px; border-radius: 12px; }
+"""
+        body = '<div class="br">KADIO COIFFURE</div><div class="q">Pour les fêtes,<br>tu choisis <em>laquelle ?</em></div><div class="cd" id="ca"><img src="a.jpg"></div><div class="cd" id="cb"><img src="b.jpg"></div><div class="vs">VS</div><div class="lt" id="la">A</div><div class="lt" id="lb">B</div><div class="cm">Réponds <b>A</b> ou <b>B</b> en commentaire</div><div class="ft">514 919-5970</div>'
+        js = """
+fin(".q", .1, .6, { opacity: 0, y: -50 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(.1, "whoosh-fast.wav", .16);
+fin("#ca", .8, .6, { opacity: 0, x: -400, rotation: -10 }, { opacity: 1, x: 0, rotation: -3, ease: "power3.out" }); cue(.8, "whoosh-fast.wav", .14);
+fin("#cb", 1.3, .6, { opacity: 0, x: 400, rotation: 10 }, { opacity: 1, x: 0, rotation: 3, ease: "power3.out" }); cue(1.3, "whoosh-fast.wav", .14);
+fin(".vs", 1.9, .4, { opacity: 0, scale: 2.5 }, { opacity: 1, scale: 1, ease: "power3.out" }); cue(1.9, "bass.wav", .28);
+fin("#la", 2.4, .4, { scale: 0 }, { scale: 1, ease: "back.out(2.4)" }); cue(2.4, "pop-bubble.wav", .2);
+fin("#lb", 2.7, .4, { scale: 0 }, { scale: 1, ease: "back.out(2.4)" }); cue(2.7, "pop-bubble.wav", .2);
+fin("#ca", 3.6, .5, { scale: 1 }, { scale: 1.05, ease: "power2.out", yoyo: true, repeat: 1 });
+fin("#cb", 4.6, .5, { scale: 1 }, { scale: 1.05, ease: "power2.out", yoyo: true, repeat: 1 });
+fin(".cm", 5.6, .5, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power3.out" }); cue(5.6, "notif-positive.wav", .14);
+fin(".ft", 6.4, .5, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "back.out(1.8)" }); cue(6.4, "pop-bubble.wav", .2);
+"""
+    open(os.path.join(D, "index.html"), "w").write(page("Format " + F[4:], css, body, js, T, MUS))
 elif F == "kcdemo":
     # KadioCard — mise en situation : la propriétaire d'Atelier Lumière, de la carte papier perdue au client qui revient ; écrans réels en surimpression, voix off, sous-titres en bas
     import subprocess, re, soundfile as sf
