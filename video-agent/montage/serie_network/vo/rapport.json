@@ -1,0 +1,492 @@
+{
+ "c1_0": {
+  "f": "c1_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Il fait moins 20, la route est glacée et votre rendez-vous coiffure est à l'autre bout de la ville.",
+  "end": 6.84,
+  "tail": 0.84
+ },
+ "c1_1": {
+  "f": "c1_1_s7.wav",
+  "score": 0.923,
+  "hyp": "Avec Radio Network, c'est votre coiffeuse qui se déplace jusqu'à vous.",
+  "end": 4.9,
+  "tail": 0.58
+ },
+ "c1_2": {
+  "f": "c1_2_s7.wav",
+  "score": 0.929,
+  "hyp": "Elle arrive avec tout son matériel professionnel, à l'heure que vous avez choisi.",
+  "end": 4.46,
+  "tail": 0.9
+ },
+ "c1_3": {
+  "f": "c1_3_s7.wav",
+  "score": 1.0,
+  "hyp": "Vous restez au chaud, chez vous, avec votre café ou vos enfants à côté.",
+  "end": 5.12,
+  "tail": 1.12
+ },
+ "c1_4": {
+  "f": "c1_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Les frais de déplacement dépendent de la distance et ils sont affichés avant de réserver.",
+  "end": 5.62,
+  "tail": 0.9
+ },
+ "c1_5": {
+  "f": "c1_5_s11.wav",
+  "score": 0.9,
+  "hyp": "membres du club Cadio, vos frais de déplacement sont réduits.",
+  "end": 4.26,
+  "tail": 1.78
+ },
+ "c1_6": {
+  "f": "c1_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Votre coiffure, sans sortir de chez vous.",
+  "end": 3.34,
+  "tail": 0.86
+ },
+ "c2_0": {
+  "f": "c2_0_s7.wav",
+  "score": 0.923,
+  "hyp": "chez CadioNetwork. Il n'y a pas une seule façon de se faire coiffer. Il y en a trois.",
+  "end": 5.64,
+  "tail": 1.0
+ },
+ "c2_1": {
+  "f": "c2_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Un, chez votre coiffeuse partenaire dans son espace, près de chez vous.",
+  "end": 4.46,
+  "tail": 1.06
+ },
+ "c2_2": {
+  "f": "c2_2_s7.wav",
+  "score": 0.947,
+  "hyp": "à domicile. Elle vient chez vous avec son matériel.",
+  "end": 3.84,
+  "tail": 0.2
+ },
+ "c2_3": {
+  "f": "c2_3_s7.wav",
+  "score": 1.0,
+  "hyp": "Trois au salon cadio à Longueuil.",
+  "end": 3.08,
+  "tail": 0.6
+ },
+ "c2_4": {
+  "f": "c2_4_s7.wav",
+  "score": 1.0,
+  "hyp": "et vous pouvez changer de formule à chaque rendez-vous, selon votre horaire et votre budget.",
+  "end": 5.14,
+  "tail": 0.5
+ },
+ "c2_5": {
+  "f": "c2_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Une seule application. Trois possibilités. C'est vous qui choisissez.",
+  "end": 4.16,
+  "tail": 1.2
+ },
+ "c3_0": {
+  "f": "c3_0_s11.wav",
+  "score": 0.917,
+  "hyp": "Réservez sa coiffure avec Cadio Network, c'est simple. On vous montre.",
+  "end": 5.34,
+  "tail": 0.94
+ },
+ "c3_1": {
+  "f": "c3_1_s7.wav",
+  "score": 0.667,
+  "hyp": "D'abord, choisissez votre coiffure, Tress, Twist, Locke, Barbier,",
+  "end": 5.52,
+  "tail": 0.56
+ },
+ "c3_2": {
+  "f": "c3_2_s7.wav",
+  "score": 0.909,
+  "hyp": "Ensuite, choisissez votre professionnel sur la carte, près de chez vous.",
+  "end": 4.9,
+  "tail": 0.78
+ },
+ "c3_3": {
+  "f": "c3_3_s7.wav",
+  "score": 1.0,
+  "hyp": "puis le lieu et l'heure qui vous convient.",
+  "end": 2.78,
+  "tail": 0.98
+ },
+ "c3_4": {
+  "f": "c3_4_s7.wav",
+  "score": 0.938,
+  "hyp": "Pour confirmer, vous payez un dépôt de 1% en ligne. Votre place est réservée.",
+  "end": 5.82,
+  "tail": 1.14
+ },
+ "c3_5": {
+  "f": "c3_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Le jour du rendez-vous, votre coiffeuse scanne votre code QR à son arrivée.",
+  "end": 5.34,
+  "tail": 1.54
+ },
+ "c3_6": {
+  "f": "c3_6_s7.wav",
+  "score": 1.0,
+  "hyp": "A la fin, vous payez le reste dans l'application. Pas d'argent comptant et le pourboire va entièrement à votre coiffeuse.",
+  "end": 7.48,
+  "tail": 0.12
+ },
+ "c4_0": {
+  "f": "c4_0_s7.wav",
+  "score": 0.963,
+  "hyp": "Combien coûte-tu une coiffure avec cadio ? Vous le savez avant même de réserver.",
+  "end": 4.46,
+  "tail": 0.46
+ },
+ "c4_1": {
+  "f": "c4_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Le prix du service est affiché clairement avant votre rendez-vous.",
+  "end": 4.22,
+  "tail": 0.94
+ },
+ "c4_2": {
+  "f": "c4_2_s7.wav",
+  "score": 1.0,
+  "hyp": "À la réservation, vous payez seulement un dépôt de 20%.",
+  "end": 4.0,
+  "tail": 0.36
+ },
+ "c4_3": {
+  "f": "c4_3_s7.wav",
+  "score": 1.0,
+  "hyp": "Si vous choisissez le service à domicile, des frais de déplacement s'ajoutent selon la distance.",
+  "end": 5.62,
+  "tail": 1.22
+ },
+ "c4_4": {
+  "f": "c4_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Le reste se paie dans l'application à la fin du service sans surprise.",
+  "end": 4.72,
+  "tail": 1.08
+ },
+ "c4_5": {
+  "f": "c4_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Un imprévu? L'annulation est gratuite jusqu'à 24 heures avant.",
+  "end": 5.06,
+  "tail": 0.58
+ },
+ "c4_6": {
+  "f": "c4_6_s7.wav",
+  "score": 0.936,
+  "hyp": "Et avec le Club Cadio, des $11.99 par mois vous profitez de rabais et de frais de déplacement réduits.",
+  "end": 8.46,
+  "tail": 0.78
+ },
+ "c5_0": {
+  "f": "c5_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Faire venir quelqu'un chez soi, ça demande de la confiance. Chez Cadio, on ne laisse rien au hasard.",
+  "end": 6.42,
+  "tail": 0.26
+ },
+ "c5_1": {
+  "f": "c5_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Chaque partenaire suit quatre modules de formation, le standard cadio, la relation client, les outils et l'hygiene.",
+  "end": 7.66,
+  "tail": 0.62
+ },
+ "c5_2": {
+  "f": "c5_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Chaque module se termine par un quiz. Il faut au moins 80% pour réussir.",
+  "end": 6.22,
+  "tail": 0.1
+ },
+ "c5_3": {
+  "f": "c5_3_s7.wav",
+  "score": 1.0,
+  "hyp": "Une fois certifiée, elle reçoit son certificat cadio.",
+  "end": 4.02,
+  "tail": 1.02
+ },
+ "c5_4": {
+  "f": "c5_4_s3.wav",
+  "score": 0.857,
+  "hyp": "Ces outils sont stérilisés après chaque client. Bonctualité et écoute font partie du standard.",
+  "end": 6.26,
+  "tail": 0.42
+ },
+ "c5_5": {
+  "f": "c5_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Après chaque rendez-vous, vous donnez une note, une note trop basse et la partenaire reçoit un avertissement.",
+  "end": 6.9,
+  "tail": 0.98
+ },
+ "c5_6": {
+  "f": "c5_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Et si votre coiffure a un vrai défaut, une retouche gratuite est offerte dans les 48 heures.",
+  "end": 5.8,
+  "tail": 0.64
+ },
+ "p1_0": {
+  "f": "p1_0_s11.wav",
+  "score": 0.889,
+  "hyp": "Toi, tu sais quoi faire, tes tresses sont belles et tes clientes sont contentes.",
+  "end": 4.74,
+  "tail": 0.82
+ },
+ "p1_1": {
+  "f": "p1_1_s11.wav",
+  "score": 0.889,
+  "hyp": "Mais trouver de nouveaux clients, répondre au message, courir après les paiements, ça te prend tout ton temps.",
+  "end": 5.5,
+  "tail": 0.78
+ },
+ "p1_2": {
+  "f": "p1_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Cadio Network s'occupe de tout ça pour toi.",
+  "end": 2.7,
+  "tail": 1.34
+ },
+ "p1_3": {
+  "f": "p1_3_s7.wav",
+  "score": 1.0,
+  "hyp": "On te donne l'application, la visibilité sur la carte du réseau, les réservations et les paiements.",
+  "end": 5.96,
+  "tail": 0.96
+ },
+ "p1_4": {
+  "f": "p1_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Toi, tu apportes ton talent, ton temps et ton matériel.",
+  "end": 3.54,
+  "tail": 0.18
+ },
+ "p1_5": {
+  "f": "p1_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Et le contrat n'est pas exclusif, tu gardes ta propre clientèle.",
+  "end": 4.4,
+  "tail": 1.16
+ },
+ "p1_6": {
+  "f": "p1_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Ton talent mérite d'être découvert. Rejoins Cadio Network.",
+  "end": 4.48,
+  "tail": 1.08
+ },
+ "p2_0": {
+  "f": "p2_0_s7.wav",
+  "score": 0.923,
+  "hyp": "Combien tu gagnes avec Cadio, prenons un service à 100 $ avant taxe.",
+  "end": 6.0,
+  "tail": 0.56
+ },
+ "p2_1": {
+  "f": "p2_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Chez toi ou chez le client, tu gardes 75 dollars. Cadio garde 25.",
+  "end": 5.46,
+  "tail": 0.94
+ },
+ "p2_2": {
+  "f": "p2_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Si tu te déplaces, les frais de déplacement s'ajoutent, et ils sont à toi, à 100%.",
+  "end": 5.22,
+  "tail": 0.62
+ },
+ "p2_3": {
+  "f": "p2_3_s7.wav",
+  "score": 1.0,
+  "hyp": "Au salon Kadyo, à Longueuil, c'est moitié moitié, 50 dollars chacun.",
+  "end": 4.78,
+  "tail": 1.02
+ },
+ "p2_4": {
+  "f": "p2_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Tu préfères louer une chaise, 15 dollars de l'heure ou 80 par jour et aucune commission.",
+  "end": 6.02,
+  "tail": 0.86
+ },
+ "p2_5": {
+  "f": "p2_5_s11.wav",
+  "score": 1.0,
+  "hyp": "Les pourboires, ils sont à toi à 100%.",
+  "end": 3.24,
+  "tail": 0.48
+ },
+ "p2_6": {
+  "f": "p2_6_s11.wav",
+  "score": 1.0,
+  "hyp": "Les rabais du club cadio sont payés par cadio, jamais par toi.",
+  "end": 4.06,
+  "tail": 1.02
+ },
+ "p2_7": {
+  "f": "p2_7_s7.wav",
+  "score": 1.0,
+  "hyp": "Ton argent arrive dans ton portefeuille partenaire et tu demandes ton virement quand tu veux.",
+  "end": 5.58,
+  "tail": 1.22
+ },
+ "p3_0": {
+  "f": "p3_0_s3.wav",
+  "score": 0.909,
+  "hyp": "Avec Cadio Network, c'est toi qui décide comment tu travailles.",
+  "end": 4.1,
+  "tail": 0.98
+ },
+ "p3_1": {
+  "f": "p3_1_s7.wav",
+  "score": 1.0,
+  "hyp": "au salon Cadio à Longueuil, chez toi où le client se déplace ou chez le client.",
+  "end": 6.14,
+  "tail": 0.9
+ },
+ "p3_2": {
+  "f": "p3_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Tu peux même avoir ton propre local et combiner les modes selon chaque rendez-vous.",
+  "end": 4.48,
+  "tail": 0.88
+ },
+ "p3_3": {
+  "f": "p3_3_s7.wav",
+  "score": 1.0,
+  "hyp": "Tu choisis ton horaire et tes disponibilités. Tes jours, tes heures.",
+  "end": 6.74,
+  "tail": 1.1
+ },
+ "p3_4": {
+  "f": "p3_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Tu es travailleuse, autonome. Ce n'est pas un emploi. Tu restes ta propre patronne.",
+  "end": 4.72,
+  "tail": 0.84
+ },
+ "p3_5": {
+  "f": "p3_5_s7.wav",
+  "score": 1.0,
+  "hyp": "et tu peux monter de niveau « élite » puis « ambassadeur », plus de visibilité sur la carte et même des formations rémunérées.",
+  "end": 8.34,
+  "tail": 0.74
+ },
+ "p4_0": {
+  "f": "p4_0_s7.wav",
+  "score": 0.9,
+  "hyp": "Devenir partenaire cadio, ça se fait en quelques étapes. Où est ?",
+  "end": 5.68,
+  "tail": 0.04
+ },
+ "p4_1": {
+  "f": "p4_1_s7.wav",
+  "score": 1.0,
+  "hyp": "D'abord, tu déposes ta candidature et tu signes ton contrat de partenaire.",
+  "end": 4.82,
+  "tail": 0.42
+ },
+ "p4_2": {
+  "f": "p4_2_s7.wav",
+  "score": 0.882,
+  "hyp": "Ensuite, tu suites à formation quatre modules du standard cadio jusqu'à l'hygiène et au professionnalisme.",
+  "end": 7.42,
+  "tail": 0.46
+ },
+ "p4_3": {
+  "f": "p4_3_s7.wav",
+  "score": 0.95,
+  "hyp": "Chaque module se termine par un quize, il faut 80%. Sinon, tu peux réessayer après 7 jours.",
+  "end": 8.14,
+  "tail": 0.66
+ },
+ "p4_4": {
+  "f": "p4_4_s11.wav",
+  "score": 0.8,
+  "hyp": "Une fois certifié, tu reçois ton certificat numérique avec un code QR.",
+  "end": 5.56,
+  "tail": 0.4
+ },
+ "p4_5": {
+  "f": "p4_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Ton profil apparaît sur la carte du réseau, ouvert aux réservations.",
+  "end": 4.24,
+  "tail": 1.04
+ },
+ "p4_6": {
+  "f": "p4_6_s7.wav",
+  "score": 1.0,
+  "hyp": "de ton côté, prévois ton matériel et ton assurance responsabilité civile.",
+  "end": 5.72,
+  "tail": 0.68
+ },
+ "p4_7": {
+  "f": "p4_7_s7.wav",
+  "score": 1.0,
+  "hyp": "Ton talent mérite d'être découvert. Rejoins Cadio Network.",
+  "end": 4.48,
+  "tail": 1.08
+ },
+ "p5_0": {
+  "f": "p5_0_s7.wav",
+  "score": 0.923,
+  "hyp": "Avec Cadio, Fini, l'argent-content et les clients qui ne viennent pas.",
+  "end": 5.34,
+  "tail": 1.1
+ },
+ "p5_1": {
+  "f": "p5_1_s7.wav",
+  "score": 0.688,
+  "hyp": "A la réservation, les clients payent un dépôt de 20%. Ils s'engagent vraiment.",
+  "end": 5.54,
+  "tail": 1.14
+ },
+ "p5_2": {
+  "f": "p5_2_s11.wav",
+  "score": 0.889,
+  "hyp": "À ton arrivée, tu scannes son code QR, c'est le check-in.",
+  "end": 4.28,
+  "tail": 0.44
+ },
+ "p5_3": {
+  "f": "p5_3_s7.wav",
+  "score": 1.0,
+  "hyp": "A la fin, il paie le reste dans l'application, le service, les taxes, le déplacement et ton pourboire.",
+  "end": 7.76,
+  "tail": 0.68
+ },
+ "p5_4": {
+  "f": "p5_4_s7.wav",
+  "score": 0.811,
+  "hyp": "Si l'annule moins de 24h avant ou s'il ne vient pas, il perd son dépôt.",
+  "end": 4.54,
+  "tail": 0.86
+ },
+ "p5_5": {
+  "f": "p5_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Après 4 absences en 30 jours, le client peut être bloqué. Ton temps est protégé.",
+  "end": 6.58,
+  "tail": 0.58
+ },
+ "p5_6": {
+  "f": "p5_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Ta part arrive dans ton portefeuille partenaire et tu demandes ton virement quand tu veux.",
+  "end": 5.58,
+  "tail": 0.38
+ }
+}

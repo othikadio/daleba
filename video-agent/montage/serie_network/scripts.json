@@ -1,0 +1,342 @@
+{
+ "c1": {
+  "titre": "Pourquoi sortir de chez vous ?",
+  "public": "clients",
+  "lignes": [
+   [
+    "Il fait moins vingt, la route est glacée… et votre rendez-vous coiffure est à l'autre bout de la ville.",
+    "hiver"
+   ],
+   [
+    "Avec Kadyo Network, c'est votre coiffeuse qui se déplace jusqu'à vous.",
+    "trajet"
+   ],
+   [
+    "Elle arrive avec tout son matériel professionnel, à l'heure que vous avez choisie.",
+    "mallette"
+   ],
+   [
+    "Vous restez au chaud, chez vous… avec votre café, ou vos enfants à côté.",
+    "cocon"
+   ],
+   [
+    "Les frais de déplacement dépendent de la distance, et ils sont affichés avant de réserver.",
+    "deplacement"
+   ],
+   [
+    "Membre du Club Kadyo ? Vos frais de déplacement sont réduits.",
+    "club"
+   ],
+   [
+    "Votre coiffure… sans sortir de chez vous.",
+    "coeur"
+   ]
+  ]
+ },
+ "c2": {
+  "titre": "Trois façons de se faire coiffer",
+  "public": "clients",
+  "lignes": [
+   [
+    "Chez Kadyo Network, il n'y a pas une seule façon de se faire coiffer. Il y en a trois.",
+    "trois"
+   ],
+   [
+    "Un : chez votre coiffeuse partenaire, dans son espace, près de chez vous.",
+    "carte"
+   ],
+   [
+    "Deux : à domicile. Elle vient chez vous, avec son matériel.",
+    "trajet"
+   ],
+   [
+    "Trois : au salon Kadyo, à Longueuil.",
+    "salon"
+   ],
+   [
+    "Et vous pouvez changer de formule à chaque rendez-vous, selon votre horaire et votre budget.",
+    "calendrier"
+   ],
+   [
+    "Une seule application, trois possibilités. C'est vous qui choisissez.",
+    "orbite"
+   ]
+  ]
+ },
+ "c3": {
+  "titre": "Comment réserver ?",
+  "public": "clients",
+  "lignes": [
+   [
+    "Réserver sa coiffure avec Kadyo Network, c'est simple. On vous montre.",
+    "tel_intro"
+   ],
+   [
+    "D'abord, choisissez votre coiffure : tresses, twists, locs, barbier…",
+    "tel_coiffure"
+   ],
+   [
+    "Ensuite, choisissez votre professionnelle sur la carte, près de chez vous.",
+    "tel_carte"
+   ],
+   [
+    "Puis le lieu… et l'heure qui vous convient.",
+    "tel_heure"
+   ],
+   [
+    "Pour confirmer, vous payez un dépôt de vingt pour cent en ligne. Votre place est réservée.",
+    "tel_depot"
+   ],
+   [
+    "Le jour du rendez-vous, votre coiffeuse scanne votre code QR à son arrivée.",
+    "qr"
+   ],
+   [
+    "À la fin, vous payez le reste dans l'application. Pas d'argent comptant… et le pourboire va entièrement à votre coiffeuse.",
+    "paiement"
+   ]
+  ]
+ },
+ "c4": {
+  "titre": "Combien ça coûte vraiment ?",
+  "public": "clients",
+  "lignes": [
+   [
+    "Combien coûte une coiffure avec Kadyo ? Vous le savez avant même de réserver.",
+    "etiquette"
+   ],
+   [
+    "Le prix du service est affiché clairement, avant votre rendez-vous.",
+    "tel_prix"
+   ],
+   [
+    "À la réservation, vous payez seulement un dépôt de vingt pour cent.",
+    "depot"
+   ],
+   [
+    "Si vous choisissez le service à domicile, des frais de déplacement s'ajoutent, selon la distance.",
+    "deplacement"
+   ],
+   [
+    "Le reste se paie dans l'application, à la fin du service. Sans surprise.",
+    "paiement"
+   ],
+   [
+    "Un imprévu ? L'annulation est gratuite jusqu'à vingt-quatre heures avant.",
+    "horloge"
+   ],
+   [
+    "Et avec le Club Kadyo, dès onze dollars quatre-vingt-dix-neuf par mois, vous profitez de rabais et de frais de déplacement réduits.",
+    "club"
+   ]
+  ]
+ },
+ "c5": {
+  "titre": "Comment on choisit nos partenaires",
+  "public": "clients",
+  "lignes": [
+   [
+    "Faire venir quelqu'un chez soi, ça demande de la confiance. Chez Kadyo, on ne laisse rien au hasard.",
+    "bouclier"
+   ],
+   [
+    "Chaque partenaire suit quatre modules de formation : le standard Kadyo, la relation client, les outils, et l'hygiène.",
+    "modules"
+   ],
+   [
+    "Chaque module se termine par un quiz. Il faut au moins quatre-vingts pour cent pour réussir.",
+    "quatrevingt"
+   ],
+   [
+    "Une fois certifiée, elle reçoit son certificat Kadyo.",
+    "badge"
+   ],
+   [
+    "Ses outils sont stérilisés après chaque client. Ponctualité et écoute font partie du standard.",
+    "outils"
+   ],
+   [
+    "Après chaque rendez-vous, vous donnez une note. Une note trop basse, et la partenaire reçoit un avertissement.",
+    "etoiles"
+   ],
+   [
+    "Et si votre coiffure a un vrai défaut, une retouche gratuite est offerte dans les quarante-huit heures.",
+    "retouche"
+   ]
+  ]
+ },
+ "p1": {
+  "titre": "Tu sais coiffer ?",
+  "public": "partenaires",
+  "lignes": [
+   [
+    "Toi, tu sais coiffer. Tes tresses sont belles, et tes clientes sont contentes.",
+    "talent"
+   ],
+   [
+    "Mais trouver de nouveaux clients, répondre aux messages, courir après les paiements… ça te prend tout ton temps.",
+    "chaos"
+   ],
+   [
+    "Kadyo Network s'occupe de tout ça pour toi.",
+    "hub"
+   ],
+   [
+    "On te donne l'application, la visibilité sur la carte du réseau, les réservations et les paiements.",
+    "hub4"
+   ],
+   [
+    "Toi, tu apportes ton talent, ton temps, et ton matériel.",
+    "apport"
+   ],
+   [
+    "Et le contrat n'est pas exclusif : tu gardes ta propre clientèle.",
+    "clientele"
+   ],
+   [
+    "Ton talent mérite d'être découvert. Rejoins Kadyo Network.",
+    "coeur"
+   ]
+  ]
+ },
+ "p2": {
+  "titre": "Combien gagne une partenaire ?",
+  "public": "partenaires",
+  "lignes": [
+   [
+    "Combien tu gagnes avec Kadyo ? Prenons un service à cent dollars, avant taxes.",
+    "etiquette100"
+   ],
+   [
+    "Chez toi, ou chez le client : tu gardes soixante-quinze dollars. Kadyo garde vingt-cinq.",
+    "split75"
+   ],
+   [
+    "Si tu te déplaces, les frais de déplacement s'ajoutent… et ils sont à toi, à cent pour cent.",
+    "deplacement100"
+   ],
+   [
+    "Au salon Kadyo, à Longueuil, c'est moitié-moitié : cinquante dollars chacun.",
+    "split50"
+   ],
+   [
+    "Tu préfères louer une chaise ? Quinze dollars de l'heure, ou quatre-vingts par jour… et aucune commission.",
+    "chaise"
+   ],
+   [
+    "Les pourboires ? Ils sont à toi, à cent pour cent.",
+    "pourboire"
+   ],
+   [
+    "Les rabais du Club Kadyo sont payés par Kadyo, jamais par toi.",
+    "bouclier"
+   ],
+   [
+    "Ton argent arrive dans ton portefeuille partenaire, et tu demandes ton virement quand tu veux.",
+    "portefeuille"
+   ]
+  ]
+ },
+ "p3": {
+  "titre": "Travaille à ta façon",
+  "public": "partenaires",
+  "lignes": [
+   [
+    "Avec Kadyo Network, c'est toi qui décides comment tu travailles.",
+    "toi"
+   ],
+   [
+    "Au salon Kadyo, à Longueuil. Chez toi, où le client se déplace. Ou chez le client.",
+    "trois_p"
+   ],
+   [
+    "Tu peux même avoir ton propre local, et combiner les modes selon chaque rendez-vous.",
+    "combiner"
+   ],
+   [
+    "Tu choisis ton horaire et tes disponibilités. Tes jours, tes heures.",
+    "calendrier"
+   ],
+   [
+    "Tu es travailleuse autonome : ce n'est pas un emploi. Tu restes ta propre patronne.",
+    "patronne"
+   ],
+   [
+    "Et tu peux monter de niveau : Élite, puis Ambassadeur. Plus de visibilité sur la carte… et même des formations rémunérées.",
+    "niveaux"
+   ]
+  ]
+ },
+ "p4": {
+  "titre": "Comment devenir partenaire",
+  "public": "partenaires",
+  "lignes": [
+   [
+    "Devenir partenaire Kadyo, ça se fait en quelques étapes.",
+    "etapes"
+   ],
+   [
+    "D'abord, tu déposes ta candidature, et tu signes ton contrat de partenaire.",
+    "contrat"
+   ],
+   [
+    "Ensuite, tu suis ta formation : quatre modules, du standard Kadyo jusqu'à l'hygiène et au professionnalisme.",
+    "modules"
+   ],
+   [
+    "Chaque module se termine par un quiz. Il faut quatre-vingts pour cent. Sinon, tu peux réessayer après sept jours.",
+    "quatrevingt"
+   ],
+   [
+    "Une fois certifiée, tu reçois ton certificat numérique, avec un code Q R.",
+    "badge"
+   ],
+   [
+    "Ton profil apparaît sur la carte du réseau… ouvert aux réservations.",
+    "carte"
+   ],
+   [
+    "De ton côté, prévois ton matériel, et ton assurance responsabilité civile.",
+    "apport2"
+   ],
+   [
+    "Ton talent mérite d'être découvert. Rejoins Kadyo Network.",
+    "coeur"
+   ]
+  ]
+ },
+ "p5": {
+  "titre": "Zéro cash, zéro stress",
+  "public": "partenaires",
+  "lignes": [
+   [
+    "Avec Kadyo, fini l'argent comptant… et les clients qui ne viennent pas.",
+    "nocash"
+   ],
+   [
+    "À la réservation, le client paie un dépôt de vingt pour cent. Il s'engage vraiment.",
+    "depot"
+   ],
+   [
+    "À ton arrivée, tu scannes son code Q R. C'est le check-in.",
+    "qr"
+   ],
+   [
+    "À la fin, il paie le reste dans l'application : le service, les taxes, le déplacement… et ton pourboire.",
+    "paiement"
+   ],
+   [
+    "S'il annule moins de vingt-quatre heures avant, ou s'il ne vient pas, il perd son dépôt.",
+    "horloge"
+   ],
+   [
+    "Après quatre absences en trente jours, le client peut être bloqué. Ton temps est protégé.",
+    "bouclier"
+   ],
+   [
+    "Ta part arrive dans ton portefeuille partenaire, et tu demandes ton virement quand tu veux.",
+    "portefeuille"
+   ]
+  ]
+ }
+}

@@ -3799,6 +3799,16 @@ fin("#ep", TE + 1.2, .9, { y: 700, rotation: -8, opacity: 0 }, { y: 0, rotation:
 fin("#end .url", TE + 2.2, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 2.2, "pop-bubble.wav", .22);
 """
     open(os.path.join(D, "index.html"), "w").write(page("La coiffure change au Québec — motion design", css, body, js, T, ("m699", 0.6)))
+elif F.startswith("sn_"):
+    # Série KADIO Network (5 vidéos clients, 5 partenaires) en motion design : voix off + animations, texte minimal
+    import sys as _s, soundfile as sf
+    SN = os.path.join(R, "..", "serie_network"); _s.path.insert(0, SN); import visuels
+    sid = F[3:]; spec = json.load(open(os.path.join(SN, "scripts.json")))[sid]; durs = []
+    for i in range(len(spec["lignes"])):
+        w = os.path.join(SN, "vo", f"{sid}_{i}_v.wav"); shutil.copy(w, os.path.join(D, f"l{i}.wav")); durs.append(sf.info(w).duration)
+    css, body, js, TE, VO = visuels.build(sid, spec, durs)
+    json.dump(VO, open(os.path.join(D, "vo.json"), "w")); T = round(TE + 4.6, 2)
+    open(os.path.join(D, "index.html"), "w").write(page("KADIO Network — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
 elif F == "kcdemo":
     # KadioCard — mise en situation : la propriétaire d'Atelier Lumière, de la carte papier perdue au client qui revient ; écrans réels en surimpression, voix off, sous-titres en bas
     import subprocess, re, soundfile as sf
