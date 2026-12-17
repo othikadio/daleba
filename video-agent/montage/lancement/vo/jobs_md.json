@@ -1,0 +1,83 @@
+[
+ {
+  "text": "Samedi matin… moins vingt-deux dehors. Et il faudrait encore sortir pour aller se faire coiffer ?",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/i0_s3.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 3,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Samedi matin… moins vingt-deux dehors. Et il faudrait encore sortir pour aller se faire coiffer ?",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/i0_s7.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 7,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Samedi matin… moins vingt-deux dehors. Et il faudrait encore sortir pour aller se faire coiffer ?",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/i0_s11.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 11,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Et si, cette fois, c'était votre coiffeuse qui venait à vous ?",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/i1_s3.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 3,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Et si, cette fois, c'était votre coiffeuse qui venait à vous ?",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/i1_s7.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 7,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Et si, cette fois, c'était votre coiffeuse qui venait à vous ?",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/i1_s11.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 11,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Le résultat ? Une coiffure magnifique… sans même sortir de chez vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/f0_s3.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 3,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Le résultat ? Une coiffure magnifique… sans même sortir de chez vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/f0_s7.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 7,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ },
+ {
+  "text": "Le résultat ? Une coiffure magnifique… sans même sortir de chez vous.",
+  "out": "/home/user/daleba/video-agent/montage/lancement/vo/f0_s11.wav",
+  "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+  "seed": 11,
+  "ex": 0.5,
+  "cfg": 0.35,
+  "temp": 0.8
+ }
+]

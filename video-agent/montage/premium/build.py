@@ -3604,10 +3604,15 @@ elif F == "lancement_md":
     # KADIO Network — « La coiffure change au Québec », version 100 % motion design : conversation texto, écran de réservation, 3 lieux, promesses, finale ; même voix off que la version réaliste
     import random
     L = os.path.join(R, "..", "lancement")
-    for k in range(4): shutil.copy(os.path.join(L, "vo", f"m{k}.wav"), os.path.join(D, f"n{k}.wav"))
+    import soundfile as sf
+    VOF = {"i0": "md_i0.wav", "i1": "md_i1.wav", "n0": "m0.wav", "n1": "m1.wav", "n2": "m2.wav", "f0": "md_f0.wav", "n3": "m3.wav"}
+    DU = {}
+    for k, f in VOF.items(): shutil.copy(os.path.join(L, "vo", f), os.path.join(D, k + ".wav")); DU[k] = sf.info(os.path.join(D, k + ".wav")).duration
     shutil.copy(os.path.join(L, "img", "f1.png"), os.path.join(D, "f1.png"))
-    U, O, P, Fz = 14.2, 26.6, 33.6, 41.0; TE = 47.0; T = round(TE + 6.3, 2)
-    json.dump([dict(file="n0.wav", t=U + .4), dict(file="n1.wav", t=O + .2), dict(file="n2.wav", t=P + .2), dict(file="n3.wav", t=TE + .9)], open(os.path.join(D, "vo.json"), "w"))
+    I1 = round(.5 + DU["i0"] + .5, 2); U = round(I1 + DU["i1"] + .9, 2); O = round(U + .4 + DU["n0"] + 2.6, 2); P = round(O + .2 + DU["n1"] + 1.0, 2)
+    Fz = round(P + .2 + DU["n2"] + .8, 2); TE = round(Fz + .3 + DU["f0"] + .7, 2); T = round(TE + 6.3, 2)
+    json.dump([dict(file="i0.wav", t=.5), dict(file="i1.wav", t=I1), dict(file="n0.wav", t=U + .4), dict(file="n1.wav", t=O + .2), dict(file="n2.wav", t=P + .2), dict(file="f0.wav", t=Fz + .3), dict(file="n3.wav", t=TE + .9)], open(os.path.join(D, "vo.json"), "w"))
+    XS = [U, round(U + .4 + 3.9, 2), round(U + .4 + 7.0, 2), round(U + .4 + DU["n0"] + .5, 2), round(U + .4 + DU["n0"] + 1.6, 2)]
     IC = {"sc": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg>',
           "ho": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
           "st": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3.5 9 5.5 4h13l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.6-3-3zM5 12v9h14v-9M10 21v-5h4v5"/></svg>',
@@ -3673,18 +3678,45 @@ elif F == "lancement_md":
 #end .url { position: absolute; left: 50%; top: 1640px; transform: translateX(-50%); padding: 26px 60px; border-radius: 999px; background: #fff4e6; color: var(--bx); font: 900 60px ID; letter-spacing: .06em; white-space: nowrap; }
 #ep { position: absolute; left: 330px; top: 820px; width: 420px; height: 760px; border-radius: 64px; background: #1b1b3a; padding: 16px; box-shadow: 0 40px 90px rgba(0,0,0,.45); }
 #ep div { width: 100%; height: 100%; border-radius: 50px; background: linear-gradient(160deg, #ff5a5f, #ffaacb); display: flex; align-items: center; justify-content: center; font: 900 76px ID; letter-spacing: .1em; color: #fff; }
+.thermo { position: absolute; left: 50%; top: 430px; margin-left: -70px; width: 140px; height: 760px; }
+.thermo .tube { position: absolute; left: 35px; top: 0; width: 70px; height: 620px; border-radius: 35px; background: rgba(255,255,255,.18); border: 6px solid #fff; overflow: hidden; }
+.thermo .mer { position: absolute; left: 0; right: 0; bottom: 0; height: 80%; background: #ff5a5f; }
+.thermo .bulb { position: absolute; left: 0; top: 590px; width: 140px; height: 140px; border-radius: 50%; background: #ff5a5f; border: 6px solid #fff; }
+.deg { position: absolute; left: 0; right: 0; top: 1270px; text-align: center; font: 900 190px ID; color: #fff; letter-spacing: -.04em; }
+#scn { position: absolute; inset: 0; visibility: hidden; }
+#scn svg.road { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.house { position: absolute; left: 90px; top: 1180px; width: 380px; height: 380px; }
+.salon { position: absolute; left: 640px; top: 360px; width: 340px; height: 340px; }
+.walker { position: absolute; left: 300px; top: 1120px; width: 70px; height: 70px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 10px rgba(255,255,255,.2); }
+.car { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: #ff5a5f; padding: 32px; box-shadow: 0 0 0 16px rgba(255,90,95,.3), 0 16px 40px rgba(0,0,0,.3); }
+.glow { position: absolute; left: 30px; top: 1100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,201,120,.7), rgba(255,170,90,0) 65%); opacity: 0; }
+.ht { position: absolute; width: 110px; height: 110px; visibility: hidden; }
+.big3 { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; visibility: hidden; }
+.big3 .ic { width: 300px; height: 300px; border-radius: 50%; padding: 70px; box-shadow: 0 30px 60px rgba(27,27,58,.2); }
+.big3 b { font: 900 56px ID; color: var(--ink); }
+.prm { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 30px; visibility: hidden; }
+.prm .ico { width: 380px; height: 380px; }
+.prm b { font: 900 70px ID; color: #fff; }
+.prm .ck { position: absolute; left: 640px; top: 250px; width: 130px; height: 130px; border-radius: 50%; background: #2bbf7a; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+#s5 .ph5 { position: absolute; inset: 0; overflow: hidden; } #s5 .ph5 img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+#s5 .vg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,20,60,.45) 100%); }
+.spk { position: absolute; width: 90px; height: 90px; visibility: hidden; }
 .fl { position: absolute; inset: 0; background: #fff; z-index: 45; visibility: hidden; }
 """
-    rnd = random.Random(4); SN = []
+    SVH = '<svg class="house" viewBox="0 0 100 100"><path d="M10 48 50 14l40 34v44H10z" fill="#ffc9d4"/><path d="M4 50 50 10l46 40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="56" width="22" height="20" rx="3" fill="#ffd27a" id="win"/><rect x="58" y="60" width="20" height="32" rx="3" fill="#7a1f3d"/><path d="M8 92h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M10 47 50 13l40 34" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/></svg>'
+    SVS = '<svg class="salon" viewBox="0 0 100 100"><rect x="12" y="34" width="76" height="58" rx="4" fill="#c7b8ff"/><path d="M8 34 16 14h68l8 20z" fill="#ff5a5f"/><path d="M8 34c0 6 6 9 10.5 9s10.5-3 10.5-9c0 6 6 9 10.5 9S50 40 50 34c0 6 6 9 10.5 9S71 40 71 34c0 6 6 9 10.5 9S92 40 92 34" fill="#fff"/><rect x="24" y="54" width="24" height="38" rx="3" fill="#2f5bff"/><rect x="56" y="54" width="22" height="18" rx="3" fill="#fff4e6"/></svg>'
+    SVB = '<svg class="ico" viewBox="0 0 100 100"><path d="M34 60 24 96l14-8 8 12 8-30zM66 60l10 36-14-8-8 12-8-30z" fill="#ffaacb"/><circle cx="50" cy="42" r="34" fill="#fff"/><circle cx="50" cy="42" r="26" fill="#ff5a5f"/><path d="M50 26l5 10.5 11.5 1.5-8.5 8 2 11.5L50 52l-10 5.5 2-11.5-8.5-8L45 36.5z" fill="#fff"/></svg>'
+    SVT = '<svg class="ico" viewBox="0 0 100 100"><path d="M48 8h36a8 8 0 0 1 8 8v36L52 92a6 6 0 0 1-8.5 0L8 56.5a6 6 0 0 1 0-8.5z" fill="#fff"/><circle cx="76" cy="24" r="7" fill="#2f5bff"/><text x="47" y="66" text-anchor="middle" font-family="ID" font-weight="900" font-size="34" fill="#ff5a5f" transform="rotate(-45 47 56)">$</text></svg>'
+    HEART = '<path fill="#ff5a5f" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/>'
+    STAR = '<path fill="#fff" d="M12 0c.9 6.5 5.5 11.1 12 12-6.5.9-11.1 5.5-12 12-.9-6.5-5.5-11.1-12-12C6.5 11.1 11.1 6.5 12 0z"/>'
+    rnd = random.Random(4)
     snow = lambda p: "".join(f'<div class="snow" id="{p}{k}" style="left:{rnd.uniform(0, 1080):.0f}px;width:{s:.1f}px;height:{s:.1f}px;opacity:{rnd.uniform(.3, .8):.2f};filter:blur({0 if s < 9 else 1.5}px)"></div>' for k in range(36) for s in [rnd.uniform(5, 15)])
-    HDR = '<div class="chip">Samedi · 8 h 12 · −22 °C</div><div class="hd"><div class="av">J</div><div><b>Jess</b><small>en ligne</small></div></div>'
-    # scène 1 : conversation
-    B1 = [("me", 420, "Sérieusement… il faut encore que je sorte pour aller me faire coiffer ?", 1.0), ("it", 720, "Mais pourquoi tu sors ?", 4.6), ("it", 850, "Fais venir ta coiffeuse.", 6.2), ("me", 1000, "Comment ça ?", 8.2)]
-    body = '<div class="sc night" id="s1"><div id="cv">' + snow("a") + HDR
-    body += "".join(f'<div class="bb {k}" id="b{j}" style="top:{y}px">{e(s)}</div>' for j, (k, y, s, _) in enumerate(B1))
-    body += '<div class="ty" id="ty0" style="top:720px"><i></i><i></i><i></i></div><div class="ty" id="ty1" style="top:1130px"><i></i><i></i><i></i></div>'
-    body += '<div class="bb it lk" id="lk" style="top:1130px"><div class="top"><em>KADIO NETWORK</em><div>La coiffure vient à toi</div></div><div class="bt">kadio.ca · réserver</div></div>'
-    body += '<div class="tap" id="tp0" style="left:420px;top:1260px"></div></div></div>'
+    ROAD = "M 280 1290 C 420 1000, 300 800, 560 700 S 760 600, 810 560"
+    body = '<div class="sc night" id="s1"><div id="cv">' + snow("a")
+    body += '<div id="th"><div class="thermo"><div class="tube"><div class="mer"></div></div><div class="bulb"></div></div><div class="deg" id="dg">−22°</div></div>'
+    body += '<div id="scn"><div class="glow"></div><svg class="road" viewBox="0 0 1080 1920"><path id="rd" d="' + ROAD + '" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="12" stroke-dasharray="4 26" stroke-linecap="round"/></svg>'
+    body += '%s%s<div class="walker" id="wk"></div><div class="car" id="car">%s</div>' % (SVH, SVS, IC["sc"])
+    body += "".join(f'<svg class="ht" id="ht{k}" style="left:{x}px;top:{y}px" viewBox="0 0 24 24">' + HEART + '</svg>' for k, (x, y) in enumerate(((230, 1080), (330, 1030), (150, 1040)))) + '</div></div></div>'
     # scène 2 : réservation
     MAP = "".join(f'<i style="left:{x}px;top:0;width:{w}px;height:100%"></i>' for x, w in ((90, 26), (300, 34), (470, 22))) + "".join(f'<i style="top:{y}px;left:0;height:{h}px;width:100%"></i>' for y, h in ((150, 30), (380, 24), (560, 30)))
     MAP += "".join(f'<div class="pin" id="pn{j}" style="left:{x}px;top:{y}px"></div>' for j, (x, y) in enumerate(((140, 210), (360, 90), (250, 430))))
@@ -3694,59 +3726,70 @@ elif F == "lancement_md":
           '<div class="h">KADIO NETWORK</div><div class="t">Disponibilités</div><div class="sl"><b>9 h</b><b class="on">10 h</b><b>13 h</b><b>15 h</b><b>16 h 30</b><b>18 h</b></div>',
           f'<div class="h">KADIO NETWORK</div><div class="ok"><i>{IC["ok"]}</i><p>Knotless<br>Samedi · 10 h<br>À domicile</p></div>']
     body += '<div class="sc" id="ui"><div id="ph"><div id="scr">' + "".join(f'<div class="sx" id="x{j}">{h}</div>' for j, h in enumerate(SX)) + '<div class="utap" id="utp"></div></div></div></div>'
-    # scène 3 : trois lieux
-    CA = [("sc", "Chez ta coiffeuse", "Dans son espace", "var(--bl)", 560), ("ho", "À domicile", "Elle vient chez toi", "var(--co)", 900), ("st", "Au salon KADIO", "Longueuil", "var(--vi)", 1240)]
-    body += '<div class="sc" id="op"><div class="lbl">KADIO NETWORK</div><div class="tt">Où <em>tu veux.</em></div>' + "".join(f'<div class="card" id="cd{j}" style="top:{y}px;background:{c}"><div class="ic">{IC[i]}</div><div><b>{e(a)}</b><small>{e(b)}</small></div></div>' for j, (i, a, b, c, y) in enumerate(CA)) + '</div>'
-    # scène 4 : promesses
+    CA = [("sc", "Chez ta coiffeuse", "var(--bl)"), ("ho", "À domicile", "var(--co)"), ("st", "Au salon", "var(--vi)")]
+    body += '<div class="sc" id="op">' + "".join(f'<div class="big3" id="cd{j}" style="top:{120 + j * 590}px"><div class="ic" style="background:{c}">{IC[i]}</div><b>{e(a)}</b></div>' for j, (i, a, c) in enumerate(CA)) + '</div>'
     body += '<div class="sc" id="pr">' + "".join(f'<div class="ring" style="left:{540 - r}px;top:{960 - r}px;width:{2 * r}px;height:{2 * r}px"></div>' for r in (300, 520, 760, 1000))
-    body += f'<div class="pm" id="pm0" style="top:470px"><div class="ck">{IC["ok"]}</div><div>Des pros formées<em>aux standards KADIO</em></div></div>'
-    body += f'<div class="pm" id="pm1" style="top:1050px"><div class="ck">{IC["ok"]}</div><div>Le prix affiché<em>avant ton rendez-vous</em></div></div></div>'
-    # scène 5 : finale
-    body += '<div class="sc night" id="s5">' + snow("c") + HDR + '<div class="pic" id="pic"><img src="f1.png"></div>'
-    body += '<div class="bb me" id="b5" style="top:1240px">Regarde ! Et je ne suis même pas sortie de chez moi !</div>'
-    body += '<div class="bb it" id="b6" style="top:1520px">T’es trop belle !!</div>'
-    body += '<svg class="hrt" id="hr" style="left:520px;top:1500px" viewBox="0 0 24 24"><path fill="#ff5a5f" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>'
+    body += f'<div class="prm" id="pm0" style="top:200px">{SVB}<b>Pros formées</b><div class="ck">{IC["ok"]}</div></div>'
+    body += f'<div class="prm" id="pm1" style="top:1010px">{SVT}<b>Prix affiché</b><div class="ck">{IC["ok"]}</div></div></div>'
+    body += '<div class="sc" id="s5"><div class="ph5"><img src="f1.png"></div><div class="vg"></div>' + "".join(f'<svg class="spk" id="sp{k}" style="left:{x}px;top:{y}px" viewBox="0 0 24 24">{STAR}</svg>' for k, (x, y) in enumerate(((330, 560), (700, 480), (250, 1000), (760, 900), (420, 380)))) + "".join(f'<svg class="ht" id="hx{k}" style="left:{x}px;top:{y}px" viewBox="0 0 24 24">{HEART}</svg>' for k, (x, y) in enumerate(((180, 1500), (820, 1400), (600, 1620)))) + '</div>'
     body += '<div class="fl" id="fl0"></div><div class="sc" id="end"><div class="lg">KADIO</div><div class="k">Votre coiffure,<br>à votre façon.</div><div id="ep"><div>KADIO</div></div><div class="url">KADIO.CA</div></div>'
-    js = f"const U = {U}, O = {O}, P = {P}, Fz = {Fz}, TE = {TE}, B1 = " + json.dumps(B1) + ";\n" + """
-function snowfall(p, t0, t1) { for (let k = 0; k < 36; k++) { const el = "#" + p + k, v = 90 + (k * 37 % 120), y0 = (k * 211) % 1900, d0 = (1960 - y0) / v, sw = (k % 2 ? 1 : -1) * (20 + k % 30);
+    js = f"const U = {U}, I1 = {I1}, O = {O}, P = {P}, Fz = {Fz}, TE = {TE}, D0 = {round(DU['i0'], 2)}, XS = {XS}, ROAD = '" + ROAD + "';\n" + """
+function snowfall(p, t0, t1, sp) { for (let k = 0; k < 36; k++) { const el = "#" + p + k, v = (90 + (k * 37 % 120)) * (sp || 1), y0 = (k * 211) % 1900, d0 = (1960 - y0) / v, sw = (k % 2 ? 1 : -1) * (20 + k % 30);
   tl.fromTo(el, { y: y0, x: 0 }, { y: 1960, x: sw, duration: d0, ease: "none", immediateRender: t0 === 0 }, t0);
   tl.fromTo(el, { y: -40, x: 0 }, { y: 1960, x: -sw, duration: 2000 / v, ease: "none", repeat: Math.ceil((t1 - t0) / (2000 / v)), immediateRender: false }, t0 + d0); } }
-// scène 1
-show("#s1", 0, U + .1); snowfall("a", 0, U); fin(".chip", .1, .5, { opacity: 0, y: -30 }, { opacity: 1, y: 0 }); fin(".hd", .2, .5, { opacity: 0 }, { opacity: 1 });
-function typing(id, a, b) { show(id, a, b); fin(id, a, .25, { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); tl.fromTo(id + " i", { y: 0 }, { y: -12, duration: .22, yoyo: true, repeat: Math.floor((b - a) / .44) * 2 - 1, stagger: .12, ease: "sine.inOut", immediateRender: false }, a); }
-typing("#ty0", 3.4, 4.6); typing("#ty1", 9.3, 10.4);
-B1.forEach(function (b, j) { show("#b" + j, b[3], null); fin("#b" + j, b[3], .4, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.2)" }); cue(b[3], b[0] === "me" ? "pop-bubble.wav" : "click.wav", b[0] === "me" ? .25 : .3); });
-cue(.95, "vibre.wav", .1);
-show("#lk", 10.4, null); fin("#lk", 10.4, .5, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)" }); cue(10.4, "notif-positive.wav", .22);
-show("#tp0", 12.4, 12.9); fin("#tp0", 12.4, .5, { scale: .4, opacity: 1 }, { scale: 1.4, opacity: 0, ease: "power2.out" }); cue(12.4, "click.wav", .3);
-fin("#cv", 12.7, 1.5, { scale: 1, transformOrigin: "50% 66%" }, { scale: 3.2, transformOrigin: "50% 66%", ease: "power3.in" }); cue(13.3, "whoosh-cine.wav", .22);
-// scène 2
-show("#ui", U - .4, O + .5); fin("#ui", U - .4, .45, { opacity: 0 }, { opacity: 1, ease: "sine.inOut" });
+// scène 1 : froid, trajet, la coiffeuse vient à vous
+show("#s1", 0, U + .1); snowfall("a", 0, U);
+const A = .5 + D0 * .42;
+show("#th", 0, A + .3); fin("#th", 0, .6, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, ease: "back.out(1.8)" });
+fin(".thermo .mer", .4, A - .6, { height: "80%", backgroundColor: "#ff5a5f" }, { height: "12%", backgroundColor: "#7fb8ff", ease: "power2.inOut" });
+fin(".thermo .bulb", .4, A - .6, { backgroundColor: "#ff5a5f" }, { backgroundColor: "#7fb8ff", ease: "power2.inOut" });
+show("#dg", A - 1.0, null); fin("#dg", A - 1.0, .5, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.5)" });
+cue(.4, "swoosh-wind.wav", .2); cue(A - .3, "fit_tick_domino.wav", .2);
+fin("#th", A, .35, { opacity: 1, y: 0 }, { opacity: 0, y: -80, ease: "power2.in" });
+show("#scn", A, null); fin("#scn", A, .4, { opacity: 0 }, { opacity: 1 });
+fin(".house", A, .6, { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, transformOrigin: "50% 100%", ease: "back.out(1.8)" }); cue(A, "pop-bubble.wav", .18);
+fin(".salon", A + .3, .6, { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, transformOrigin: "50% 100%", ease: "back.out(1.8)" }); cue(A + .3, "pop-bubble.wav", .16);
+fin("#rd", A + .6, 1.2, { strokeDashoffset: 1600, strokeDasharray: "1600 1600" }, { strokeDashoffset: 0, strokeDasharray: "1600 1600", ease: "power2.inOut" });
+tl.set("#rd", { strokeDasharray: "4 26", strokeDashoffset: 0 }, A + 1.85);
+show("#wk", A + 1.6, I1 - .1); fin("#wk", A + 1.6, 1.4, { x: 0, y: 0 }, { x: 60, y: -170, ease: "sine.inOut" });
+fin("#wk", A + 3.0, .6, { x: 60, y: -170 }, { x: 0, y: 0, ease: "power2.in" }); tl.fromTo("#wk", { rotation: 0 }, { rotation: 6, duration: .06, yoyo: true, repeat: 9, immediateRender: false }, A + 2.9); cue(A + 2.8, "swoosh-wind.wav", .25);
+// la coiffeuse arrive
+show("#car", I1, null); tl.set("#car", { x: 810, y: 560 }, 0);
+fin("#car", I1, .4, { scale: 0 }, { scale: 1, ease: "back.out(3)" }); cue(I1, "pop-bubble.wav", .2);
+const C = [[810, 560], [700, 610], [560, 700], [420, 800], [360, 1000], [330, 1150], [290, 1250]];
+C.slice(1).forEach(function (c, k) { tl.to("#car", { x: c[0], y: c[1], duration: (U - I1 - 2.0) / 6, ease: "none" }, I1 + .4 + k * (U - I1 - 2.0) / 6); });
+cue(I1 + .4, "woosh-air.wav", .16); cue(U - 1.55, "doorbell.wav", .3);
+fin(".glow", U - 1.5, .5, { opacity: 0 }, { opacity: 1 }); fin("#win", U - 1.5, .4, { fill: "#ffd27a" }, { fill: "#fff3b0" });
+[0, 1, 2].forEach(function (k) { const a = U - 1.3 + k * .15; show("#ht" + k, a, null); fin("#ht" + k, a, .9, { scale: 0, y: 0, opacity: 1 }, { scale: 1, y: -120, opacity: 0, ease: "power2.out" }); });
+cue(U - 1.3, "sparkle.wav", .2);
+fin("#cv", U - .7, .9, { scale: 1, transformOrigin: "26% 68%" }, { scale: 4, transformOrigin: "26% 68%", ease: "power3.in" }); cue(U - .5, "whoosh-cine.wav", .2);
+// scène 2 : réservation
+show("#ui", U - .3, O + .5); fin("#ui", U - .3, .4, { opacity: 0 }, { opacity: 1, ease: "sine.inOut" });
 fin("#ph", U, .8, { y: 1700, rotation: 8 }, { y: 0, rotation: 0, ease: "power3.out" });
 fin("#ph", U + .8, O - U - .8, { scale: 1 }, { scale: 1.06, ease: "sine.inOut" });
-const XS = [U, 18.5, 21.6, 23.4, 25.0], TP = [[240, 330], [110, 470], [300, 600], [440, 610]];
+const TP = [[240, 330], [110, 470], [300, 600], [440, 610]];
 XS.forEach(function (a, j) { show("#x" + j, a, j < 4 ? XS[j + 1] : O + .5); if (j) { fin("#x" + j, a, .35, { x: 520 }, { x: 0, ease: "power3.out" }); cue(a, "click.wav", .25); } });
 for (let j = 0; j < 3; j++) { fin("#pn" + j, U + .9 + j * .25, .4, { scale: 0, y: -40 }, { scale: 1, y: 0, ease: "back.out(2.6)" }); cue(U + .9 + j * .25, "pop-bubble.wav", .1); }
 TP.forEach(function (p, j) { const a = XS[j + 1] - .45; tl.set("#utp", { left: p[0], top: p[1] }, a); show("#utp", a, a + .4); fin("#utp", a, .4, { scale: .4, opacity: 1 }, { scale: 1.3, opacity: 0, ease: "power2.out" }); });
 cue(XS[4], "notif-positive.wav", .22); fin(".ok i", XS[4], .5, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, ease: "back.out(2.4)" });
-// scène 3
+// scène 3 : trois lieux
 show("#op", O, P + .5); fin("#op", O, .5, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", ease: "power3.inOut" }); cue(O, "whoosh-fast.wav", .18);
-fin("#op .tt", O + .3, .6, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power3.out" });
-[O + .2, O + 1.75, O + 3.4].forEach(function (a, j) { show("#cd" + j, a, null); fin("#cd" + j, a, .55, { x: j % 2 ? 1100 : -1100, rotation: j % 2 ? 6 : -6 }, { x: 0, rotation: 0, ease: "back.out(1.4)" }); cue(a, "woosh-air.wav", .14); cue(a + .4, "pop-bubble.wav", .14);
-  fin("#cd" + j + " .ic", a + .45, .5, { scale: .3, rotation: -90 }, { scale: 1, rotation: 0, ease: "back.out(2.5)" }); });
-fin("#op .card", O + 4.6, .35, { scale: 1 }, { scale: 1.04, yoyo: true, repeat: 1, stagger: .12, ease: "sine.inOut" });
-// scène 4
+[O + .2, O + 1.75, O + 3.4].forEach(function (a, j) { show("#cd" + j, a, null); fin("#cd" + j + " .ic", a, .6, { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, ease: "back.out(2)" }); fin("#cd" + j + " b", a + .25, .4, { opacity: 0, y: 30 }, { opacity: 1, y: 0 }); cue(a, "pop-bubble.wav", .2); });
+fin("#op .ic", O + 4.6, .35, { scale: 1 }, { scale: 1.08, yoyo: true, repeat: 1, stagger: .15, ease: "sine.inOut" });
+// scène 4 : promesses
 show("#pr", P, Fz + .5); fin("#pr", P, .45, { y: 1920 }, { y: 0, ease: "power3.out" }); cue(P, "whoosh-cine.wav", .18);
 tl.fromTo("#pr .ring", { scale: .6, opacity: 0 }, { scale: 1.1, opacity: 1, duration: Fz - P, stagger: .4, ease: "sine.out", immediateRender: false }, P);
-[P + .3, P + 3.9].forEach(function (a, j) { show("#pm" + j, a, null); fin("#pm" + j, a, .5, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "power3.out" });
-  fin("#pm" + j + " .ck", a + .25, .5, { scale: 0 }, { scale: 1, ease: "back.out(3)" }); cue(a + .25, "notif-positive.wav", .18); });
-// scène 5
-show("#s5", Fz, TE + .4); fin("#s5", Fz, .5, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "power3.inOut" }); snowfall("c", Fz, TE + .4); cue(Fz, "whoosh-fast.wav", .16);
-show("#pic", Fz + .6, null); fin("#pic", Fz + .6, .55, { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(1.8)" }); cue(Fz + .6, "shutter.wav", .2);
-kb("#pic img", Fz + .6, TE - Fz, { scale: 1.12 }, { scale: 1 });
-show("#b5", Fz + 1.6, null); fin("#b5", Fz + 1.6, .4, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.2)" }); cue(Fz + 1.6, "pop-bubble.wav", .25);
-show("#b6", Fz + 4.0, null); fin("#b6", Fz + 4.0, .4, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2.2)" }); cue(Fz + 4.0, "click.wav", .3);
-show("#hr", Fz + 4.5, null); fin("#hr", Fz + 4.5, .5, { scale: 0 }, { scale: 1, ease: "back.out(3.5)" }); cue(Fz + 4.5, "sparkle.wav", .2);
+[P + .3, P + 3.9].forEach(function (a, j) { show("#pm" + j, a, null); fin("#pm" + j + " .ico", a, .7, { scale: 0, rotation: j ? 40 : -40 }, { scale: 1, rotation: 0, ease: "back.out(2)" });
+  fin("#pm" + j + " b", a + .3, .4, { opacity: 0, y: 30 }, { opacity: 1, y: 0 });
+  fin("#pm" + j + " .ck", a + .8, .5, { scale: 0 }, { scale: 1, ease: "back.out(3)" }); cue(a, "woosh-air.wav", .14); cue(a + .8, "notif-positive.wav", .18); });
+tl.fromTo("#pm1 .ico", { rotation: 0 }, { rotation: 8, duration: .5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, P + 4.6);
+// scène 5 : résultat
+show("#s5", Fz, TE + .4); fin("#s5", Fz, .6, { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(85% at 50% 45%)", ease: "power3.inOut" }); cue(Fz, "whoosh-cine.wav", .2);
+kb("#s5 img", Fz, TE - Fz + .4, { scale: 1.2 }, { scale: 1.02 });
+[0, 1, 2, 3, 4].forEach(function (k) { const a = Fz + .9 + k * .45; show("#sp" + k, a, a + 1.2); fin("#sp" + k, a, 1.2, { scale: 0, rotation: 0, opacity: 1 }, { keyframes: [{ scale: 1, rotation: 90, duration: .5 }, { scale: 0, rotation: 180, opacity: 0, duration: .7 }] }); });
+cue(Fz + .9, "sparkle.wav", .2);
+[0, 1, 2].forEach(function (k) { const a = TE - 2.2 + k * .2; show("#hx" + k, a, null); fin("#hx" + k, a, 1.4, { scale: 0, y: 0, opacity: 1 }, { scale: 1.2, y: -260, opacity: 0, ease: "power2.out" }); });
+cue(TE - 2.2, "pop-bubble.wav", .18);
 // fin
 show("#fl0", TE - .12, TE + .25); fin("#fl0", TE - .12, .37, { opacity: 0 }, { opacity: 0, keyframes: [{ opacity: .9, duration: .12 }, { opacity: 0, duration: .25 }] });
 show("#end", TE, null); fin("#end", TE, .4, { opacity: 0 }, { opacity: 1 }); cue(TE, "whoosh-cine.wav", .22);

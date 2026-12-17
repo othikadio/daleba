@@ -3,4 +3,5 @@
 *.png
 !vo/n*.wav
 !vo/m*.wav
+!vo/md_*.wav
 !vo/ref_siwis_real.wav
