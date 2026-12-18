@@ -3600,6 +3600,17 @@ fin("#ep", TE + 1.2, .9, { y: 700, rotation: -8, opacity: 0 }, { y: 0, rotation:
 fin("#end .url", TE + 2.2, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 2.2, "pop-bubble.wav", .22);
 """
     open(os.path.join(D, "index.html"), "w").write(page("La coiffure change au Québec", css, body, js, T, ("mlanc", 0)))
+elif F == "lancement_ed":
+    # KADIO Network — lancement, style éditorial (référence affiche suisse) : découpes N&B, accent rouge, typo cinétique mot à mot ; même voix off que lancement_md
+    import sys as _s, soundfile as sf
+    L = os.path.join(R, "..", "lancement"); RS = os.path.join(L, "ref_style"); _s.path.insert(0, RS); import editorial
+    DU = {}
+    for k, f in editorial.VOF.items():
+        shutil.copy(os.path.join(L, "vo", f + ".wav"), os.path.join(D, k + ".wav")); DU[k] = sf.info(os.path.join(D, k + ".wav")).duration
+    for f in os.listdir(os.path.join(RS, "img")): shutil.copy(os.path.join(RS, "img", f), os.path.join(D, f))
+    css, body, js, VO, T = editorial.build(DU, json.load(open(os.path.join(RS, "mots.json"))))
+    json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("KADIO Network — La coiffure change au Québec (éditorial)", css, body, js, T, ("m699", 0.6)))
 elif F == "lancement_md":
     # KADIO Network — « La coiffure change au Québec », version 100 % motion design : conversation texto, écran de réservation, 3 lieux, promesses, finale ; même voix off que la version réaliste
     import random
