@@ -1,0 +1,200 @@
+[
+{
+"text": "On va parler du vrai prix de tes tresses.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_0_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "On va parler du vrai prix de tes tresses.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_0_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Twists, knotless, tresses longues… à partir de cinquante-cinq dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Twists, knotless, tresses longues… à partir de cinquante-cinq dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Un : faire ton retwist trop serré. Ça tire sur la racine.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_1_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Un : faire ton retwist trop serré. Ça tire sur la racine.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_1_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Avec le Club Kadyo, l'entretien de tes lok, c'est à partir de soixante-cinq dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_6_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Avec le Club Kadyo, l'entretien de tes lok, c'est à partir de soixante-cinq dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_6_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Tes lok restent propres et fortes, toute l'année.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_7_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Tes lok restent propres et fortes, toute l'année.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_7_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Knotless enfant : quarante-quatre dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_4_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Knotless enfant : quarante-quatre dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_4_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "T'es membre du Club Kadyo ? Tu parraines une amie.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_1_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "T'es membre du Club Kadyo ? Tu parraines une amie.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_1_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ta coiffure… et en plus, des récompenses.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_5_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ta coiffure… et en plus, des récompenses.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_5_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "T'as entre douze et dix-sept ans ? Écoute bien.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_0_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "T'as entre douze et dix-sept ans ? Écoute bien.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_0_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Les contours : dix dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_2_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Les contours : dix dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_2_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve au cinq un quatre, neuf un neuf, cinquante-neuf, soixante-dix.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_5_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve au cinq un quatre, neuf un neuf, cinquante-neuf, soixante-dix.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_5_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+}
+]

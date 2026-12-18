@@ -89,7 +89,7 @@ class N:
 
     def pill(self, txt, cx, cy, t, check=True, col=OR, fg="#fff"):
         i = self.id("pl"); ck = f'<span class="ck"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="{OR}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' if check else ""
-        self.H.append(f'<div class="pill" id="{i}" style="left:{cx}px;top:{cy}px;transform:translate(-50%,-50%);background:{col};color:{fg}">{txt}{ck}</div>')
+        self.H.append(f'<div class="pill" id="{i}" style="left:{cx}px;top:{cy}px;background:{col};color:{fg}">{txt}{ck}</div>')
         self.J.append(f'fin("#{i}",{t},.45,{{opacity:0,scale:.6,xPercent:-50,yPercent:-50}},{{opacity:1,scale:1,xPercent:-50,yPercent:-50,ease:"back.out(2.2)"}});cue({t},"pop-bubble.wav",.3);')
         return i
 

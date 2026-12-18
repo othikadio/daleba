@@ -11,14 +11,14 @@ SPEC = {
     "On va parler du vrai prix de tes tresses.",
     "Pas le prix qu'on t'annonce. Le prix que tu paies vraiment.",
     "Chez Kadyo Coiffure, les mèches sont incluses. Le prix est affiché. Et il n'y a pas de surprise à la fin.",
-    "Twists, knotless, tresses longues : à partir de cinquante-cinq dollars.",
+    "Twists, knotless ou tresses longues : dès cinquante-cinq dollars.",
     "Et avec le Club Kadyo, tes knotless, c'est à partir de soixante-quinze dollars par mois.",
     "Bref : le prix que tu vois, c'est le prix que tu paies.",
     RES, FIN],
   "blocs": [
     {"t": "titre", "l": [0, 1], "lignes": [["LE VRAI PRIX", "w", 0], ["DE TES TRESSES.", "o", 0], ["LE PRIX ANNONCÉ", "g", 1], ["LE PRIX PAYÉ.", "o", 1, "paies"]], "barre": [2]},
     {"t": "pastilles", "l": [2], "titre": ["CHEZ KADIO", 2], "items": [["MÈCHES INCLUSES", 2, "meches"], ["PRIX AFFICHÉ", 2, "affiche"], ["ZÉRO SURPRISE", 2, "surprise"]]},
-    {"t": "cartes", "l": [3], "items": [["ai_twists", "TWISTS", "MÈCHES INCLUSES", 3, "twists"], ["ai_abo-tresses", "KNOTLESS", "", 3, "knotless"], ["ai_crochet", "TRESSES", "LONGUES", 3, "tresses"]], "prix": ["DÈS 55 $", 3, "partir"]},
+    {"t": "cartes", "l": [3], "items": [["ai_twists", "TWISTS", "MÈCHES INCLUSES", 3, "twists"], ["ai_abo-tresses", "KNOTLESS", "", 3, "knotless"], ["ai_crochet", "TRESSES", "LONGUES", 3, "tresses"]], "prix": ["DÈS 55 $", 3, "cinquante"]},
     {"t": "compteur", "l": [4], "n": 75, "suf": "$ / MOIS", "lab": "KNOTLESS SIGNATURE · CLUB KADIO", "titre": ["AVEC LE CLUB", 4], "key": [4, "soixante"]},
     {"t": "titre", "l": [5], "lignes": [["LE PRIX QUE", "w", 5], ["TU VOIS", "o", 5], ["=", "w", 5, "c"], ["LE PRIX QUE", "w", 5], ["TU PAIES.", "o", 5]]},
     {"t": "contact", "l": [6]}, {"t": "fin", "l": [7]}]},
@@ -112,11 +112,11 @@ SPEC = {
 
  "o7": {"titre": "Ta coiffure payée par tes amies", "lignes": [
     "Et si ta prochaine coiffure était payée par tes amies ?",
-    "T'es membre du Club Kadyo ? Tu parraines une amie.",
+    "Tu es membre du Club Kadyo ? Tu parraines une amie.",
     "Pour chaque tranche de cent dollars qu'elle dépense, tu reçois dix dollars.",
     "Trois amies… ça monte vite.",
     "Et chaque visite te donne un billet pour le tirage du mois : cent dollars en crédit salon.",
-    "Ta coiffure… et en plus, des récompenses.",
+    "Ta coiffure est payée, et en plus, des récompenses.",
     RES, FIN],
   "blocs": [
     {"t": "titre", "l": [0], "lignes": [["ET SI TES AMIES", "w", 0], ["PAYAIENT", "o", 0], ["TA COIFFURE ?", "w", 0]], "bouton": False},

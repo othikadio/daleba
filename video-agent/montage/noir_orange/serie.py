@@ -100,7 +100,7 @@ def build(durs, mots, spec):
                 if tb: C.out(f"#{hl}" + (f",#{h2}" if h2 else "") + f",#{lb}", tb - .1, .2)
             if bl.get("prix"):
                 txt, li, k = bl["prix"]; tp = at(li, k); i = C.id("pp")
-                H.append(f'<div class="pill" id="{i}" style="left:540px;top:1430px;transform:translate(-50%,-50%);font-size:46px">{txt}</div>')
+                H.append(f'<div class="pill" id="{i}" style="left:540px;top:1430px;font-size:46px">{txt}</div>')
                 J.append(f'fin("#{i}",{tp},.45,{{opacity:0,scale:.6,xPercent:-50,yPercent:-50}},{{opacity:1,scale:1,xPercent:-50,yPercent:-50,ease:"back.out(2.2)"}});cue({tp},"pop-bubble.wav",.3);')
 
         # ------------------------------------------------------------------ pastilles
@@ -112,7 +112,7 @@ def build(durs, mots, spec):
                 tk = at(li, k)
                 if x_mode:
                     i = C.id("px")
-                    H.append(f'<div class="pill" id="{i}" style="left:540px;top:{y0 + j * 160}px;transform:translate(-50%,-50%);background:#262626;color:#bdb6b0">{tx}<span class="ck" style="background:{OR}">{CROSS.format(s=26, c="#fff")}</span></div>')
+                    H.append(f'<div class="pill" id="{i}" style="left:540px;top:{y0 + j * 160}px;background:#262626;color:#bdb6b0">{tx}<span class="ck" style="background:{OR}">{CROSS.format(s=26, c="#fff")}</span></div>')
                     J.append(f'fin("#{i}",{tk},.45,{{opacity:0,scale:.6,xPercent:-50,yPercent:-50}},{{opacity:1,scale:1,xPercent:-50,yPercent:-50,ease:"back.out(2.2)"}});cue({tk},"pop-hard.wav",.28);')
                     J.append(f'tl.to("#{i}",{{rotation:{(-1) ** j * 2},duration:.2}},{tk + .4});')
                 else:
