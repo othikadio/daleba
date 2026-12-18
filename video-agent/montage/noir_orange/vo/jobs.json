@@ -1,0 +1,254 @@
+[
+{
+"text": "Bon, je vais pas te faire un long discours. Regarde plutôt.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ça, c'est un dégradé au barbier. Ça, des nattes avec un design.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ça, des twists. Ça, un retwist de lok.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et ça, une mise en plis complète.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Tout ça, c'est fait chez Kadyo Coiffure.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Les contours, les finitions, les petits détails, tout.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et en vrai, le plus dur, c'est pas de faire la coiffure.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "C'est que les gens se retournent sur toi.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_7_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Toi, par exemple, t'es encore là. Donc ça marche, non ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_8_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Bref, t'as un mariage, une rentrée, un shooting, ou juste envie de changer ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_9_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et tu veux une coiffure comme ça ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_10_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_11_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "On s'occupe de toi, tranquillement.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_12_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_13_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Bon, je vais pas te faire un long discours. Regarde plutôt.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_0_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ça, c'est un dégradé au barbier. Ça, des nattes avec un design.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_1_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ça, des twists. Ça, un retwist de lok.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_2_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et ça, une mise en plis complète.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Tout ça, c'est fait chez Kadyo Coiffure.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_4_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Les contours, les finitions, les petits détails, tout.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_5_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et en vrai, le plus dur, c'est pas de faire la coiffure.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_6_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "C'est que les gens se retournent sur toi.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_7_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Toi, par exemple, t'es encore là. Donc ça marche, non ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_8_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Bref, t'as un mariage, une rentrée, un shooting, ou juste envie de changer ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_9_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et tu veux une coiffure comme ça ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_10_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_11_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "On s'occupe de toi, tranquillement.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_12_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/n_13_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+}
+]

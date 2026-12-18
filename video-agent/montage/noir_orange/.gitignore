@@ -1,0 +1,3 @@
+*.wav
+!vo/*_v.wav
+__pycache__/
