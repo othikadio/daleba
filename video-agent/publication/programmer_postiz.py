@@ -16,9 +16,9 @@ for i in which:
     val = [{"content": p["texte"], "image": media}]
     if MODE == "now": date = datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     body = {"type": MODE, "date": date, "shortLink": False, "tags": [], "posts": [
-        {"integration": {"id": IDS["facebook"]}, "value": val, "settings": {"__type": "facebook", "post_type": "post", "title": TITLES[p["video"]]}},
+        {"integration": {"id": IDS["facebook"]}, "value": val, "settings": {"__type": "facebook", "post_type": "post", "title": p.get("titre") or TITLES[p["video"]]}},
         {"integration": {"id": IDS["instagram"]}, "value": val, "settings": {"__type": "instagram", "post_type": "post", "is_trial_reel": False, "collaborators": []}},
-        {"integration": {"id": IDS["tiktok"]}, "value": val, "settings": {"__type": tiktok_type, "title": TITLES[p["video"]], "privacy_level": "PUBLIC_TO_EVERYONE",
+        {"integration": {"id": IDS["tiktok"]}, "value": val, "settings": {"__type": tiktok_type, "title": p.get("titre") or TITLES[p["video"]], "privacy_level": "PUBLIC_TO_EVERYONE",
             "duet": False, "stitch": False, "comment": True, "autoAddMusic": "no", "brand_content_toggle": False, "brand_organic_toggle": False,
             "video_made_with_ai": os.environ.get("CONTENU_IA", "1") == "1", "content_posting_method": "DIRECT_POST"}}]}
     r = subprocess.run(["curl", "-sS", "-m", "60", "-X", "POST", "https://api.postiz.com/public/v1/posts", "-H", "Authorization: " + KEY,
