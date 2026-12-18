@@ -24,6 +24,12 @@ for v in vo:
     s = int(v["t"] * SR); e = min(N, s + len(a)); voice[s:e] += a[:e - s]; active[max(0, s - 4800):e + 7200] = 1
 k = int(.2 * SR); env = np.convolve(active, np.ones(k) / k, mode="same")
 mus *= (10 ** (-11 * env / 20))[:, None]   # musique -11 dB sous la voix
+dp = os.path.join(vdir, "drop.json")   # coupures de musique facultatives : [[début, fin], ...]
+if os.path.exists(dp):
+    g = np.ones(N)
+    for a0, b0 in json.load(open(dp)):
+        g = np.minimum(g, np.clip(np.maximum((a0 - t) / .12, (t - b0) / .25), .03, 1))
+    mus *= g[:, None]
 
 fx = np.zeros((N, 2)); cache = {}
 for c in cues:

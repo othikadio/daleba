@@ -1,5 +1,13 @@
 # Studio montage — styles et méthode
 
+## ★★ STYLE PAR DÉFAUT DEPUIS LE 18 DÉC. 2026 : « éditorial / affiche »
+
+Kadio : « C'est exactement comme ça que j'aime les vidéos. Quand je te demande de faire une vidéo,
+je veux que tu la fasses comme ça, avec des photos libres de droit également. »
+→ **Toute nouvelle vidéo se fait dans ce style**, sauf demande contraire. Fiche complète (analyse de la référence + règles) :
+`styles/editorial-reference.md`. Moteur : `montage/serie_network/edito.py` (bloc `premium/build.py ed_<id>`).
+Les sections ci-dessous restent valables pour ce qui ne la contredit pas (voix, couverture, message « vendre le résultat »).
+
 ## ★ MÉTHODE VALIDÉE PAR KADIO (priorité absolue, nov. 2026)
 
 C'est **la façon de faire les vidéos de Kadio Coiffure**. Toute nouvelle vidéo part d'ici ;

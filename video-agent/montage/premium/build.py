@@ -3810,6 +3810,18 @@ fin("#ep", TE + 1.2, .9, { y: 700, rotation: -8, opacity: 0 }, { y: 0, rotation:
 fin("#end .url", TE + 2.2, .5, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, ease: "back.out(2)" }); cue(TE + 2.2, "pop-bubble.wav", .22);
 """
     open(os.path.join(D, "index.html"), "w").write(page("La coiffure change au Québec — motion design", css, body, js, T, ("m699", 0.6)))
+elif F.startswith("ed_"):
+    # Série KADIO Network en style éditorial (même voix off que sn_*) : découpes N&B, accent rouge, typo cinétique mot à mot
+    import sys as _s, soundfile as sf
+    SN = os.path.join(R, "..", "serie_network"); _s.path.insert(0, SN); import edito
+    sid = F[3:]; spec = json.load(open(os.path.join(SN, "scripts.json")))[sid]; durs = []
+    for i in range(len(spec["lignes"])):
+        w = os.path.join(SN, "vo", f"{sid}_{i}_v.wav"); shutil.copy(w, os.path.join(D, f"l{i}.wav")); durs.append(sf.info(w).duration)
+    for f in os.listdir(os.path.join(SN, "edimg")): shutil.copy(os.path.join(SN, "edimg", f), os.path.join(D, f))
+    css, body, js, VO, T = edito.build(sid, spec, durs, json.load(open(os.path.join(SN, "mots.json"))))
+    json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
+    json.dump([[round(T - 4.3, 2), round(T - 3.4, 2)]], open(os.path.join(D, "drop.json"), "w"))  # coupure de musique avant le logo
+    open(os.path.join(D, "index.html"), "w").write(page("KADIO Network — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
 elif F.startswith("sn_"):
     # Série KADIO Network (5 vidéos clients, 5 partenaires) en motion design : voix off + animations, texte minimal
     import sys as _s, soundfile as sf
