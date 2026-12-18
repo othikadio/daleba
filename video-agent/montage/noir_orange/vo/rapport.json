@@ -96,5 +96,579 @@
   "hyp": "Nous, c'est Kadio Coiffure à Longueuil.",
   "end": 2.98,
   "dur": 4.12
+ },
+ "o1_0": {
+  "f": "o1_0_s11.wav",
+  "score": 0.824,
+  "hyp": "On va parler du vrai prix de détresse.",
+  "end": 2.16,
+  "dur": 3.36
+ },
+ "o1_1": {
+  "f": "o1_1_s7.wav",
+  "score": 0.923,
+  "hyp": "Pas le prix qu'on t'annonce. Le prix que tu baies vraiment.",
+  "end": 3.18,
+  "dur": 4.36
+ },
+ "o1_2": {
+  "f": "o1_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Chez Kadiou Coiffure, les mèches sont incluses, le prix est affiché et il n'y a pas de surprise à la fin.",
+  "end": 6.86,
+  "dur": 7.28
+ },
+ "o1_3": {
+  "f": "o1_3_s31.wav",
+  "score": 0.778,
+  "hyp": "Twists, Knotless ou Tress Long des 55 dollars.",
+  "end": 4.02,
+  "dur": 5.16
+ },
+ "o1_4": {
+  "f": "o1_4_s7.wav",
+  "score": 0.909,
+  "hyp": "Et avec le club Cadio, Tecnotless, c'est à partir de 75 dollars par mois.",
+  "end": 5.3,
+  "dur": 6.4
+ },
+ "o1_5": {
+  "f": "o1_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Bref, le prix que tu vois, c'est le prix que tu paies.",
+  "end": 3.58,
+  "dur": 4.8
+ },
+ "o1_6": {
+  "f": "o1_6_s7.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur kadiocouafur.com. Le numéro est juste là.",
+  "end": 3.9,
+  "dur": 4.92
+ },
+ "o1_7": {
+  "f": "o1_7_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o2_0": {
+  "f": "o2_0_s7.wav",
+  "score": 0.769,
+  "hyp": "Trois erreurs qui abîment éloque. La troisième, tout le monde l'a fait.",
+  "end": 4.18,
+  "dur": 4.64
+ },
+ "o2_1": {
+  "f": "o2_1_s11.wav",
+  "score": 1.0,
+  "hyp": "1. Faire ton retwist trop serré, ça tire sur la racine.",
+  "end": 3.92,
+  "dur": 4.08
+ },
+ "o2_2": {
+  "f": "o2_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Deux, attendre trois mois avant ton entretien.",
+  "end": 3.04,
+  "dur": 4.28
+ },
+ "o2_3": {
+  "f": "o2_3_s7.wav",
+  "score": 0.9,
+  "hyp": "Trois, lavé tes loques et ne pas bien les sécher.",
+  "end": 2.9,
+  "dur": 4.44
+ },
+ "o2_4": {
+  "f": "o2_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Résultat, des racines fragiles et des loques qui s'affinent.",
+  "end": 3.74,
+  "dur": 5.0
+ },
+ "o2_5": {
+  "f": "o2_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Chez Kadiou Coiffure, on fait le retwist, la detox et la réparation.",
+  "end": 4.6,
+  "dur": 4.68
+ },
+ "o2_6": {
+  "f": "o2_6_s11.wav",
+  "score": 0.919,
+  "hyp": "Avec le club Cadio, l'entretien de Téloq, c'est à partir de 65 dollars par mois.",
+  "end": 5.78,
+  "dur": 6.28
+ },
+ "o2_7": {
+  "f": "o2_7_s23.wav",
+  "score": 0.889,
+  "hyp": "Des locs restent propres et fortes toute l'année.",
+  "end": 3.28,
+  "dur": 4.6
+ },
+ "o2_8": {
+  "f": "o2_8_s7.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur kadiocouafur.com. Le numéro est juste là.",
+  "end": 3.9,
+  "dur": 4.92
+ },
+ "o2_9": {
+  "f": "o2_9_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o3_0": {
+  "f": "o3_0_s7.wav",
+  "score": 0.846,
+  "hyp": "dont dégrader est parfait le jour même et deux semaines après, plus rien.",
+  "end": 3.88,
+  "dur": 4.88
+ },
+ "o3_1": {
+  "f": "o3_1_s7.wav",
+  "score": 0.917,
+  "hyp": "C'est normal. Des cheveux poussent d'environ un centimètre par mois.",
+  "end": 3.8,
+  "dur": 5.16
+ },
+ "o3_2": {
+  "f": "o3_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Et sur un dégradé, un centimètre, ça se voit tout de suite.",
+  "end": 4.32,
+  "dur": 5.44
+ },
+ "o3_3": {
+  "f": "o3_3_s7.wav",
+  "score": 0.857,
+  "hyp": "Le secret ? Passez chez ton barbier régulièrement.",
+  "end": 3.52,
+  "dur": 5.08
+ },
+ "o3_4": {
+  "f": "o3_4_s7.wav",
+  "score": 1.0,
+  "hyp": "coupe et barbe, 60 dollars à la visite.",
+  "end": 3.6,
+  "dur": 5.36
+ },
+ "o3_5": {
+  "f": "o3_5_s7.wav",
+  "score": 1.0,
+  "hyp": "avec le Club Cadio à partir de $19,99 par mois.",
+  "end": 5.38,
+  "dur": 6.32
+ },
+ "o3_6": {
+  "f": "o3_6_s7.wav",
+  "score": 0.714,
+  "hyp": "dont dégrader reste propre tout le mois",
+  "end": 2.98,
+  "dur": 4.76
+ },
+ "o3_7": {
+  "f": "o3_7_s7.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur kadiocouafur.com. Le numéro est juste là.",
+  "end": 3.9,
+  "dur": 4.92
+ },
+ "o3_8": {
+  "f": "o3_8_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o4_0": {
+  "f": "o4_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Le club cadio en 30 secondes. Chrono.",
+  "end": 3.7,
+  "dur": 4.4
+ },
+ "o4_1": {
+  "f": "o4_1_s7.wav",
+  "score": 1.0,
+  "hyp": "1. Un lavage offert chaque semaine selon ton forfait.",
+  "end": 4.28,
+  "dur": 4.76
+ },
+ "o4_2": {
+  "f": "o4_2_s7.wav",
+  "score": 0.75,
+  "hyp": "de 0$ de dépôt quand tu réserves.",
+  "end": 3.48,
+  "dur": 5.28
+ },
+ "o4_3": {
+  "f": "o4_3_s7.wav",
+  "score": 1.0,
+  "hyp": "3, moins 15% sur les produits.",
+  "end": 2.54,
+  "dur": 4.36
+ },
+ "o4_4": {
+  "f": "o4_4_s7.wav",
+  "score": 1.0,
+  "hyp": "4. Chaque dollar dépensé te donne un point",
+  "end": 3.36,
+  "dur": 3.64
+ },
+ "o4_5": {
+  "f": "o4_5_s7.wav",
+  "score": 1.0,
+  "hyp": "et 450 points, c'est 20 dollars.",
+  "end": 2.7,
+  "dur": 4.24
+ },
+ "o4_6": {
+  "f": "o4_6_s7.wav",
+  "score": 1.0,
+  "hyp": "et chaque mois, un tirage 100 dollars en crédit salon.",
+  "end": 4.02,
+  "dur": 5.24
+ },
+ "o4_7": {
+  "f": "o4_7_s7.wav",
+  "score": 1.0,
+  "hyp": "30 secondes, je t'avais dit.",
+  "end": 1.68,
+  "dur": 2.08
+ },
+ "o4_8": {
+  "f": "o4_8_s7.wav",
+  "score": 0.769,
+  "hyp": "Abonne-toi sur kadiocouafure.com",
+  "end": 2.26,
+  "dur": 2.52
+ },
+ "o4_9": {
+  "f": "o4_9_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o5_0": {
+  "f": "o5_0_s7.wav",
+  "score": 0.87,
+  "hyp": "Tu cherches une coiffeuse, mais t'as peur de repartir des sucs ?",
+  "end": 3.92,
+  "dur": 4.44
+ },
+ "o5_1": {
+  "f": "o5_1_s7.wav",
+  "score": 1.0,
+  "hyp": "On connaît ça, le rendez-vous en retard, le prix qui change et le résultat qui ressemble pas à la photo.",
+  "end": 6.22,
+  "dur": 6.88
+ },
+ "o5_2": {
+  "f": "o5_2_s7.wav",
+  "score": 1.0,
+  "hyp": "chez Kadio Coiffure, tu vois nos vraies réalisations avant de réserver.",
+  "end": 4.36,
+  "dur": 5.24
+ },
+ "o5_3": {
+  "f": "o5_3_s7.wav",
+  "score": 1.0,
+  "hyp": "Le prix est affiché et les mèches sont incluses.",
+  "end": 3.54,
+  "dur": 4.4
+ },
+ "o5_4": {
+  "f": "o5_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Et tout ça, c'est fait ici, à Longueuil.",
+  "end": 2.68,
+  "dur": 3.4
+ },
+ "o5_5": {
+  "f": "o5_5_s7.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur kadiocouafur.com. Le numéro est juste là.",
+  "end": 3.9,
+  "dur": 4.92
+ },
+ "o5_6": {
+  "f": "o5_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o6_0": {
+  "f": "o6_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Les vacances finissent et l'école recommence en janvier.",
+  "end": 3.46,
+  "dur": 4.48
+ },
+ "o6_1": {
+  "f": "o6_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Tu veux vraiment passer ton dimanche soir à coiffer les enfants ?",
+  "end": 4.28,
+  "dur": 5.04
+ },
+ "o6_2": {
+  "f": "o6_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Chez Kadio Coiffure, on s'en occupe.",
+  "end": 2.5,
+  "dur": 3.72
+ },
+ "o6_3": {
+  "f": "o6_3_s7.wav",
+  "score": 1.0,
+  "hyp": "barbier enfant à partir de $11,99 par mois. Twists enfant $39,99.",
+  "end": 7.86,
+  "dur": 8.8
+ },
+ "o6_4": {
+  "f": "o6_4_s11.wav",
+  "score": 0.87,
+  "hyp": "Knott laisse enfant $44,99 par mois.",
+  "end": 4.36,
+  "dur": 5.24
+ },
+ "o6_5": {
+  "f": "o6_5_s7.wav",
+  "score": 0.87,
+  "hyp": "aider deux forfaits dans la même famille, moins dix pour cent.",
+  "end": 3.54,
+  "dur": 3.88
+ },
+ "o6_6": {
+  "f": "o6_6_s7.wav",
+  "score": 1.0,
+  "hyp": "des enfants bien coiffés toute l'année.",
+  "end": 2.64,
+  "dur": 3.96
+ },
+ "o6_7": {
+  "f": "o6_7_s7.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur kadiocouafur.com. Le numéro est juste là.",
+  "end": 3.9,
+  "dur": 4.92
+ },
+ "o6_8": {
+  "f": "o6_8_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o7_0": {
+  "f": "o7_0_s7.wav",
+  "score": 0.9,
+  "hyp": "Et si ta prochaine coiffure était payée par tes amis.",
+  "end": 2.78,
+  "dur": 3.96
+ },
+ "o7_1": {
+  "f": "o7_1_s47.wav",
+  "score": 0.9,
+  "hyp": "Tu es membre du club cardio, tu parais une amie.",
+  "end": 3.38,
+  "dur": 3.6
+ },
+ "o7_2": {
+  "f": "o7_2_s7.wav",
+  "score": 1.0,
+  "hyp": "pour chaque tranche de 100 dollars qu'elle dépense, tu reçois 10 dollars.",
+  "end": 3.96,
+  "dur": 4.76
+ },
+ "o7_3": {
+  "f": "o7_3_s7.wav",
+  "score": 0.8,
+  "hyp": "Trois amis, ça monte vite.",
+  "end": 1.86,
+  "dur": 3.2
+ },
+ "o7_4": {
+  "f": "o7_4_s7.wav",
+  "score": 0.97,
+  "hyp": "Chaque visite te donne un billet pour le tirage du mois, 100 dollars en crédit salon.",
+  "end": 4.64,
+  "dur": 5.52
+ },
+ "o7_5": {
+  "f": "o7_5_s31.wav",
+  "score": 1.0,
+  "hyp": "Ta coiffure est payée et en plus des récompenses.",
+  "end": 3.64,
+  "dur": 4.8
+ },
+ "o7_6": {
+  "f": "o7_6_s7.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur kadiocouafur.com. Le numéro est juste là.",
+  "end": 3.9,
+  "dur": 4.92
+ },
+ "o7_7": {
+  "f": "o7_7_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o8_0": {
+  "f": "o8_0_s7.wav",
+  "score": 0.9,
+  "hyp": "Une bérique, c'est beau, sauf quand ça se voit.",
+  "end": 2.72,
+  "dur": 3.4
+ },
+ "o8_1": {
+  "f": "o8_1_s7.wav",
+  "score": 0.929,
+  "hyp": "Le secret, c'est la pose, la laisse bien collée et une ligne naturelle.",
+  "end": 5.04,
+  "dur": 6.24
+ },
+ "o8_2": {
+  "f": "o8_2_s7.wav",
+  "score": 0.864,
+  "hyp": "Chez Cadiou Coiffure, la pause de Pérouc, c'est à partir de 85 $ 99 par mois.",
+  "end": 6.36,
+  "dur": 7.2
+ },
+ "o8_3": {
+  "f": "o8_3_s7.wav",
+  "score": 1.0,
+  "hyp": "avec des nates en-dessous, $119.99.",
+  "end": 3.66,
+  "dur": 5.08
+ },
+ "o8_4": {
+  "f": "o8_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Résultat, personne ne voit la différence.",
+  "end": 2.5,
+  "dur": 4.68
+ },
+ "o8_5": {
+  "f": "o8_5_s7.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur kadiocouafur.com. Le numéro est juste là.",
+  "end": 3.9,
+  "dur": 4.92
+ },
+ "o8_6": {
+  "f": "o8_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o9_0": {
+  "f": "o9_0_s11.wav",
+  "score": 1.0,
+  "hyp": "T'as entre 12 et 17 ans. Écoute bien.",
+  "end": 3.1,
+  "dur": 3.6
+ },
+ "o9_1": {
+  "f": "o9_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Ta coupe chez Cadio Coiffure, 20 dollars.",
+  "end": 2.66,
+  "dur": 3.64
+ },
+ "o9_2": {
+  "f": "o9_2_s11.wav",
+  "score": 1.0,
+  "hyp": "les contours dix dollars",
+  "end": 1.74,
+  "dur": 2.52
+ },
+ "o9_3": {
+  "f": "o9_3_s7.wav",
+  "score": 0.857,
+  "hyp": "Nat ou Barrel avec contours, 60 dollars.",
+  "end": 3.34,
+  "dur": 4.52
+ },
+ "o9_4": {
+  "f": "o9_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Montre ça à tes parents, ils vont dire oui.",
+  "end": 2.66,
+  "dur": 3.4
+ },
+ "o9_5": {
+  "f": "o9_5_s23.wav",
+  "score": 0.833,
+  "hyp": "Réserve au 5 à 4, 9 à 9, 59, 70.",
+  "end": 5.44,
+  "dur": 6.08
+ },
+ "o9_6": {
+  "f": "o9_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
+ },
+ "o10_0": {
+  "f": "o10_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Je vais te montrer un endroit à Longueuil. Regarde.",
+  "end": 3.54,
+  "dur": 4.4
+ },
+ "o10_1": {
+  "f": "o10_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Ici, il y a des néons, des plantes et un canapé orange.",
+  "end": 4.14,
+  "dur": 4.6
+ },
+ "o10_2": {
+  "f": "o10_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Il y a le barbier, les tresses et l'entretien des loques.",
+  "end": 3.94,
+  "dur": 4.24
+ },
+ "o10_3": {
+  "f": "o10_3_s7.wav",
+  "score": 0.929,
+  "hyp": "Et surtout, il y a toi qui repart avec la coiffure que tu voulais.",
+  "end": 4.02,
+  "dur": 5.16
+ },
+ "o10_4": {
+  "f": "o10_4_s7.wav",
+  "score": 0.889,
+  "hyp": "C'est au 615 rue Antoinette-Robidou.",
+  "end": 2.96,
+  "dur": 4.04
+ },
+ "o10_5": {
+  "f": "o10_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Passe-nous voir ou réserve en ligne.",
+  "end": 2.62,
+  "dur": 3.0
+ },
+ "o10_6": {
+  "f": "o10_6_s7.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Cadio Coiffure à Longueuil.",
+  "end": 2.94,
+  "dur": 3.36
  }
 }

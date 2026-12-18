@@ -27,7 +27,7 @@
 "temp": 0.8
 },
 {
-"text": "Twists, knotless, tresses longues : à partir de cinquante-cinq dollars.",
+"text": "Twists, knotless ou tresses longues : dès cinquante-cinq dollars.",
 "out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_3_s7.wav",
 "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
 "seed": 7,
@@ -486,7 +486,7 @@
 "temp": 0.8
 },
 {
-"text": "T'es membre du Club Kadyo ? Tu parraines une amie.",
+"text": "Tu es membre du Club Kadyo ? Tu parraines une amie.",
 "out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_1_s7.wav",
 "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
 "seed": 7,
@@ -522,7 +522,7 @@
 "temp": 0.8
 },
 {
-"text": "Ta coiffure… et en plus, des récompenses.",
+"text": "Ta coiffure est payée, et en plus, des récompenses.",
 "out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_5_s7.wav",
 "ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
 "seed": 7,
