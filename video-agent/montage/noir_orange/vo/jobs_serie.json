@@ -1,0 +1,740 @@
+[
+{
+"text": "On va parler du vrai prix de tes tresses.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Pas le prix qu'on t'annonce. Le prix que tu paies vraiment.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Chez Kadyo Coiffure, les mèches sont incluses. Le prix est affiché. Et il n'y a pas de surprise à la fin.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Twists, knotless, tresses longues : à partir de cinquante-cinq dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et avec le Club Kadyo, tes knotless, c'est à partir de soixante-quinze dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Bref : le prix que tu vois, c'est le prix que tu paies.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o1_7_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Trois erreurs qui abîment tes lok. La troisième, tout le monde la fait.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Un : faire ton retwist trop serré. Ça tire sur la racine.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Deux : attendre trois mois avant ton entretien.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Trois : laver tes lok… et ne pas bien les sécher.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Résultat : des racines fragiles, et des lok qui s'affinent.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Chez Kadyo Coiffure, on fait le retwist, la détox et la réparation.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Avec le Club Kadyo, l'entretien de tes lok, c'est à partir de soixante-cinq dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Tes lok restent propres et fortes, toute l'année.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_7_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_8_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o2_9_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ton dégradé est parfait le jour même… et deux semaines après, plus rien.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "C'est normal : tes cheveux poussent d'environ un centimètre par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et sur un dégradé, un centimètre, ça se voit tout de suite.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Le secret ? Passer chez ton barbier régulièrement.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Coupe et barbe : soixante dollars à la visite.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Avec le Club Kadyo : à partir de dix-neuf dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ton dégradé reste propre, tout le mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_7_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o3_8_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Le Club Kadyo, en trente secondes. Chrono.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Un : un lavage offert chaque semaine, selon ton forfait.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Deux : zéro dollar de dépôt quand tu réserves.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Trois : moins quinze pour cent sur les produits.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Quatre : chaque dollar dépensé te donne un point.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et quatre cent cinquante points, c'est vingt dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et chaque mois, un tirage : cent dollars en crédit salon.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Trente secondes. Je t'avais dit.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_7_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Abonne-toi sur Kadyo Coiffure point com.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_8_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o4_9_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Tu cherches une coiffeuse… mais t'as peur de repartir déçue ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o5_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "On connaît ça : le rendez-vous en retard, le prix qui change, et le résultat qui ressemble pas à la photo.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o5_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Chez Kadyo Coiffure, tu vois nos vraies réalisations avant de réserver.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o5_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Le prix est affiché, et les mèches sont incluses.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o5_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et tout ça, c'est fait ici, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o5_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o5_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o5_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Les vacances finissent, et l'école recommence en janvier.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Tu veux vraiment passer ton dimanche soir à coiffer les enfants ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Chez Kadyo Coiffure, on s'en occupe.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Barbier enfant : à partir de onze dollars quatre-vingt-dix-neuf par mois. Twists enfant : trente-neuf dollars quatre-vingt-dix-neuf.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Knotless enfant : quarante-quatre dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et dès deux forfaits dans la même famille : moins dix pour cent.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Des enfants bien coiffés, toute l'année.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_7_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o6_8_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et si ta prochaine coiffure était payée par tes amies ?",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "T'es membre du Club Kadyo ? Tu parraines une amie.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Pour chaque tranche de cent dollars qu'elle dépense, tu reçois dix dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Trois amies… ça monte vite.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et chaque visite te donne un billet pour le tirage du mois : cent dollars en crédit salon.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ta coiffure… et en plus, des récompenses.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o7_7_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Une perruque, c'est beau… sauf quand ça se voit.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o8_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Le secret, c'est la pose : la lèsse bien collée, et une ligne naturelle.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o8_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Chez Kadyo Coiffure, la pose de perruque, c'est à partir de quatre-vingt-cinq dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o8_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Avec des nattes en dessous : cent dix-neuf dollars quatre-vingt-dix-neuf.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o8_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Résultat : personne ne voit la différence.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o8_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve sur Kadyo Coiffure point com. Le numéro est juste là.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o8_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o8_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "T'as entre douze et dix-sept ans ? Écoute bien.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ta coupe chez Kadyo Coiffure : vingt dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Les contours : dix dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nattes ou barrels avec contours : soixante dollars.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Montre ça à tes parents. Ils vont dire oui.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Réserve au cinq un quatre, neuf un neuf, cinquante-neuf soixante-dix.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o9_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Je vais te montrer un endroit, à Longueuil. Regarde.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o10_0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Ici, il y a des néons, des plantes, et un canapé orange.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o10_1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Il y a le barbier, les tresses, et l'entretien des lok.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o10_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Et surtout, il y a toi, qui repars avec la coiffure que tu voulais.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o10_3_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "C'est au six cent quinze, rue Antoinette-Robidoux.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o10_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Passe nous voir, ou réserve en ligne.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o10_5_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+},
+{
+"text": "Nous, c'est Kadyo Coiffure, à Longueuil.",
+"out": "/home/user/daleba/video-agent/montage/noir_orange/vo/o10_6_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.4,
+"temp": 0.8
+}
+]

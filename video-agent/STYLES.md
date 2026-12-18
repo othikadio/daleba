@@ -1,12 +1,19 @@
 # Studio montage — styles et méthode
 
-## ★★ STYLE PAR DÉFAUT DEPUIS LE 18 DÉC. 2026 : « éditorial / affiche »
+## ★★ LES DEUX STYLES PRÉFÉRÉS DE KADIO (depuis le 18 déc. 2026)
 
-Kadio : « C'est exactement comme ça que j'aime les vidéos. Quand je te demande de faire une vidéo,
-je veux que tu la fasses comme ça, avec des photos libres de droit également. »
-→ **Toute nouvelle vidéo se fait dans ce style**, sauf demande contraire. Fiche complète (analyse de la référence + règles) :
-`styles/editorial-reference.md`. Moteur : `montage/serie_network/edito.py` (bloc `premium/build.py ed_<id>`).
-Les sections ci-dessous restent valables pour ce qui ne la contredit pas (voix, couverture, message « vendre le résultat »).
+Kadio : « Ça va être mes deux styles que j'aime adopter. » → **toute nouvelle vidéo se fait dans l'un de ces deux styles**, sauf demande contraire.
+
+1. **« Éditorial / affiche »** — « C'est exactement comme ça que j'aime les vidéos. » Papier clair, bordeaux, accent rouge,
+   découpes N&B, mots révélés au fil de la voix, photos libres de droit en complément.
+   Fiche : `styles/editorial-reference.md` · moteur : `montage/serie_network/edito.py` (`premium/build.py ed_<id>` / `sa_<id>`).
+   Exemples : série Network `ed_*`, série salon `sa_s1..s10`.
+2. **« Noir & orange » (discours parlé)** — « J'adore. » Fond noir, accent orange, gros titres qui s'écrivent, mots barrés,
+   sous-titres karaoké, cartes photo couleur, minuteur, pastilles cochées, carte de fin orange ; ton parlé, tutoiement, humour léger.
+   Fiche : `styles/noir-orange.md` · moteur : `montage/noir_orange/noir.py` + `serie.py` (`premium/build.py no_<id>`).
+   Exemples : `no_n` (« Je vais pas te faire un long discours »), série `no_o1..o10`.
+
+Les sections ci-dessous restent valables pour ce qui ne les contredit pas (voix, couverture, message « vendre le résultat »).
 
 ## ★ MÉTHODE VALIDÉE PAR KADIO (priorité absolue, nov. 2026)
 
