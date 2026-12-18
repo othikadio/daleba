@@ -55,3 +55,9 @@
 - Sources : `montage/serie_salon/` (scripts.json, img/, vo/, mots.json, verif.py, couv.py → couv/). Rendu : `premium/rendre.sh sa_<id> ../serie_salon/couv/<id>.jpg`.
 - Prix tirés de `montage/menu-kadio/videos.json`. Voix : base SIWIS (CC BY 4.0). Prononciation : écrire « lok » pour locs.
 - Attend l'accord d'Othi avant toute publication.
+
+## Série noir & orange o1–o10 (18 déc. 2026) — terminée, non publiée
+- `exports/kadio-no_o{1..10}-publication.mp4` (27–43 s, −14.2 à −14.5 LUFS), couvertures `montage/noir_orange/couv_serie.py`.
+- Moteur : `montage/noir_orange/serie.py` + `serie_spec.py` ; build `premium/build.py no_oX`.
+- Calendrier : `publication/calendrier-quotidien.json` (1/jour à 15 h, du 19 déc. au 8 janv., alterné noir & orange / éditorial).
+- Programmation Postiz en attente de la clé (Network secrets, api.postiz.com, en-tête Authorization).
