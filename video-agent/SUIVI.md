@@ -48,3 +48,10 @@
   lancement `exports/kadio-lancement_ed-publication.mp4` + série `exports/kadio-ed_{c1..c5,p1..p5}-publication.mp4`
   (couvertures `montage/serie_network/couv_ed/`, légendes `montage/serie_network/legendes.json`). Rien de publié.
 - En cours : 10 vidéos salon Kadio Coiffure dans le même style (services + abonnements Club Kadio) — `montage/serie_salon/`.
+
+### Série salon Kadio Coiffure (18 déc. 2026) — terminée, non publiée
+- 10 vidéos style éditorial : `exports/kadio-sa_s1..s10-publication.mp4` (28 à 46 s, −14,2 à −14,6 LUFS).
+- Sujets : Club Kadio, barbier, locs, nattes et design, twists et knotless, famille, privilèges, parrainage et tirage, mise en plis et perruques, prix étudiants / tissages / crochet.
+- Sources : `montage/serie_salon/` (scripts.json, img/, vo/, mots.json, verif.py, couv.py → couv/). Rendu : `premium/rendre.sh sa_<id> ../serie_salon/couv/<id>.jpg`.
+- Prix tirés de `montage/menu-kadio/videos.json`. Voix : base SIWIS (CC BY 4.0). Prononciation : écrire « lok » pour locs.
+- Attend l'accord d'Othi avant toute publication.
