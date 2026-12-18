@@ -14,11 +14,11 @@
   "dur": 6.72
  },
  "s1_2": {
-  "f": "s1_2_s7.wav",
+  "f": "s1_2_s23.wav",
   "score": 0.8,
-  "hyp": "Tu choisis ton forfait, barbier, trace, twists, locks ou berruque.",
-  "end": 5.32,
-  "dur": 6.12
+  "hyp": "Tu choisis ton forfait, barbier, tresse, twist, loque ou perruque.",
+  "end": 5.04,
+  "dur": 5.4
  },
  "s1_3": {
   "f": "s1_3_s7.wav",
@@ -35,11 +35,11 @@
   "dur": 6.84
  },
  "s1_5": {
-  "f": "s1_5_s7.wav",
+  "f": "s1_5_s23.wav",
   "score": 0.8,
-  "hyp": "Ta coiffure, régulée pour le mois. Abonne-toi sur caduccoiffure.com.",
-  "end": 4.88,
-  "dur": 5.12
+  "hyp": "Ta coiffure. Réglez pour le mois. Abonne-toi sur caducoiffure.com",
+  "end": 5.4,
+  "dur": 5.64
  },
  "s2_0": {
   "f": "s2_0_s7.wav",
@@ -84,11 +84,11 @@
   "dur": 4.2
  },
  "s3_0": {
-  "f": "s3_0_s7.wav",
-  "score": 0.759,
-  "hyp": "Deloc, c'est des années de patience. Elle mérite des mains qui les connaissent.",
-  "end": 4.58,
-  "dur": 5.36
+  "f": "s3_0_s11.wav",
+  "score": 0.933,
+  "hyp": "Des loques, c'est des années de patience. Elles méritent des mains qui les connaissent.",
+  "end": 4.62,
+  "dur": 5.24
  },
  "s3_1": {
   "f": "s3_1_s7.wav",
@@ -105,11 +105,11 @@
   "dur": 5.48
  },
  "s3_3": {
-  "f": "s3_3_s7.wav",
-  "score": 0.9,
+  "f": "s3_3_s11.wav",
+  "score": 1.0,
   "hyp": "Le lavage des loques, 30 dollars. La detox, 75.",
-  "end": 5.82,
-  "dur": 7.48
+  "end": 4.4,
+  "dur": 5.8
  },
  "s3_4": {
   "f": "s3_4_s7.wav",
@@ -119,15 +119,15 @@
   "dur": 7.0
  },
  "s3_5": {
-  "f": "s3_5_s7.wav",
-  "score": 0.812,
-  "hyp": "Microlux et Systerlox à partir de $70-$14.99 par mois.",
-  "end": 5.46,
-  "dur": 6.4
+  "f": "s3_5_s11.wav",
+  "score": 0.867,
+  "hyp": "MicroLock et CysterLock, à partir de $ 74,99 par mois.",
+  "end": 5.34,
+  "dur": 5.76
  },
  "s3_6": {
   "f": "s3_6_s7.wav",
-  "score": 0.9,
+  "score": 1.0,
   "hyp": "des loques propres, fortes et bien dessinées toute l'année.",
   "end": 4.16,
   "dur": 5.88
@@ -154,11 +154,11 @@
   "dur": 6.04
  },
  "s4_3": {
-  "f": "s4_3_s7.wav",
-  "score": 0.462,
-  "hyp": "Les mèches sont accuses. En faux, les mèches sont...",
-  "end": 4.74,
-  "dur": 4.76
+  "f": "s4_3_s23.wav",
+  "score": 1.0,
+  "hyp": "Les mèches sont incluses.",
+  "end": 1.74,
+  "dur": 3.28
  },
  "s4_4": {
   "f": "s4_4_s7.wav",
@@ -196,25 +196,25 @@
   "dur": 5.48
  },
  "s5_3": {
-  "f": "s5_3_s7.wav",
-  "score": 0.839,
-  "hyp": "avec le CloudCadio, Knotless et Press Signature, à partir de 75 $ par mois.",
-  "end": 7.38,
-  "dur": 8.16
+  "f": "s5_3_s23.wav",
+  "score": 0.938,
+  "hyp": "avec le Club Cadio, Knotless et Très Signature, à partir de 75 $ par mois.",
+  "end": 6.26,
+  "dur": 7.08
  },
  "s5_4": {
-  "f": "s5_4_s7.wav",
-  "score": 0.667,
-  "hyp": "twist est très courte à partir de 55 dollars par mois.",
-  "end": 4.5,
-  "dur": 5.48
+  "f": "s5_4_s47.wav",
+  "score": 1.0,
+  "hyp": "Les twists et les tresses courtes à partir de 55 dollars par mois.",
+  "end": 4.44,
+  "dur": 5.52
  },
  "s5_5": {
-  "f": "s5_5_s7.wav",
+  "f": "s5_5_s11.wav",
   "score": 0.778,
-  "hyp": "Des cheveux protégés, et toi, prêtes pour la semaine.",
-  "end": 3.32,
-  "dur": 4.92
+  "hyp": "Des cheveux protégés et toi, prêtes pour la semaine.",
+  "end": 3.24,
+  "dur": 4.72
  },
  "s6_0": {
   "f": "s6_0_s7.wav",
@@ -238,18 +238,18 @@
   "dur": 8.92
  },
  "s6_3": {
-  "f": "s6_3_s7.wav",
-  "score": 0.909,
-  "hyp": "Il y a aussi des duos, loques et barbiers à partir de $78,99 par mois.",
-  "end": 7.86,
-  "dur": 8.64
+  "f": "s6_3_s11.wav",
+  "score": 0.955,
+  "hyp": "Il y a aussi des duos, locks et barbiers, à partir de $78,99 par mois.",
+  "end": 7.1,
+  "dur": 7.68
  },
  "s6_4": {
-  "f": "s6_4_s7.wav",
-  "score": 0.696,
-  "hyp": "aider de forfait dans la même famille moins dix pour cent.",
-  "end": 4.06,
-  "dur": 4.36
+  "f": "s6_4_s23.wav",
+  "score": 1.0,
+  "hyp": "et dès 2 forfaits dans la même famille, moins 10%.",
+  "end": 3.38,
+  "dur": 3.92
  },
  "s6_5": {
   "f": "s6_5_s7.wav",
@@ -266,25 +266,25 @@
   "dur": 3.76
  },
  "s7_1": {
-  "f": "s7_1_s7.wav",
-  "score": 0.706,
-  "hyp": "à l'avage offert chaque semaine, selon ton forfait.",
-  "end": 3.56,
-  "dur": 4.32
+  "f": "s7_1_s11.wav",
+  "score": 1.0,
+  "hyp": "Un lavage offert chaque semaine, selon ton forfait.",
+  "end": 3.52,
+  "dur": 4.0
  },
  "s7_2": {
-  "f": "s7_2_s7.wav",
-  "score": 0.8,
-  "hyp": "à 0$ de dépôt quand tu réserves.",
-  "end": 3.76,
-  "dur": 5.76
+  "f": "s7_2_s23.wav",
+  "score": 0.857,
+  "hyp": "0 dollars de dépôt quand tu réserves.",
+  "end": 3.3,
+  "dur": 4.68
  },
  "s7_3": {
-  "f": "s7_3_s7.wav",
-  "score": 0.333,
-  "hyp": "et moins qu'un cent sur les produits à la avance car faim d'écrible d'écrible à pro patrie d'écrible à la et du cent cinq",
-  "end": 11.66,
-  "dur": 12.8
+  "f": "s7_3_s11.wav",
+  "score": 1.0,
+  "hyp": "et moins 15 % sur les produits.",
+  "end": 2.02,
+  "dur": 3.8
  },
  "s7_4": {
   "f": "s7_4_s7.wav",
@@ -357,11 +357,11 @@
   "dur": 6.28
  },
  "s9_3": {
-  "f": "s9_3_s7.wav",
-  "score": 0.889,
-  "hyp": "et la pause de Béruc à partir de $85,99 par mois.",
-  "end": 5.74,
-  "dur": 6.52
+  "f": "s9_3_s11.wav",
+  "score": 0.833,
+  "hyp": "et la pause de Perruc à partir de 85 $ 99 par mois.",
+  "end": 5.26,
+  "dur": 6.16
  },
  "s9_4": {
   "f": "s9_4_s7.wav",
@@ -371,11 +371,11 @@
   "dur": 4.96
  },
  "s9_5": {
-  "f": "s9_5_s7.wav",
-  "score": 0.75,
-  "hyp": "un nouveau style, quand tu veux, de serve un nouveau.",
-  "end": 3.78,
-  "dur": 4.04
+  "f": "s9_5_s11.wav",
+  "score": 1.0,
+  "hyp": "un nouveau style, quand tu veux.",
+  "end": 1.96,
+  "dur": 3.56
  },
  "s10_0": {
   "f": "s10_0_s7.wav",
@@ -393,17 +393,17 @@
  },
  "s10_2": {
   "f": "s10_2_s7.wav",
-  "score": 0.714,
+  "score": 0.857,
   "hyp": "Nat ou Barrel avec contours 60 dollars",
   "end": 3.9,
   "dur": 5.24
  },
  "s10_3": {
-  "f": "s10_3_s7.wav",
-  "score": 0.818,
-  "hyp": "Pour l'étissage, c'est à partir de 120 dollars.",
-  "end": 3.26,
-  "dur": 4.48
+  "f": "s10_3_s11.wav",
+  "score": 1.0,
+  "hyp": "Pour les tissages, c'est à partir de 120 dollars.",
+  "end": 2.96,
+  "dur": 4.0
  },
  "s10_4": {
   "f": "s10_4_s7.wav",

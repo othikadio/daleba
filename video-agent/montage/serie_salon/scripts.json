@@ -1,72 +1,292 @@
 {
- "s1": {"titre": "Le Club Kadio", "lignes": [
-  ["Et si ta coiffure avait un prix fixe… chaque mois ?", "club_hook"],
-  ["C'est le Club Kadyo : un abonnement mensuel au salon Kadyo Coiffure, à Longueuil.", "salon_card"],
-  ["Tu choisis ton forfait : barbier, tresses, twists, locs, ou perruque.", "forfaits"],
-  ["Les forfaits commencent à onze dollars quatre-vingt-dix-neuf par mois, taxes incluses.", "num_1199"],
-  ["Plus besoin de chercher une place à la dernière minute. Tes cheveux restent impeccables, tout le mois.", "calendrier"],
-  ["Ta coiffure, réglée pour le mois. Abonne-toi sur Kadyo Coiffure point com.", "coeur_s"]]},
- "s2": {"titre": "Barbier : coupe et barbe", "lignes": [
-  ["Une coupe nette, une barbe bien taillée… et tu repars confiant.", "barbe_hook"],
-  ["Au barbier Kadyo, la coupe et la barbe, c'est soixante dollars à la visite.", "num_60"],
-  ["Avec le Club Kadyo, c'est à partir de dix-neuf dollars quatre-vingt-dix-neuf par mois.", "num_1999"],
-  ["La coupe simple : dix-huit dollars quatre-vingt-dix-neuf par mois. L'entretien de barbe : vingt-trois dollars quatre-vingt-dix-huit.", "barbe_liste"],
-  ["Des contours propres toute l'année, sans y penser.", "contours"],
-  ["Réserve ta place chez Kadyo Coiffure, à Longueuil.", "salon_neon"]]},
- "s3": {"titre": "L'entretien des locs", "lignes": [
-  ["Tes locs, c'est des années de patience. Elles méritent des mains qui les connaissent.", "locs_hook"],
-  ["Chez Kadyo Coiffure, on fait le retwist, l'interlock, la réparation et la détox.", "locs_soins"],
-  ["Le retwist au gel sur toute la tête : cent cinquante dollars à la visite.", "num_150"],
-  ["Le lavage des locs : trente dollars. La détox : soixante-quinze.", "locs_lavage"],
-  ["Ou l'entretien de tes locs avec le Club Kadyo, à partir de soixante-cinq dollars par mois.", "num_65"],
-  ["Microlocs et sisterlocks : à partir de soixante-quatorze dollars quatre-vingt-dix-neuf par mois.", "microlocs"],
-  ["Des locs propres, fortes et bien dessinées, toute l'année.", "locs_fin"]]},
- "s4": {"titre": "Nattes et design", "lignes": [
-  ["Des nattes tracées à la main, avec un design qui te ressemble.", "nattes_hook"],
-  ["Design simple ou super design : c'est toi qui choisis le style.", "nattes_choix"],
-  ["Le design simple commence à trente dollars, et le super design à quarante dollars.", "num_30"],
-  ["Les mèches sont incluses.", "meches"],
-  ["Avec le Club Kadyo, nattes et barrel twists à partir de soixante-quatorze dollars quatre-vingt-dix-neuf par mois.", "barrel"],
-  ["Un nouveau look, à chaque rendez-vous.", "nattes_fin"]]},
- "s5": {"titre": "Twists et knotless", "lignes": [
-  ["Knotless, twists, tresses longues… des coiffures protectrices qui durent.", "twists_hook"],
-  ["Chez Kadyo Coiffure, les mèches sont incluses dans le prix.", "meches"],
-  ["En demi-tête ou en tête complète, à partir de cinquante-cinq dollars.", "num_55"],
-  ["Avec le Club Kadyo : knotless et tresses signature, à partir de soixante-quinze dollars par mois.", "knotless"],
-  ["Twists et tresses courtes : à partir de cinquante-cinq dollars par mois.", "twists_courts"],
-  ["Tes cheveux protégés, et toi, prête pour la semaine.", "twists_fin"]]},
- "s6": {"titre": "Toute la famille", "lignes": [
-  ["Toute la famille chez Kadyo Coiffure ? On a pensé à vous.", "famille_hook"],
-  ["Pour les enfants, le barbier commence à onze dollars quatre-vingt-dix-neuf par mois.", "enfant_barbier"],
-  ["Twists enfant : à partir de trente-neuf dollars quatre-vingt-dix-neuf. Tresses rapides : quarante-neuf dollars quatre-vingt-dix-neuf.", "enfant_tresses"],
-  ["Il y a aussi des duos : locs et barbier, à partir de soixante-dix-huit dollars quatre-vingt-dix-neuf par mois.", "duos"],
-  ["Et dès deux forfaits dans la même famille : moins dix pour cent.", "num_10"],
-  ["Tout le monde bien coiffé, au même endroit.", "famille_fin"]]},
- "s7": {"titre": "Les privilèges des membres", "lignes": [
-  ["Être membre du Club Kadyo, ça rapporte.", "priv_hook"],
-  ["Un lavage offert chaque semaine, selon ton forfait.", "lavage"],
-  ["Zéro dollar de dépôt quand tu réserves.", "num_0"],
-  ["Et moins quinze pour cent sur les produits.", "num_15"],
-  ["Chaque dollar dépensé te donne un point. Quatre cent cinquante points, c'est vingt dollars.", "points"],
-  ["Plus tu viens, plus tu gagnes.", "priv_fin"]]},
- "s8": {"titre": "Parrainage et tirage", "lignes": [
-  ["Membre du Club Kadyo ? Tu as une amie qui cherche une bonne coiffeuse ?", "parrain_hook"],
-  ["Quand tu la parraines, tu reçois dix dollars pour chaque tranche de cent dollars qu'elle dépense.", "parrain"],
-  ["Et chaque mois, il y a un tirage : cent dollars en crédit salon à gagner.", "tirage"],
-  ["Une visite, un billet.", "billet"],
-  ["Ta coiffure… et en plus, des récompenses.", "parrain_fin"]]},
- "s9": {"titre": "Mise en plis et perruques", "lignes": [
-  ["Envie de changer de style, sans abîmer tes cheveux ?", "plis_hook"],
-  ["Mise en plis, brushing, boucles : avec le Club Kadyo, à partir de quarante-neuf dollars quatre-vingt-dix-neuf par mois.", "plis"],
-  ["Le pixie cut au fer : à partir de trente-neuf dollars quatre-vingt-dix-neuf par mois.", "pixie"],
-  ["Et la pose de perruque, à partir de quatre-vingt-cinq dollars quatre-vingt-dix-neuf par mois.", "perruque"],
-  ["La pose avec des nattes en dessous : cent dix-neuf dollars quatre-vingt-dix-neuf.", "perruque_nattes"],
-  ["Un nouveau style, quand tu veux.", "plis_fin"]]},
- "s10": {"titre": "Prix étudiants, tissages et crochet", "lignes": [
-  ["Tu as entre douze et dix-sept ans ? Chez Kadyo Coiffure, il y a des prix étudiants.", "etud_hook"],
-  ["La coupe : vingt dollars. Les contours : dix dollars.", "etud_coupe"],
-  ["Nattes ou barrels avec contours : soixante dollars.", "etud_nattes"],
-  ["Pour les tissages, c'est à partir de cent vingt dollars.", "tissages"],
-  ["Et la pose au crochet, à partir de cent trente dollars.", "crochet"],
-  ["Réserve au cinq un quatre, neuf un neuf, cinquante-neuf soixante-dix.", "telephone"]]}
+ "s1": {
+  "titre": "Le Club Kadio",
+  "lignes": [
+   [
+    "Et si ta coiffure avait un prix fixe… chaque mois ?",
+    "club_hook"
+   ],
+   [
+    "C'est le Club Kadyo : un abonnement mensuel au salon Kadyo Coiffure, à Longueuil.",
+    "salon_card"
+   ],
+   [
+    "Tu choisis ton forfait : barbier, tresses, twists, locs, ou perruque.",
+    "forfaits"
+   ],
+   [
+    "Les forfaits commencent à onze dollars quatre-vingt-dix-neuf par mois, taxes incluses.",
+    "num_1199"
+   ],
+   [
+    "Plus besoin de chercher une place à la dernière minute. Tes cheveux restent impeccables, tout le mois.",
+    "calendrier"
+   ],
+   [
+    "Ta coiffure, réglée pour le mois. Abonne-toi sur Kadyo Coiffure point com.",
+    "coeur_s"
+   ]
+  ]
+ },
+ "s2": {
+  "titre": "Barbier : coupe et barbe",
+  "lignes": [
+   [
+    "Une coupe nette, une barbe bien taillée… et tu repars confiant.",
+    "barbe_hook"
+   ],
+   [
+    "Au barbier Kadyo, la coupe et la barbe, c'est soixante dollars à la visite.",
+    "num_60"
+   ],
+   [
+    "Avec le Club Kadyo, c'est à partir de dix-neuf dollars quatre-vingt-dix-neuf par mois.",
+    "num_1999"
+   ],
+   [
+    "La coupe simple : dix-huit dollars quatre-vingt-dix-neuf par mois. L'entretien de barbe : vingt-trois dollars quatre-vingt-dix-huit.",
+    "barbe_liste"
+   ],
+   [
+    "Des contours propres toute l'année, sans y penser.",
+    "contours"
+   ],
+   [
+    "Réserve ta place chez Kadyo Coiffure, à Longueuil.",
+    "salon_neon"
+   ]
+  ]
+ },
+ "s3": {
+  "titre": "L'entretien des locs",
+  "lignes": [
+   [
+    "Tes locs, c'est des années de patience. Elles méritent des mains qui les connaissent.",
+    "locs_hook"
+   ],
+   [
+    "Chez Kadyo Coiffure, on fait le retwist, l'interlock, la réparation et la détox.",
+    "locs_soins"
+   ],
+   [
+    "Le retwist au gel sur toute la tête : cent cinquante dollars à la visite.",
+    "num_150"
+   ],
+   [
+    "Le lavage des locs : trente dollars. La détox : soixante-quinze.",
+    "locs_lavage"
+   ],
+   [
+    "Ou l'entretien de tes locs avec le Club Kadyo, à partir de soixante-cinq dollars par mois.",
+    "num_65"
+   ],
+   [
+    "Microlocs et sisterlocks : à partir de soixante-quatorze dollars quatre-vingt-dix-neuf par mois.",
+    "microlocs"
+   ],
+   [
+    "Des locs propres, fortes et bien dessinées, toute l'année.",
+    "locs_fin"
+   ]
+  ]
+ },
+ "s4": {
+  "titre": "Nattes et design",
+  "lignes": [
+   [
+    "Des nattes tracées à la main, avec un design qui te ressemble.",
+    "nattes_hook"
+   ],
+   [
+    "Design simple ou super design : c'est toi qui choisis le style.",
+    "nattes_choix"
+   ],
+   [
+    "Le design simple commence à trente dollars, et le super design à quarante dollars.",
+    "num_30"
+   ],
+   [
+    "Les mèches sont incluses.",
+    "meches"
+   ],
+   [
+    "Avec le Club Kadyo, nattes et barrel twists à partir de soixante-quatorze dollars quatre-vingt-dix-neuf par mois.",
+    "barrel"
+   ],
+   [
+    "Un nouveau look, à chaque rendez-vous.",
+    "nattes_fin"
+   ]
+  ]
+ },
+ "s5": {
+  "titre": "Twists et knotless",
+  "lignes": [
+   [
+    "Knotless, twists, tresses longues… des coiffures protectrices qui durent.",
+    "twists_hook"
+   ],
+   [
+    "Chez Kadyo Coiffure, les mèches sont incluses dans le prix.",
+    "meches"
+   ],
+   [
+    "En demi-tête ou en tête complète, à partir de cinquante-cinq dollars.",
+    "num_55"
+   ],
+   [
+    "Avec le Club Kadyo : knotless et tresses signature, à partir de soixante-quinze dollars par mois.",
+    "knotless"
+   ],
+   [
+    "Les twists et les tresses courtes : à partir de cinquante-cinq dollars par mois.",
+    "twists_courts"
+   ],
+   [
+    "Tes cheveux protégés, et toi, prête pour la semaine.",
+    "twists_fin"
+   ]
+  ]
+ },
+ "s6": {
+  "titre": "Toute la famille",
+  "lignes": [
+   [
+    "Toute la famille chez Kadyo Coiffure ? On a pensé à vous.",
+    "famille_hook"
+   ],
+   [
+    "Pour les enfants, le barbier commence à onze dollars quatre-vingt-dix-neuf par mois.",
+    "enfant_barbier"
+   ],
+   [
+    "Twists enfant : à partir de trente-neuf dollars quatre-vingt-dix-neuf. Tresses rapides : quarante-neuf dollars quatre-vingt-dix-neuf.",
+    "enfant_tresses"
+   ],
+   [
+    "Il y a aussi des duos : locs et barbier, à partir de soixante-dix-huit dollars quatre-vingt-dix-neuf par mois.",
+    "duos"
+   ],
+   [
+    "Et dès deux forfaits dans la même famille : moins dix pour cent.",
+    "num_10"
+   ],
+   [
+    "Tout le monde bien coiffé, au même endroit.",
+    "famille_fin"
+   ]
+  ]
+ },
+ "s7": {
+  "titre": "Les privilèges des membres",
+  "lignes": [
+   [
+    "Être membre du Club Kadyo, ça rapporte.",
+    "priv_hook"
+   ],
+   [
+    "Un lavage offert chaque semaine, selon ton forfait.",
+    "lavage"
+   ],
+   [
+    "Zéro dollar de dépôt quand tu réserves.",
+    "num_0"
+   ],
+   [
+    "Et moins quinze pour cent sur les produits.",
+    "num_15"
+   ],
+   [
+    "Chaque dollar dépensé te donne un point. Quatre cent cinquante points, c'est vingt dollars.",
+    "points"
+   ],
+   [
+    "Plus tu viens, plus tu gagnes.",
+    "priv_fin"
+   ]
+  ]
+ },
+ "s8": {
+  "titre": "Parrainage et tirage",
+  "lignes": [
+   [
+    "Membre du Club Kadyo ? Tu as une amie qui cherche une bonne coiffeuse ?",
+    "parrain_hook"
+   ],
+   [
+    "Quand tu la parraines, tu reçois dix dollars pour chaque tranche de cent dollars qu'elle dépense.",
+    "parrain"
+   ],
+   [
+    "Et chaque mois, il y a un tirage : cent dollars en crédit salon à gagner.",
+    "tirage"
+   ],
+   [
+    "Une visite, un billet.",
+    "billet"
+   ],
+   [
+    "Ta coiffure… et en plus, des récompenses.",
+    "parrain_fin"
+   ]
+  ]
+ },
+ "s9": {
+  "titre": "Mise en plis et perruques",
+  "lignes": [
+   [
+    "Envie de changer de style, sans abîmer tes cheveux ?",
+    "plis_hook"
+   ],
+   [
+    "Mise en plis, brushing, boucles : avec le Club Kadyo, à partir de quarante-neuf dollars quatre-vingt-dix-neuf par mois.",
+    "plis"
+   ],
+   [
+    "Le pixie cut au fer : à partir de trente-neuf dollars quatre-vingt-dix-neuf par mois.",
+    "pixie"
+   ],
+   [
+    "Et la pose de perruque, à partir de quatre-vingt-cinq dollars quatre-vingt-dix-neuf par mois.",
+    "perruque"
+   ],
+   [
+    "La pose avec des nattes en dessous : cent dix-neuf dollars quatre-vingt-dix-neuf.",
+    "perruque_nattes"
+   ],
+   [
+    "Un nouveau style, quand tu veux.",
+    "plis_fin"
+   ]
+  ]
+ },
+ "s10": {
+  "titre": "Prix étudiants, tissages et crochet",
+  "lignes": [
+   [
+    "Tu as entre douze et dix-sept ans ? Chez Kadyo Coiffure, il y a des prix étudiants.",
+    "etud_hook"
+   ],
+   [
+    "La coupe : vingt dollars. Les contours : dix dollars.",
+    "etud_coupe"
+   ],
+   [
+    "Nattes ou barrels avec contours : soixante dollars.",
+    "etud_nattes"
+   ],
+   [
+    "Pour les tissages, c'est à partir de cent vingt dollars.",
+    "tissages"
+   ],
+   [
+    "Et la pose au crochet, à partir de cent trente dollars.",
+    "crochet"
+   ],
+   [
+    "Réserve au cinq un quatre, neuf un neuf, cinquante-neuf soixante-dix.",
+    "telephone"
+   ]
+  ]
+ }
 }
