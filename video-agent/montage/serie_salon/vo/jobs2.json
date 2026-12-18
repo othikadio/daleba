@@ -1,0 +1,362 @@
+[
+{
+"text": "Tu choisis ton forfait : barbier, tresses, twists, lok, ou perruque.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s1_2_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Tu choisis ton forfait : barbier, tresses, twists, lok, ou perruque.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s1_2_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Ta coiffure, réglée pour le mois. Abonne-toi sur Kadyo Coiffure point com.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s1_5_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Ta coiffure, réglée pour le mois. Abonne-toi sur Kadyo Coiffure point com.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s1_5_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Tes lok, c'est des années de patience. Elles méritent des mains qui les connaissent.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_0_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Tes lok, c'est des années de patience. Elles méritent des mains qui les connaissent.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_0_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Le lavage des lok : trente dollars. La détox : soixante-quinze.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Le lavage des lok : trente dollars. La détox : soixante-quinze.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Ou l'entretien de tes lok avec le Club Kadyo, à partir de soixante-cinq dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_4_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Ou l'entretien de tes lok avec le Club Kadyo, à partir de soixante-cinq dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_4_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Micro-lok et sister-lok : à partir de soixante-quatorze dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_5_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Micro-lok et sister-lok : à partir de soixante-quatorze dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_5_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Des lok propres, fortes et bien dessinées, toute l'année.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_6_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Des lok propres, fortes et bien dessinées, toute l'année.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s3_6_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Les mèches sont incluses.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s4_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Les mèches sont incluses.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s4_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Avec le Club Kadyo : knotless et tresses signature, à partir de soixante-quinze dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s5_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Avec le Club Kadyo : knotless et tresses signature, à partir de soixante-quinze dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s5_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Twists et tresses courtes : à partir de cinquante-cinq dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s5_4_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Twists et tresses courtes : à partir de cinquante-cinq dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s5_4_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Tes cheveux protégés, et toi, prête pour la semaine.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s5_5_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Tes cheveux protégés, et toi, prête pour la semaine.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s5_5_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Il y a aussi des duos : lok et barbier, à partir de soixante-dix-huit dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s6_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Il y a aussi des duos : lok et barbier, à partir de soixante-dix-huit dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s6_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Et dès deux forfaits dans la même famille : moins dix pour cent.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s6_4_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Et dès deux forfaits dans la même famille : moins dix pour cent.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s6_4_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Un lavage offert chaque semaine, selon ton forfait.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s7_1_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Un lavage offert chaque semaine, selon ton forfait.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s7_1_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Zéro dollar de dépôt quand tu réserves.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s7_2_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Zéro dollar de dépôt quand tu réserves.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s7_2_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Et moins quinze pour cent sur les produits.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s7_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Et moins quinze pour cent sur les produits.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s7_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Et la pose de perruque, à partir de quatre-vingt-cinq dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s9_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Et la pose de perruque, à partir de quatre-vingt-cinq dollars quatre-vingt-dix-neuf par mois.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s9_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Un nouveau style, quand tu veux.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s9_5_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Un nouveau style, quand tu veux.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s9_5_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Nattes ou barrels avec contours : soixante dollars.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s10_2_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Nattes ou barrels avec contours : soixante dollars.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s10_2_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Pour les tissages, c'est à partir de cent vingt dollars.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s10_3_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+},
+{
+"text": "Pour les tissages, c'est à partir de cent vingt dollars.",
+"out": "/home/user/daleba/video-agent/montage/serie_salon/vo/s10_3_s23.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 23,
+"ex": 0.5,
+"cfg": 0.35,
+"temp": 0.8
+}
+]

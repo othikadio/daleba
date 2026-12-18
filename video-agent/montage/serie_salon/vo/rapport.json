@@ -40,5 +40,383 @@
   "hyp": "Ta coiffure, régulée pour le mois. Abonne-toi sur caduccoiffure.com.",
   "end": 4.88,
   "dur": 5.12
+ },
+ "s2_0": {
+  "f": "s2_0_s7.wav",
+  "score": 1.0,
+  "hyp": "une coupe nette, une barbe bien taillée et tu repars confiant.",
+  "end": 4.24,
+  "dur": 5.0
+ },
+ "s2_1": {
+  "f": "s2_1_s7.wav",
+  "score": 0.933,
+  "hyp": "Au barbier cardio, la coupe et la barbe, c'est 60 dollars à la visite.",
+  "end": 4.68,
+  "dur": 5.48
+ },
+ "s2_2": {
+  "f": "s2_2_s7.wav",
+  "score": 0.944,
+  "hyp": "Avec le Cloud Cadio, c'est à partir de 19 dollars 99 par mois.",
+  "end": 6.82,
+  "dur": 7.28
+ },
+ "s2_3": {
+  "f": "s2_3_s7.wav",
+  "score": 0.958,
+  "hyp": "La coupe simple, 18$, 99$ par mois. L'entretien de barbe, 23$, 98$.",
+  "end": 8.16,
+  "dur": 8.64
+ },
+ "s2_4": {
+  "f": "s2_4_s7.wav",
+  "score": 1.0,
+  "hyp": "des contours propres toute l'année, sans y penser.",
+  "end": 3.44,
+  "dur": 4.44
+ },
+ "s2_5": {
+  "f": "s2_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Réserve ta place chez Cadio Coiffure à Longueuil.",
+  "end": 3.32,
+  "dur": 4.2
+ },
+ "s3_0": {
+  "f": "s3_0_s7.wav",
+  "score": 0.759,
+  "hyp": "Deloc, c'est des années de patience. Elle mérite des mains qui les connaissent.",
+  "end": 4.58,
+  "dur": 5.36
+ },
+ "s3_1": {
+  "f": "s3_1_s7.wav",
+  "score": 0.929,
+  "hyp": "Chez Kadiou Coiffure, on fait le retwist, l'interlock, la réparation et la détox.",
+  "end": 6.32,
+  "dur": 6.56
+ },
+ "s3_2": {
+  "f": "s3_2_s7.wav",
+  "score": 0.929,
+  "hyp": "Le retwyste au gel sur toute la tête, 150 dollars à la visite.",
+  "end": 4.4,
+  "dur": 5.48
+ },
+ "s3_3": {
+  "f": "s3_3_s7.wav",
+  "score": 0.9,
+  "hyp": "Le lavage des loques, 30 dollars. La detox, 75.",
+  "end": 5.82,
+  "dur": 7.48
+ },
+ "s3_4": {
+  "f": "s3_4_s7.wav",
+  "score": 0.914,
+  "hyp": "ou l'entretien de Deloc avec le Club Cadio à partir de 65 $ par mois.",
+  "end": 6.0,
+  "dur": 7.0
+ },
+ "s3_5": {
+  "f": "s3_5_s7.wav",
+  "score": 0.812,
+  "hyp": "Microlux et Systerlox à partir de $70-$14.99 par mois.",
+  "end": 5.46,
+  "dur": 6.4
+ },
+ "s3_6": {
+  "f": "s3_6_s7.wav",
+  "score": 0.9,
+  "hyp": "des loques propres, fortes et bien dessinées toute l'année.",
+  "end": 4.16,
+  "dur": 5.88
+ },
+ "s4_0": {
+  "f": "s4_0_s7.wav",
+  "score": 0.917,
+  "hyp": "des nates tracées à la main avec un design qui te ressemble.",
+  "end": 4.1,
+  "dur": 5.16
+ },
+ "s4_1": {
+  "f": "s4_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Design simple ou super design, c'est toi qui choisis le style.",
+  "end": 4.16,
+  "dur": 5.24
+ },
+ "s4_2": {
+  "f": "s4_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Le design simple commence à 30 $ et le super design à 40 $.",
+  "end": 5.1,
+  "dur": 6.04
+ },
+ "s4_3": {
+  "f": "s4_3_s7.wav",
+  "score": 0.462,
+  "hyp": "Les mèches sont accuses. En faux, les mèches sont...",
+  "end": 4.74,
+  "dur": 4.76
+ },
+ "s4_4": {
+  "f": "s4_4_s7.wav",
+  "score": 0.872,
+  "hyp": "Avec le CloudCadio, Nat et Barrel, Twists à partir de $74,99 par mois.",
+  "end": 8.06,
+  "dur": 8.48
+ },
+ "s4_5": {
+  "f": "s4_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Un nouveau look, à chaque rendez-vous.",
+  "end": 2.46,
+  "dur": 2.8
+ },
+ "s5_0": {
+  "f": "s5_0_s7.wav",
+  "score": 0.889,
+  "hyp": "knotless, twists, tress longues, des coiffures protectrices qui durent.",
+  "end": 6.0,
+  "dur": 6.8
+ },
+ "s5_1": {
+  "f": "s5_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Chez Cadio Coiffure, les mèches sont incluses dans le prix.",
+  "end": 3.94,
+  "dur": 5.12
+ },
+ "s5_2": {
+  "f": "s5_2_s7.wav",
+  "score": 1.0,
+  "hyp": "en demi-tête ou en tête complète à partir de 55 dollars.",
+  "end": 4.36,
+  "dur": 5.48
+ },
+ "s5_3": {
+  "f": "s5_3_s7.wav",
+  "score": 0.839,
+  "hyp": "avec le CloudCadio, Knotless et Press Signature, à partir de 75 $ par mois.",
+  "end": 7.38,
+  "dur": 8.16
+ },
+ "s5_4": {
+  "f": "s5_4_s7.wav",
+  "score": 0.667,
+  "hyp": "twist est très courte à partir de 55 dollars par mois.",
+  "end": 4.5,
+  "dur": 5.48
+ },
+ "s5_5": {
+  "f": "s5_5_s7.wav",
+  "score": 0.778,
+  "hyp": "Des cheveux protégés, et toi, prêtes pour la semaine.",
+  "end": 3.32,
+  "dur": 4.92
+ },
+ "s6_0": {
+  "f": "s6_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Toute la famille chez Cadio Coiffure, on a pensé à vous.",
+  "end": 3.5,
+  "dur": 3.88
+ },
+ "s6_1": {
+  "f": "s6_1_s7.wav",
+  "score": 1.0,
+  "hyp": "Pour les enfants, le barbier commence à $11,99 par mois.",
+  "end": 4.64,
+  "dur": 5.28
+ },
+ "s6_2": {
+  "f": "s6_2_s7.wav",
+  "score": 0.905,
+  "hyp": "Twists, enfant, à partir de $39,99. Très rapide, $49,99.",
+  "end": 7.94,
+  "dur": 8.92
+ },
+ "s6_3": {
+  "f": "s6_3_s7.wav",
+  "score": 0.909,
+  "hyp": "Il y a aussi des duos, loques et barbiers à partir de $78,99 par mois.",
+  "end": 7.86,
+  "dur": 8.64
+ },
+ "s6_4": {
+  "f": "s6_4_s7.wav",
+  "score": 0.696,
+  "hyp": "aider de forfait dans la même famille moins dix pour cent.",
+  "end": 4.06,
+  "dur": 4.36
+ },
+ "s6_5": {
+  "f": "s6_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Tout le monde bien coiffé, au même endroit.",
+  "end": 2.8,
+  "dur": 4.04
+ },
+ "s7_0": {
+  "f": "s7_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Être membre du club cadio, ça rapporte.",
+  "end": 2.66,
+  "dur": 3.76
+ },
+ "s7_1": {
+  "f": "s7_1_s7.wav",
+  "score": 0.706,
+  "hyp": "à l'avage offert chaque semaine, selon ton forfait.",
+  "end": 3.56,
+  "dur": 4.32
+ },
+ "s7_2": {
+  "f": "s7_2_s7.wav",
+  "score": 0.8,
+  "hyp": "à 0$ de dépôt quand tu réserves.",
+  "end": 3.76,
+  "dur": 5.76
+ },
+ "s7_3": {
+  "f": "s7_3_s7.wav",
+  "score": 0.333,
+  "hyp": "et moins qu'un cent sur les produits à la avance car faim d'écrible d'écrible à pro patrie d'écrible à la et du cent cinq",
+  "end": 11.66,
+  "dur": 12.8
+ },
+ "s7_4": {
+  "f": "s7_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Chaque dollar dépensé te donne un point. 450 points, c'est 20 dollars.",
+  "end": 5.26,
+  "dur": 6.2
+ },
+ "s7_5": {
+  "f": "s7_5_s7.wav",
+  "score": 1.0,
+  "hyp": "plus tu viens, plus tu gagnes.",
+  "end": 2.32,
+  "dur": 3.8
+ },
+ "s8_0": {
+  "f": "s8_0_s7.wav",
+  "score": 0.923,
+  "hyp": "membre du club cardio, tu as une amie qui cherche une bonne coiffeuse.",
+  "end": 4.18,
+  "dur": 4.76
+ },
+ "s8_1": {
+  "f": "s8_1_s7.wav",
+  "score": 0.882,
+  "hyp": "Quand tu l'apparennes, tu reçois 10 dollars pour chaque tranche de 100 dollars qu'elle dépense.",
+  "end": 5.3,
+  "dur": 5.88
+ },
+ "s8_2": {
+  "f": "s8_2_s7.wav",
+  "score": 1.0,
+  "hyp": "Et chaque mois, il y a un tirage 100 dollars en crédit salon à gagner.",
+  "end": 5.2,
+  "dur": 6.08
+ },
+ "s8_3": {
+  "f": "s8_3_s7.wav",
+  "score": 1.0,
+  "hyp": "une visite, un billet",
+  "end": 1.68,
+  "dur": 2.84
+ },
+ "s8_4": {
+  "f": "s8_4_s7.wav",
+  "score": 1.0,
+  "hyp": "ta coiffure et, en plus, des récompenses.",
+  "end": 2.98,
+  "dur": 3.96
+ },
+ "s9_0": {
+  "f": "s9_0_s7.wav",
+  "score": 0.9,
+  "hyp": "envie de changer de style, sans abîmer tes cheveux, en feur",
+  "end": 4.82,
+  "dur": 5.12
+ },
+ "s9_1": {
+  "f": "s9_1_s7.wav",
+  "score": 0.878,
+  "hyp": "Mise-ampli, brushing, boucle avec le Club Cadio, à partir de $49,99 par mois.",
+  "end": 7.82,
+  "dur": 8.52
+ },
+ "s9_2": {
+  "f": "s9_2_s7.wav",
+  "score": 0.941,
+  "hyp": "Le Pixie-Cut-au-Faire, à partir de $39,99 par mois.",
+  "end": 5.4,
+  "dur": 6.28
+ },
+ "s9_3": {
+  "f": "s9_3_s7.wav",
+  "score": 0.889,
+  "hyp": "et la pause de Béruc à partir de $85,99 par mois.",
+  "end": 5.74,
+  "dur": 6.52
+ },
+ "s9_4": {
+  "f": "s9_4_s7.wav",
+  "score": 0.867,
+  "hyp": "La pause avec des nats en-dessous, $119.99.",
+  "end": 3.72,
+  "dur": 4.96
+ },
+ "s9_5": {
+  "f": "s9_5_s7.wav",
+  "score": 0.75,
+  "hyp": "un nouveau style, quand tu veux, de serve un nouveau.",
+  "end": 3.78,
+  "dur": 4.04
+ },
+ "s10_0": {
+  "f": "s10_0_s7.wav",
+  "score": 0.941,
+  "hyp": "Tu as entre 12 et 17 ans, chez Kadiou Coiffure, il y a des prix étudiants.",
+  "end": 5.18,
+  "dur": 6.0
+ },
+ "s10_1": {
+  "f": "s10_1_s7.wav",
+  "score": 1.0,
+  "hyp": "la coupe 20 dollars les contours 10 dollars",
+  "end": 3.66,
+  "dur": 4.8
+ },
+ "s10_2": {
+  "f": "s10_2_s7.wav",
+  "score": 0.714,
+  "hyp": "Nat ou Barrel avec contours 60 dollars",
+  "end": 3.9,
+  "dur": 5.24
+ },
+ "s10_3": {
+  "f": "s10_3_s7.wav",
+  "score": 0.818,
+  "hyp": "Pour l'étissage, c'est à partir de 120 dollars.",
+  "end": 3.26,
+  "dur": 4.48
+ },
+ "s10_4": {
+  "f": "s10_4_s7.wav",
+  "score": 1.0,
+  "hyp": "et la pose au crochet à partir de 130 dollars.",
+  "end": 3.38,
+  "dur": 4.36
+ },
+ "s10_5": {
+  "f": "s10_5_s7.wav",
+  "score": 1.0,
+  "hyp": "Réserve au 5-1-4, 9-1-9, 59-70.",
+  "end": 4.82,
+  "dur": 5.44
  }
 }

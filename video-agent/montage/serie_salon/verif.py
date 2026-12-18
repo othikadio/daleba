@@ -19,7 +19,9 @@ def norm(t):
     t = re.sub(r"\d+", n2w, t).replace("%", " pour cent").replace("$", " dollars")
     t = t.lower().replace("kadyo", "kadio").replace("cadio", "kadio").replace("cadyo", "kadio").replace("-", " ")
     t = unicodedata.normalize("NFD", t); t = "".join(c for c in t if unicodedata.category(c) != "Mn")
-    return re.sub(r"[^a-z0-9 ]", " ", t).split()
+    t = re.sub(r"[^a-z0-9 ]", " ", t).split()
+    SYN = {"loques": "locs", "loque": "locs", "lok": "locs", "loc": "locs", "lock": "locs", "lox": "locs", "loks": "locs", "cardio": "kadio", "kadiou": "kadio", "nats": "nattes", "nat": "nattes", "nates": "nattes"}
+    return [SYN.get(w, w) for w in t]
 m = WhisperModel("small", compute_type="int8")
 RP = os.path.join(H, "vo", "rapport.json"); MP = os.path.join(H, "mots.json")
 R = json.load(open(RP)) if ONLY and os.path.exists(RP) else {}
