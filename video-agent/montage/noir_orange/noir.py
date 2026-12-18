@@ -35,7 +35,9 @@ class N:
         self.S, t = [], .45
         for d in durs: self.S.append(round(t, 2)); t += d + gap
         self.TE = round(t, 2); self.durs = durs
-        self.W = [[(w, self.S[i] + a, self.S[i] + b) for w, a, b in mots[i]] for i in range(len(durs))]
+        self.W = []
+        for i in range(len(durs)):  # mots du script + temps de début (edito.tokens) -> (mot, début, fin)
+            m = mots[i]; self.W.append([(w, self.S[i] + a, self.S[i] + (m[j + 1][1] if j + 1 < len(m) else durs[i])) for j, (w, a) in enumerate(m)])
 
     def id(self, p): self.k += 1; return f"{p}{self.k}"
 
@@ -116,7 +118,7 @@ class N:
     def phone(self, x, y, w, inner, t, frm="up"):
         i = self.id("ph"); h = int(w * 2.05)
         self.H.append(f'<div class="a" id="{i}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{int(w * .16)}px;background:#151515;border:6px solid #2c2c2c;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)">{inner}<div class="a" style="left:{w // 2 - 50}px;top:14px;width:100px;height:26px;border-radius:13px;background:#000"></div></div>')
-        self.J.append(f'fin("#{i}",{t},.7,{{y:700,rotation:6}},{{y:0,rotation:0,ease:"expo.out"}});cue({t},"woosh-air.wav",.25);')
+        self.J.append(f'fin("#{i}",{t},.7,{{y:700,rotation:6,opacity:0}},{{y:0,rotation:0,opacity:1,ease:"expo.out"}});cue({t},"woosh-air.wav",.25);')
         return i
 
 
@@ -171,8 +173,8 @@ def build(durs, mots):
     G = ["b1", "s_design", "h_locks", "b4", "d_brillance", "bt3", "l2", "h_nattes", "b13", "s_locks", "d_fin", "b10"]
     gi = C.id("gr"); H.append(f'<div class="a" id="{gi}" style="inset:0">')
     for j, g in enumerate(G):
-        x = 66 + (j % 3) * 324; y = 170 + (j // 3) * 404
-        q = C.id("g"); H.append(f'<div class="card" id="{q}" style="left:{x}px;top:{y}px;width:300px;height:380px;border-radius:22px"><img src="photos/{g}.jpg"></div>')
+        x = 66 + (j % 3) * 324; y = 200 + (j // 3) * 350
+        q = C.id("g"); H.append(f'<div class="card" id="{q}" style="left:{x}px;top:{y}px;width:300px;height:330px;border-radius:22px"><img src="photos/{g}.jpg"></div>')
         J.append(f'fin("#{q}",{a + .03 * j},.5,{{scale:.4,opacity:0,rotation:{(-1) ** j * 6}}},{{scale:1,opacity:1,rotation:0,ease:"expo.out"}});')
     H.append("</div>"); J.append(f'cue({a},"swoosh-wind.wav",.3);')
     tK = at(4, "kad")
@@ -196,7 +198,7 @@ def build(durs, mots):
         x = 52 + j * 333; y = 760
         lb = C.id("ml"); H.append(f'<div class="mono" id="{lb}" style="left:{x}px;top:{y - 50}px;color:{BK};font-size:20px">{lab}</div>')
         q = C.id("bc")
-        inner = f'<img src="photos/{img}.jpg">' if img else f'<div class="a" style="inset:0;display:flex;align-items:center;justify-content:center;font:400 52px AB;color:#fff">CONT<span style="color:{OR}">O</span>URS</div>'
+        inner = f'<img src="photos/{img}.jpg">' if img else f'<div class="a" style="inset:0;display:flex;align-items:center;justify-content:center;font:400 40px AB;color:#fff">CONT<span style="color:{OR}">O</span>URS</div>'
         H.append(f'<div class="card" id="{q}" style="left:{x}px;top:{y}px;width:310px;height:310px;border-radius:26px;background:{BK};box-shadow:0 30px 60px rgba(0,0,0,.18)">{inner}</div>')
         J.append(f'fin("#{q}",{t},.5,{{y:120,opacity:0,scale:.85}},{{y:0,opacity:1,scale:1,ease:"expo.out"}});fin("#{lb}",{t + .1},.3,{{opacity:0,x:-14}},{{opacity:1,x:0}});cue({t},"pop-hard.wav",.25);')
     tT = at(5, "tout")
@@ -267,9 +269,9 @@ def build(durs, mots):
     C.words("KADIOCOIFFURE.COM", 300, [at(11, "kad")], size=78)
     tN = at(11, "numero")
     nm = C.id("nm")
-    H.append(f'<div class="a" id="{nm}" style="left:560px;top:880px;font:400 96px/1.05 AB;color:#fff">514<br>919-<br>5970</div>')
-    H.append(f'<div class="a" id="{nm}u" style="left:560px;top:1215px;width:400px;height:12px;background:{OR};border-radius:6px;transform-origin:0 50%"></div>')
-    H.append(f'<svg class="a" id="{nm}a" style="left:500px;top:1240px" width="160" height="120" viewBox="0 0 160 120"><path class="dr" pathLength="1" d="M150 10 C120 90 70 100 20 80" fill="none" stroke="{OR}" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" /><path d="M20 80 l26 -22 M20 80 l32 10" stroke="{OR}" stroke-width="8" stroke-linecap="round"/></svg>')
+    H.append(f'<div class="a" id="{nm}" style="left:540px;top:930px;font:400 78px/1.1 AB;color:#fff">514<br>919-5970</div>')
+    H.append(f'<div class="a" id="{nm}u" style="left:540px;top:1130px;width:440px;height:12px;background:{OR};border-radius:6px;transform-origin:0 50%"></div>')
+    H.append(f'<svg class="a" id="{nm}a" style="left:500px;top:1160px" width="160" height="120" viewBox="0 0 160 120"><path class="dr" pathLength="1" d="M150 10 C120 90 70 100 20 80" fill="none" stroke="{OR}" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" /><path d="M20 80 l26 -22 M20 80 l32 10" stroke="{OR}" stroke-width="8" stroke-linecap="round"/></svg>')
     J.append(f'fin("#{nm}",{tN},.45,{{opacity:0,x:60,filter:"blur(12px)"}},{{opacity:1,x:0,filter:"blur(0px)",ease:"expo.out"}});cue({tN},"cut_hit_sub.wav",.3);')
     J.append(f'fin("#{nm}u",{tN + .3},.4,{{scaleX:0}},{{scaleX:1,ease:"power3.inOut"}});fin("#{nm}a",{tN + .45},.4,{{opacity:0}},{{opacity:1}});')
     C.words("ON S'OCCUPE DE TOI.", 1440, [at(12, "on"), at(12, "soccupe"), at(12, "de"), at(12, "toi")], size=74, colors={3: OR})

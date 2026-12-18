@@ -1,0 +1,100 @@
+{
+ "n_0": {
+  "f": "n_0_s7.wav",
+  "score": 0.957,
+  "hyp": "Bon, je ne vais pas te faire un long discours. Regarde plutôt.",
+  "end": 3.36,
+  "dur": 4.88
+ },
+ "n_1": {
+  "f": "n_1_s11.wav",
+  "score": 1.0,
+  "hyp": "Ça, c'est un dégradé au barbier. Ça, des nates avec un design.",
+  "end": 5.5,
+  "dur": 5.92
+ },
+ "n_2": {
+  "f": "n_2_s47.wav",
+  "score": 0.941,
+  "hyp": "Ça, des twists, et ça, un retwist de loc.",
+  "end": 3.46,
+  "dur": 3.8
+ },
+ "n_3": {
+  "f": "n_3_s7.wav",
+  "score": 0.857,
+  "hyp": "Et ça, une mise en pli complète.",
+  "end": 2.8,
+  "dur": 3.96
+ },
+ "n_4": {
+  "f": "n_4_s11.wav",
+  "score": 1.0,
+  "hyp": "Tout ça, c'est fait chez Cadio Coiffure.",
+  "end": 2.32,
+  "dur": 2.68
+ },
+ "n_5": {
+  "f": "n_5_s11.wav",
+  "score": 1.0,
+  "hyp": "les contours, les finitions, les petits détails, tout.",
+  "end": 3.34,
+  "dur": 3.68
+ },
+ "n_6": {
+  "f": "n_6_s11.wav",
+  "score": 1.0,
+  "hyp": "Et en vrai, le plus dur, c'est pas de faire la coiffure.",
+  "end": 3.28,
+  "dur": 4.6
+ },
+ "n_7": {
+  "f": "n_7_s11.wav",
+  "score": 1.0,
+  "hyp": "C'est que les gens se retournent sur toi.",
+  "end": 1.82,
+  "dur": 3.12
+ },
+ "n_8": {
+  "f": "n_8_s11.wav",
+  "score": 1.0,
+  "hyp": "Toi, par exemple, t'es encore là, donc ça marche, non ?",
+  "end": 4.62,
+  "dur": 4.88
+ },
+ "n_9": {
+  "f": "n_9_s11.wav",
+  "score": 1.0,
+  "hyp": "Bref, t'as un mariage, une rentrée, un shooting ou juste envie de changer.",
+  "end": 5.96,
+  "dur": 7.0
+ },
+ "n_10": {
+  "f": "n_10_s11.wav",
+  "score": 1.0,
+  "hyp": "Et tu veux une coiffure comme ça ?",
+  "end": 2.12,
+  "dur": 2.96
+ },
+ "n_11": {
+  "f": "n_11_s11.wav",
+  "score": 0.857,
+  "hyp": "Réserve sur cadiocoiffure.com. Le numéro est juste là.",
+  "end": 4.18,
+  "dur": 5.16
+ },
+ "n_12": {
+  "f": "n_12_s7.wav",
+  "score": 1.0,
+  "hyp": "On s'occupe de toi tranquillement.",
+  "end": 2.5,
+  "dur": 3.2
+ },
+ "n_13": {
+  "f": "n_13_s11.wav",
+  "score": 1.0,
+  "hyp": "Nous, c'est Kadio Coiffure à Longueuil.",
+  "end": 2.98,
+  "dur": 4.12
+ }
+}

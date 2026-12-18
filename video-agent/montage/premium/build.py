@@ -3824,13 +3824,16 @@ elif F.startswith("ed_"):
     open(os.path.join(D, "index.html"), "w").write(page("KADIO Network — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
 elif F.startswith("no_"):
     # Style « noir & orange » (référence TikTok « long discours ») : Kadio Coiffure
-    import sys as _s, soundfile as sf
+    import sys as _s, soundfile as sf, subprocess
     NO = os.path.join(R, "..", "noir_orange"); _s.path.insert(0, NO); import noir
     sid = F[3:]; spec = json.load(open(os.path.join(NO, "scripts.json")))[sid]; durs = []
     mo = json.load(open(os.path.join(NO, "mots.json")))
     for i in range(len(spec["lignes"])):
-        w = os.path.join(NO, "vo", f"{sid}_{i}_v.wav"); shutil.copy(w, os.path.join(D, f"l{i}.wav")); durs.append(sf.info(w).duration)
-    css, body, js, VO, T = noir.build(durs, [mo[f"{sid}_{i}"] for i in range(len(durs))])
+        w = os.path.join(NO, "vo", f"{sid}_{i}_v.wav"); o = os.path.join(D, f"l{i}.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-af", "atempo=1.15", o], check=True); durs.append(sf.info(o).duration)
+    mo = {k: [[x[0], x[1] / 1.15, x[2] / 1.15] for x in v] for k, v in mo.items()}  # voix accélérée de 15 %
+    _s.path.insert(0, os.path.join(R, "..", "serie_network")); import edito
+    css, body, js, VO, T = noir.build(durs, [edito.tokens(spec["lignes"][i][0], mo[f"{sid}_{i}"]) for i in range(len(durs))])
     json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
     json.dump([[round(T - 3.9, 2), round(T - 3.5, 2)]], open(os.path.join(D, "drop.json"), "w"))
     open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m623", 0.0)))
