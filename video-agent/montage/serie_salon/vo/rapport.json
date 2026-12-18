@@ -1,0 +1,44 @@
+{
+ "s1_0": {
+  "f": "s1_0_s7.wav",
+  "score": 1.0,
+  "hyp": "Et si ta coiffure avait un prix fixe, chaque mois.",
+  "end": 2.66,
+  "dur": 4.16
+ },
+ "s1_1": {
+  "f": "s1_1_s7.wav",
+  "score": 1.0,
+  "hyp": "C'est le club Cadio, un abonnement mensuel au salon Cadio Coiffure à Longueuil.",
+  "end": 6.08,
+  "dur": 6.72
+ },
+ "s1_2": {
+  "f": "s1_2_s7.wav",
+  "score": 0.8,
+  "hyp": "Tu choisis ton forfait, barbier, trace, twists, locks ou berruque.",
+  "end": 5.32,
+  "dur": 6.12
+ },
+ "s1_3": {
+  "f": "s1_3_s7.wav",
+  "score": 0.857,
+  "hyp": "Les forfaits commencent à $11.99 par mois. Taxe incluse.",
+  "end": 5.6,
+  "dur": 6.28
+ },
+ "s1_4": {
+  "f": "s1_4_s7.wav",
+  "score": 1.0,
+  "hyp": "Plus besoin de chercher une place à la dernière minute. Tes cheveux restent impeccables tout le mois.",
+  "end": 6.0,
+  "dur": 6.84
+ },
+ "s1_5": {
+  "f": "s1_5_s7.wav",
+  "score": 0.8,
+  "hyp": "Ta coiffure, régulée pour le mois. Abonne-toi sur caduccoiffure.com.",
+  "end": 4.88,
+  "dur": 5.12
+ }
+}

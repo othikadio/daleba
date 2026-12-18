@@ -41,3 +41,10 @@
 - Départ de microlocs sur cheveux naturels · Préparation de pose de perruque · Réparation de microlocs · Nattes collées · Nattes collées design zigzag
 - Style retenu pour les vidéos filmées : vidéo entière (ne pas couper), titre au début + 2–4 pastilles « détails du travail », zoom lent, pas de gros mots ni d'illustrations.
 - À faire par Kadio : remettre en privé les 16 vidéos Drive ouvertes par lien.
+
+## 18 déc. 2026 — style éditorial (nouveau style par défaut)
+- Kadio : « C'est exactement comme ça que j'aime les vidéos » → `styles/editorial-reference.md`, en tête de STYLES.md.
+- **KADIO Network, à garder pour plus tard** (« quand je vais te dire de ressortir les vidéos de Network, on réutilise celles-là ») :
+  lancement `exports/kadio-lancement_ed-publication.mp4` + série `exports/kadio-ed_{c1..c5,p1..p5}-publication.mp4`
+  (couvertures `montage/serie_network/couv_ed/`, légendes `montage/serie_network/legendes.json`). Rien de publié.
+- En cours : 10 vidéos salon Kadio Coiffure dans le même style (services + abonnements Club Kadio) — `montage/serie_salon/`.

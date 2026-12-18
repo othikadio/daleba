@@ -3822,6 +3822,20 @@ elif F.startswith("ed_"):
     json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
     json.dump([[round(T - 4.3, 2), round(T - 3.4, 2)]], open(os.path.join(D, "drop.json"), "w"))  # coupure de musique avant le logo
     open(os.path.join(D, "index.html"), "w").write(page("KADIO Network — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
+elif F.startswith("sa_"):
+    # Série salon Kadio Coiffure (10 vidéos) en style éditorial : services, prix et Club Kadio
+    import sys as _s, soundfile as sf
+    SN = os.path.join(R, "..", "serie_network"); SA = os.path.join(R, "..", "serie_salon"); _s.path.insert(0, SN); import edito
+    sid = F[3:]; spec = json.load(open(os.path.join(SA, "scripts.json")))[sid]; durs = []
+    for i in range(len(spec["lignes"])):
+        w = os.path.join(SA, "vo", f"{sid}_{i}_v.wav"); shutil.copy(w, os.path.join(D, f"l{i}.wav")); durs.append(sf.info(w).duration)
+    for dd in (os.path.join(SN, "edimg"), os.path.join(SA, "img")):
+        for f in os.listdir(dd):
+            if f.endswith((".png", ".jpg")): shutil.copy(os.path.join(dd, f), os.path.join(D, f))
+    css, body, js, VO, T = edito.build(sid, spec, durs, json.load(open(os.path.join(SA, "mots.json"))))
+    json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
+    json.dump([[round(T - 4.3, 2), round(T - 3.4, 2)]], open(os.path.join(D, "drop.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
 elif F.startswith("sn_"):
     # Série KADIO Network (5 vidéos clients, 5 partenaires) en motion design : voix off + animations, texte minimal
     import sys as _s, soundfile as sf
