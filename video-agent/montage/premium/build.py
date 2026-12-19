@@ -3841,6 +3841,17 @@ elif F.startswith("vi_"):
     css, body, js, T = vitrine.build(spec)
     json.dump([], open(os.path.join(D, "vo.json"), "w"))
     open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m1068", 0.07)))
+elif F.startswith("pv_"):
+    # Style « violet » (voix off + typographie cinétique, cartes violettes) : Kadio Coiffure
+    import sys as _s, soundfile as sf
+    PV = os.path.join(R, "..", "violet"); _s.path.insert(0, PV); import violet, scripts as pvs
+    sid = F[3:]; spec = pvs.S[sid]; mo = json.load(open(os.path.join(PV, "mots.json"))); durs = []
+    for i in range(len(spec["l"])):
+        w = os.path.join(PV, "vo", f"{sid}_{i}_v.wav"); shutil.copy(w, os.path.join(D, f"l{i}.wav")); durs.append(sf.info(w).duration)
+    shutil.copytree(os.path.join(R, "..", "vitrine", "cut"), os.path.join(D, "cut"), dirs_exist_ok=True)
+    css, body, js, VO, T = violet.build(spec, durs, [mo[f"{sid}_{i}"] for i in range(len(durs))])
+    json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
 elif F.startswith("no_"):
     # Style « noir & orange » (référence TikTok « long discours ») : Kadio Coiffure
     import sys as _s, soundfile as sf, subprocess
