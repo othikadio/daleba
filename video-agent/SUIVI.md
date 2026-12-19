@@ -62,3 +62,7 @@
 - Calendrier : `publication/calendrier-quotidien.json` (1/jour à 15 h, du 19 déc. au 8 janv., alterné noir & orange / éditorial).
 - Programmation Postiz en attente de la clé (Network secrets, api.postiz.com, en-tête Authorization).
 - 18 déc. : PROGRAMMÉ sur Postiz (FB + IG + TikTok, 63 posts en file) — noir & orange no_n + o1–o10 à 19 h 15 du 18 au 28 déc. (`publication/calendrier-noir.json`), salon sa_s1–s10 à 15 h du 19 au 28 déc. (`publication/calendrier-salon-final.json`). La clé Postiz est sur l'environnement « kadio Coiffure ».
+
+## Série « interface lumineuse » ve1–ve10 (19 déc. 2026) — terminée, non programmée
+- 3ᵉ style d'après le modèle mc-visuals envoyé par Kadio (`styles/interface-lumineuse.md`), musique m989 + bruitages, sans voix.
+- `exports/kadio-ve_ve{1..10}-publication.mp4` (19–24 s, −14 LUFS). Clips du salon : dégradé + knotless (recadrés, sans passants).
