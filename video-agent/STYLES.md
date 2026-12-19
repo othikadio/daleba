@@ -13,6 +13,7 @@ Kadio : « Ça va être mes deux styles que j'aime adopter. » → **toute nouve
    Fiche : `styles/noir-orange.md` · moteur : `montage/noir_orange/noir.py` + `serie.py` (`premium/build.py no_<id>`).
    Exemples : `no_n` (« Je vais pas te faire un long discours »), série `no_o1..o10`.
 3. **Interface lumineuse** (verre sombre, pastilles à anneau, barres qui s'allument, logo révélé) — fiche `styles/interface-lumineuse.md`, moteur `montage/verre/verre.py`, `premium/build.py ve_<id>`, série `ve_ve1..ve10`.
+4. **Vitrine** (fond clair, un objet qui se transforme : logo → coiffures 3D → carte → tuile couleur → fiche « Réserver ») — fiche `styles/vitrine.md`, moteur `montage/vitrine/vitrine.py`, `premium/build.py vi_<id>`, série `vi_vi1..vi10`.
 
 Les sections ci-dessous restent valables pour ce qui ne les contredit pas (voix, couverture, message « vendre le résultat »).
 

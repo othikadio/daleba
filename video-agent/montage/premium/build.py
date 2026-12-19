@@ -3832,6 +3832,15 @@ elif F.startswith("ve_"):
     css, body, js, T = verre.build(spec)
     json.dump([], open(os.path.join(D, "vo.json"), "w"))
     open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m989", 0.29)))
+elif F.startswith("vi_"):
+    # Style « vitrine » (fond clair, objet qui se transforme) : musique + bruitages, pas de voix off
+    import sys as _s
+    VI = os.path.join(R, "..", "vitrine"); _s.path.insert(0, VI); import vitrine, vitrine_spec
+    sid = F[3:]; spec = vitrine_spec.SPEC[sid]
+    shutil.copytree(os.path.join(VI, "cut"), os.path.join(D, "cut"), dirs_exist_ok=True)
+    css, body, js, T = vitrine.build(spec)
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m1068", 0.07)))
 elif F.startswith("no_"):
     # Style « noir & orange » (référence TikTok « long discours ») : Kadio Coiffure
     import sys as _s, soundfile as sf, subprocess

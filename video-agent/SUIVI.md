@@ -68,3 +68,9 @@
 - `exports/kadio-ve_ve{1..10}-publication.mp4` (19–24 s, −14 LUFS). Clips du salon : dégradé + knotless (recadrés, sans passants).
 - 18 déc. : PROGRAMMÉ sur Postiz — ve1 le 18 déc. à 20 h 45, ve2–ve10 à 12 h du 19 au 27 déc. (`publication/calendrier-verre.json`). La vidéo « long discours » de 19 h 15 est publiée (FB, IG, TikTok).
 - 18 déc. 20 h 19 : série salon recalée — s1 publiée tout de suite (FB, IG, TikTok), s2–s10 à 15 h du 19 au 27 déc.
+
+## Série « vitrine » vi1–vi10 (18 déc. 2026)
+- 4ᵉ style d'après le modèle « vitrine de produits » envoyé par Kadio (`styles/vitrine.md`), musique m1068 + bruitages, sans voix.
+- Services : dégradé, tresses, locs, nattes, coupe + barbe, enfants, perruque, 12-17 ans, Club Kadio, parrainage (vrais prix seulement).
+- `exports/kadio-vi_vi{1..10}-publication.mp4` (≈ 19 s, −14 LUFS). Détourages `montage/vitrine/cut/`.
+- Postiz (FB + IG + TikTok) : vi1 le 18 déc. à 21 h 45, vi2–vi10 à 17 h 30 du 19 au 27 déc. (`publication/calendrier-vitrine.json`).
