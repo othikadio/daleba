@@ -66,3 +66,4 @@
 ## Série « interface lumineuse » ve1–ve10 (19 déc. 2026) — terminée, non programmée
 - 3ᵉ style d'après le modèle mc-visuals envoyé par Kadio (`styles/interface-lumineuse.md`), musique m989 + bruitages, sans voix.
 - `exports/kadio-ve_ve{1..10}-publication.mp4` (19–24 s, −14 LUFS). Clips du salon : dégradé + knotless (recadrés, sans passants).
+- 18 déc. : PROGRAMMÉ sur Postiz — ve1 le 18 déc. à 20 h 45, ve2–ve10 à 12 h du 19 au 27 déc. (`publication/calendrier-verre.json`). La vidéo « long discours » de 19 h 15 est publiée (FB, IG, TikTok).
