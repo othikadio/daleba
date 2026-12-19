@@ -13,7 +13,7 @@ S = {
    "hook": ("plus", "cher ?"), "fix": "zéro surprise", "big": "tresses", "kin": "prix affiché"},
  "pv3": {"titre": "Ton barbier à Longueuil", "list": ["dégradé", "contours", "barbe", "coupe + barbe 60 $", "club 19,99 $"], "photos": ["l2", "b6", "l4"],
    "l": ["T'as déjà raté ta coupe la veille d'un événement ?", "Voici Kadyo Coiffure.",
-         "Dégradé, contours, barbe.", "Coupe et barbe : soixante dollars.", "Ou le Club barbier à dix-neuf quatre-vingt-dix-neuf par mois.",
+         "Dégradé, contours, barbe.", "Coupe et barbe : soixante dollars.", "Ou le Club barbier : dix-neuf dollars quatre-vingt-dix-neuf par mois.",
          "Kadyo garde ton dégradé net.", "C'est notre métier.", "Alors, on te fait quelque chose de beau ?"],
    "hook": ("ta", "coupe ?"), "fix": "toujours net", "big": "net", "kin": "ton barbier"},
  "pv4": {"titre": "Tes locs entre de bonnes mains", "list": ["retwist", "entretien", "lavage selon forfait", "0 $ de dépôt", "65 $ / mois"], "photos": ["s_locks", "ai_abo-locs", "h_locks"],

@@ -74,3 +74,8 @@
 - Services : dégradé, tresses, locs, nattes, coupe + barbe, enfants, perruque, 12-17 ans, Club Kadio, parrainage (vrais prix seulement).
 - `exports/kadio-vi_vi{1..10}-publication.mp4` (≈ 19 s, −14 LUFS). Détourages `montage/vitrine/cut/`.
 - Postiz (FB + IG + TikTok) : vi1 le 18 déc. à 21 h 45, vi2–vi10 à 17 h 30 du 19 au 27 déc. (`publication/calendrier-vitrine.json`).
+
+## Série « violet » pv1–pv10 (18-19 déc. 2026)
+- 5ᵉ style d'après la vidéo de référence (voix off + typo cinétique), `styles/violet.md`. Photos variées : 3 différentes par vidéo.
+- `exports/kadio-pv_pv{1..10}-publication.mp4` (≈ 21-24 s, −14,5 LUFS). Voix SIWIS (CC BY 4.0).
+- Postiz : pv1 publiée le 18 déc. à 23 h 30 (FB, IG, TikTok) ; pv2–pv10 à 20 h 30 du 19 au 27 déc. (`publication/calendrier-violet.json`).

@@ -15,7 +15,7 @@ body { background: #e9e8eb; }
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>"); }
 .a { position: absolute; }
 .sc { position: absolute; inset: 0; visibility: hidden; perspective: 1600px; }
-.w { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; font-style: italic; letter-spacing: -.045em; line-height: .95; }
+.w { position: absolute; display: block; white-space: normal; left: 0; right: 0; text-align: center; font-weight: 900; font-style: italic; letter-spacing: -.045em; line-height: .95; }
 .sm { font: italic 700 54px InterD; color: #8d8794; letter-spacing: -.02em; }
 .kin { color: #5a2d6e; text-shadow: 0 10px 24px rgba(90,45,110,.22); }
 .pill { display: inline-block; padding: 6px 34px 14px; border-radius: 34px; background: linear-gradient(160deg,#7b4a91,#4a2259); color: #fff;
@@ -96,12 +96,14 @@ def build(spec, durs, mots):
     cd = nid("cd")
     H.append(f'<div class="card" id="{cd}" style="left:250px;top:620px;width:580px;height:780px"></div>')
     H.append(f'<div class="a" style="left:250px;top:0;width:580px;height:1130px;overflow:hidden"><img class="cut sil" id="{cd}s" src="cut/{P[0]}.png" style="left:-20px;top:330px;width:620px;height:900px"></div>')
-    H.append(f'<div class="w" id="{cd}t" style="top:1170px;color:#fff"><div style="font:italic 700 40px InterD;color:#d9cce0">un seul salon peut</div><div style="font:italic 900 112px InterD;letter-spacing:-.05em">{spec["fix"]}</div></div>')
+    fz = 112 if len(spec["fix"]) <= 12 else 84
+    H.append(f'<div class="w" id="{cd}t" style="top:{1170 if fz == 112 else 1150}px;left:270px;right:270px;color:#fff"><div style="font:italic 700 40px InterD;color:#d9cce0">un seul salon peut</div><div style="font:italic 900 {fz}px InterD;letter-spacing:-.05em;line-height:.95">{spec["fix"]}</div></div>')
     fin(f"#{cd}", a1, .5, 'scaleY:.15,scaleX:.6,opacity:0', 'scaleY:1,scaleX:1,opacity:1,ease:"expo.out"')
     fin(f"#{cd}s", a1 + .18, .7, 'y:420,opacity:0', 'y:0,opacity:1,ease:"expo.out"')
     pop(f"#{cd}t", a1 + .45, .45, True)
     cue(a1, "whoosh-fast.wav", .3); cue(a1 + .45, "cut_hit_sub.wav", .35)
-    to(f"#{cd}, #{cd}s, #{cd}t", b1 - .3, .3, 'scale:.5,opacity:0,y:-200,filter:"blur(16px)"', "power3.in")
+    to(f"#{cd}, #{cd}t", b1 - .3, .3, 'scale:.5,opacity:0,y:-200,filter:"blur(16px)"', "power3.in")
+    to(f"#{cd}s", b1 - .3, .3, "scale:.5,opacity:0,y:-200", "power3.in")
     H.append("</div>")
 
     # ---------- lignes 1-4 : carte nom + liste à points
@@ -144,7 +146,7 @@ def build(spec, durs, mots):
     a3 = starts[5]; s5 = at(5, .45)
     scene(a3, s5)
     kw = spec["kin"].split(" "); kn = nid("kn")
-    H.append(f'<div class="w" style="top:820px"><div class="sm" id="{kn}a">le</div><div class="kin" style="font-size:{150 if len(spec["kin"]) < 12 else 118}px">' + " ".join(
+    H.append(f'<div class="w" style="top:820px"><div class="sm" id="{kn}a">&nbsp;</div><div class="kin" style="font-size:{150 if len(spec["kin"]) < 12 else 118}px">' + " ".join(
         f'<span id="{kn}{j}" style="display:inline-block">{w}</span>' for j, w in enumerate(kw)) + "</div></div>")
     pop(f"#{kn}a", a3); cue(a3, "type-click.wav", .15)
     for j in range(len(kw)):
@@ -159,10 +161,11 @@ def build(spec, durs, mots):
     H.append(f'<img class="cut gray" id="{bp}" src="cut/{P[2]}.png" style="left:40px;top:620px;width:1000px;height:1300px">')
     H.append(f'<div class="w" id="{bp}t" style="top:330px"><span class="pill" style="font:italic 900 56px InterD;padding:4px 26px 10px">KADIO</span> <span class="sm" style="color:{INK}">fait</span>'
              f'<div class="kin" id="{bp}b" style="font-size:150px;margin-top:6px">{spec["big"]}</div></div>')
-    fin(f"#{bp}", s5, .7, 'scale:1.15,y:120,opacity:0,filter:"blur(18px)"', 'scale:1,y:0,opacity:1,filter:"blur(0px)",ease:"expo.out"')
+    fin(f"#{bp}", s5, .7, 'scale:1.15,y:120,opacity:0,filter:"grayscale(1) contrast(1.12) blur(18px)"', 'scale:1,y:0,opacity:1,filter:"grayscale(1) contrast(1.12) blur(0px)",ease:"expo.out"')
     J.append(f'tl.to("#{bp}",{{scale:1.06,duration:{b5 - s5:.2f},ease:"none"}},{s5 + .7:.3f});')
     pop(f"#{bp}t", s5 + .2, .4, True); cue(s5, "cut_hit_sub.wav", .4); cue(s5 + .2, "pop-bubble.wav", .22)
-    to(f"#{bp}, #{bp}t", b5 - .3, .3, 'opacity:0,filter:"blur(22px)",x:60', "power2.in")
+    to(f"#{bp}t", b5 - .3, .3, 'opacity:0,filter:"blur(22px)",x:60', "power2.in")
+    to(f"#{bp}", b5 - .3, .3, 'opacity:0,filter:"grayscale(1) contrast(1.12) blur(22px)",x:60', "power2.in")
     H.append("</div>")
 
     # ---------- ligne 6 : petite boîte violette d'où sort l'outil + « c'est notre métier »
