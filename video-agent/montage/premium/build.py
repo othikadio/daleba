@@ -3822,6 +3822,16 @@ elif F.startswith("ed_"):
     json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
     json.dump([[round(T - 4.3, 2), round(T - 3.4, 2)]], open(os.path.join(D, "drop.json"), "w"))  # coupure de musique avant le logo
     open(os.path.join(D, "index.html"), "w").write(page("KADIO Network — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
+elif F.startswith("ve_"):
+    # Style « interface lumineuse » (modèle mc-visuals) : musique + bruitages, pas de voix off
+    import sys as _s
+    VE = os.path.join(R, "..", "verre"); _s.path.insert(0, VE); import verre, verre_spec
+    sid = F[3:]; spec = verre_spec.SPEC[sid]
+    shutil.copytree(os.path.join(VE, "clips"), os.path.join(D, "clips"), dirs_exist_ok=True)
+    for f in os.listdir(os.path.join(R, "..", "noir_orange", "photos")): shutil.copy(os.path.join(R, "..", "noir_orange", "photos", f), os.path.join(D, "photos", f))
+    css, body, js, T = verre.build(spec)
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m989", 0.29)))
 elif F.startswith("no_"):
     # Style « noir & orange » (référence TikTok « long discours ») : Kadio Coiffure
     import sys as _s, soundfile as sf, subprocess

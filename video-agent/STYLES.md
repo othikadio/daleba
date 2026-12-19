@@ -1,8 +1,8 @@
 # Studio montage — styles et méthode
 
-## ★★ LES DEUX STYLES PRÉFÉRÉS DE KADIO (depuis le 18 déc. 2026)
+## ★★ LES STYLES PRÉFÉRÉS DE KADIO (depuis le 18 déc. 2026)
 
-Kadio : « Ça va être mes deux styles que j'aime adopter. » → **toute nouvelle vidéo se fait dans l'un de ces deux styles**, sauf demande contraire.
+Kadio : « Ça va être mes deux styles que j'aime adopter. » → **toute nouvelle vidéo se fait dans l’un de ces styles**, sauf demande contraire. 19 déc. : 3ᵉ style ajouté (modèle « interface lumineuse »).
 
 1. **« Éditorial / affiche »** — « C'est exactement comme ça que j'aime les vidéos. » Papier clair, bordeaux, accent rouge,
    découpes N&B, mots révélés au fil de la voix, photos libres de droit en complément.
@@ -12,6 +12,7 @@ Kadio : « Ça va être mes deux styles que j'aime adopter. » → **toute nouve
    sous-titres karaoké, cartes photo couleur, minuteur, pastilles cochées, carte de fin orange ; ton parlé, tutoiement, humour léger.
    Fiche : `styles/noir-orange.md` · moteur : `montage/noir_orange/noir.py` + `serie.py` (`premium/build.py no_<id>`).
    Exemples : `no_n` (« Je vais pas te faire un long discours »), série `no_o1..o10`.
+3. **Interface lumineuse** (verre sombre, pastilles à anneau, barres qui s'allument, logo révélé) — fiche `styles/interface-lumineuse.md`, moteur `montage/verre/verre.py`, `premium/build.py ve_<id>`, série `ve_ve1..ve10`.
 
 Les sections ci-dessous restent valables pour ce qui ne les contredit pas (voix, couverture, message « vendre le résultat »).
 
