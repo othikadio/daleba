@@ -79,3 +79,13 @@
 - 5ᵉ style d'après la vidéo de référence (voix off + typo cinétique), `styles/violet.md`. Photos variées : 3 différentes par vidéo.
 - `exports/kadio-pv_pv{1..10}-publication.mp4` (≈ 21-24 s, −14,5 LUFS). Voix SIWIS (CC BY 4.0).
 - Postiz : pv1 publiée le 18 déc. à 23 h 30 (FB, IG, TikTok) ; pv2–pv10 à 20 h 30 du 19 au 27 déc. (`publication/calendrier-violet.json`).
+
+## KadioCard — 10 vidéos, 5 styles (20 déc. 2026) — terminées, NON programmées
+- Demande : utiliser chacune des 5 vidéos de référence pour présenter kadiocard.org de manières différentes (2 vidéos par style).
+- Violet (voix) : `kv_kc1` carte papier → téléphone, `kv_kc2` fidélité / tampons / rappels. Textes `montage/kadiocard5/scripts.py`.
+- Éditorial (voix) : `ke_k3` KadioCard en 30 secondes, `ke_k4` ton espace commerçant + prix.
+- Showreel (musique) : `kx_kc5` ce que fait KadioCard, `kx_kc6` comment ça marche en 6 étapes.
+- Lecteur / paroles (musique) : `kx_kc7` « Dans leur téléphone », `kx_kc8` « Huit visites ».
+- Assistant (musique) : `kx_kc9` « Comment faire revenir mes clients ? », `kx_kc10` « Combien coûte KadioCard ? » (94 / 268 / 458 $ puis 15 / 39 / 79 $ par mois).
+- Fichiers : `exports/kadio-{kv_kc1,kv_kc2,ke_k3,ke_k4,kx_kc5..kx_kc10}-publication.mp4`. Voix SIWIS (CC BY 4.0).
+- Pas de publication sur les comptes Kadio Coiffure sans accord : demander où publier.

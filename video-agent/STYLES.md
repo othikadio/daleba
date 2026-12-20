@@ -15,6 +15,9 @@ Kadio : « Ça va être mes deux styles que j'aime adopter. » → **toute nouve
 3. **Interface lumineuse** (verre sombre, pastilles à anneau, barres qui s'allument, logo révélé) — fiche `styles/interface-lumineuse.md`, moteur `montage/verre/verre.py`, `premium/build.py ve_<id>`, série `ve_ve1..ve10`.
 4. **Vitrine** (fond clair, un objet qui se transforme : logo → coiffures 3D → carte → tuile couleur → fiche « Réserver ») — fiche `styles/vitrine.md`, moteur `montage/vitrine/vitrine.py`, `premium/build.py vi_<id>`, série `vi_vi1..vi10`.
 5. **Violet** (voix off + typographie cinétique, cartes violettes, silhouette qui sort de la carte, liste à points) — fiche `styles/violet.md`, moteur `montage/violet/violet.py`, `premium/build.py pv_<id>`, série `pv_pv1..pv10`.
+6. **Showreel** (musique seule : pop de notification, pastille, icônes qui volent, bulles de discussion, flèche néon, boîte de saisie qui tape, nuage de photos 3D, liste avec mise au point, nom sur trame) — fiche `styles/showreel.md`, moteur `montage/kcstyles/kcstyles.py` `showreel()`, `premium/build.py kx_<id>`, vidéos KadioCard `kx_kc5`, `kx_kc6`.
+7. **Lecteur / paroles** (musique seule, rose néon sur fond sombre : cartes photo inclinées, lecteur de musique maison, paroles dans des cartes de verre, gros texte sur photo N&B, bulle rose, pochette 3D) — fiche `styles/lecteur.md`, `lecteur()`, `kx_kc7`, `kx_kc8`.
+8. **Assistant** (musique seule, dégradé bleu nuit : phrase aux mots en dégradé + éclats, boîte qui tape une question, réponse + grille d'images, étoile Kadio → nom) — fiche `styles/assistant.md`, `assistant()`, `kx_kc9`, `kx_kc10`.
 
 Les sections ci-dessous restent valables pour ce qui ne les contredit pas (voix, couverture, message « vendre le résultat »).
 

@@ -22,13 +22,13 @@ CSS = BASE_CSS + """
 """
 
 # ---------- texte : remplacements d'affichage (chiffres, marque) ----------
-REPL = [("kadyo coiffure point com", "kadiocoiffure.com"), ("cinq un quatre, neuf un neuf, cinquante-neuf soixante-dix", "514 919-5970"), ("zéro dollar", "0 $"), ("moins vingt", "−20°"), ("vingt-cinq", "25 $"), ("moitié-moitié", "50 / 50"), ("quatre-vingts par jour", "80 $ / jour"), ("vingt-quatre heures", "24 h"),
+REPL = [("kadyo card point org", "kadiocard.org"), ("kadyo card", "KadioCard"), ("quatre-vingt-quatorze dollars", "94 $"), ("quinze dollars", "15 $"), ("huitième", "8ᵉ"), ("kadyo coiffure point com", "kadiocoiffure.com"), ("cinq un quatre, neuf un neuf, cinquante-neuf soixante-dix", "514 919-5970"), ("zéro dollar", "0 $"), ("moins vingt", "−20°"), ("vingt-cinq", "25 $"), ("moitié-moitié", "50 / 50"), ("quatre-vingts par jour", "80 $ / jour"), ("vingt-quatre heures", "24 h"),
         ("quarante-huit heures", "48 h"), ("quatre modules", "4 modules"),
         ("quatre absences", "4 absences"), ("trente jours", "30 jours"), ("sept jours", "7 jours"), ("q r", "QR"), ("kadyo", "Kadio")]
 REPL = [([_n(x) for x in a.split()], b) for a, b in REPL]
 BB = {"de", "a", "avec", "pour", "et", "ou", "dans", "sur", "selon", "avant", "apres", "chez", "jusqua", "qui", "sans", "mais", "puis", "au", "du", "sinon", "si", "jusque"}
 STOP = BB | {"la", "le", "les", "un", "une", "son", "sa", "ses", "ton", "ta", "tes", "votre", "vos", "des", "en", "il", "elle", "on", "tu", "ce", "cest", "lheure", "ne", "pas", "l", "d"}
-KEEP = {"Coiffure", "Kadio", "Network", "Club", "Longueuil", "Élite", "Ambassadeur", "QR"}
+KEEP = {"KadioCard", "Coiffure", "Kadio", "Network", "Club", "Longueuil", "Élite", "Ambassadeur", "QR"}
 
 
 def _k(s):
@@ -236,6 +236,20 @@ OVR = {("c1", "cocon"): ph("mk_famille", "AU CHAUD", "sq", "Chez vous · les enf
        ("c4", "club"): num("11,99 $", "CLUB", "Dès 11,99 $ / mois", "cr"),
        ("p2", "bouclier"): icn("sh", "PROTÉGÉE", "Rabais payés par Kadio")}
 
+KCKEYS = {
+    "kc_papier": ph("kc_d1", "PAPIER", "dot", "Carte papier · direction poubelle"),
+    "kc_scan": ph("kc_d2", "SCAN", "sq", "Le code QR sur ton comptoir"),
+    "kc_tel": tel("kcard", "TÉLÉPHONE", "Ta carte · dans son téléphone"),
+    "kc_noapp": icn("ph", "ZÉRO APP", "Aucune application à installer"),
+    "kc_tampons": num("8ᵉ", "OFFERT", "1 visite = 1 tampon · tu fixes les règles", "star"),
+    "kc_fin": ph("kc_d3", "KADIOCARD", "dot", "La carte qui ne se perd jamais"),
+    "kc_toi": ph("kc_d6", "TOI", "sq", "Ton espace commerçant"),
+    "kc_dash": tel("kdash", "TOUT VOIR", "Scans · cartes ajoutées · visites"),
+    "kc_rappel": icn("bell", "RAPPEL", "Offre Pro · si le client l'a accepté"),
+    "kc_94": num("94 $", "1ER MOIS", "Clé en main · 94 $, 268 $ ou 458 $", "ca$"),
+    "kc_15": num("15 $", "PAR MOIS", "Puis 15 $, 39 $ ou 79 $ par mois", "ca"),
+    "kc_cta": ph("kc_pov1", "CRÉE TA CARTE", "dot", "kadiocard.org"),
+}
 TI = "Prix de départ par mois · taxes incluses"; TS = "À la visite · taxes en sus"
 SKEYS = {
     "club_hook": ph("mk_sourire", "CLUB", "dot", "Club Kadio · abonnement mensuel"),
@@ -389,7 +403,7 @@ class Ctx:
 
     def header(self, t0, sub):
         i = self.nid("h")
-        br = "COIFFURE" if getattr(self, "salon", False) else "NETWORK"
+        br = "CARD" if getattr(self, "kc", False) else ("COIFFURE" if getattr(self, "salon", False) else "NETWORK")
         self.H.append(f'<div class="hd" id="{i}">KADIO<br>{br}<small>{sub}</small></div>')
         self.J.append(f'fin("#{i}",{t0},.5,{{opacity:0,y:-14}},{{opacity:1,y:0,ease:"power2.out"}});')
 
@@ -414,7 +428,16 @@ class Ctx:
 
     def phone(self, scr, t0, dark, close=False):
         i = self.nid("ph"); fill = "#f2f0ec"
+        BG = "#6e1023"
         S = {
+            "kcard": f'<rect x="30" y="120" width="330" height="210" rx="22" fill="{BG}"/><text x="56" y="160" font-family="IS" font-weight="600" font-size="16" letter-spacing="3" fill="#f3dfe3">KADIO CARD</text>'
+                     f'<text x="56" y="215" font-family="ID" font-weight="900" font-size="34" fill="#fff">Atelier Lumière</text><text x="56" y="255" font-family="IS" font-weight="600" font-size="15" letter-spacing="2" fill="#f3dfe3">5 / 8 VISITES</text>'
+                     + "".join(f'<circle cx="{66 + 34 * q}" cy="290" r="11" fill="{"#fff" if q < 5 else "none"}" stroke="#fff" stroke-width="2"/>' for q in range(8))
+                     + f'<text x="44" y="420" font-family="IS" font-weight="600" font-size="22" letter-spacing="3" fill="{INK}" opacity=".6">AJOUTÉE AU TÉLÉPHONE</text>'
+                     + "".join(f'<rect x="44" y="{460 + 86 * q}" width="302" height="66" rx="33" fill="none" stroke="{INK}" stroke-width="3" opacity=".55"/><text x="195" y="{502 + 86 * q}" text-anchor="middle" font-family="IS" font-weight="600" font-size="24" fill="{INK}">{t}</text>' for q, t in enumerate(["Appeler", "Écrire", "Itinéraire"])),
+            "kdash": f'<text x="44" y="150" font-family="IS" font-weight="600" font-size="24" letter-spacing="4" fill="{INK}" opacity=".6">TON ESPACE</text>'
+                     + "".join(f'<rect x="44" y="{190 + 120 * q}" width="302" height="100" rx="20" fill="none" stroke="{RED if q == 3 else INK}" stroke-width="3" opacity="{1 if q == 3 else .55}"/><text x="70" y="{250 + 120 * q}" font-family="IS" font-weight="600" font-size="26" fill="{INK}">{t}</text>' for q, t in enumerate(["Scans", "Cartes ajoutées", "Visites", "Prochain rappel"]))
+                     + "".join(f'<rect x="{250 + 22 * j}" y="{240 + 120 * q - 8 * j}" width="14" height="{14 + 8 * j}" fill="{RED if q == 3 else INK}" opacity=".8"/>' for q in range(3) for j in range(4)),
             "intro": f'<text x="195" y="190" text-anchor="middle" font-family="ID" font-weight="900" font-size="64" fill="{INK}" letter-spacing="-2">kadio<tspan fill="{RED}">.</tspan></text>'
                      f'<g fill="none" stroke="{INK}" stroke-width="3" opacity=".55"><rect x="44" y="260" width="302" height="74" rx="37"/><rect x="44" y="360" width="302" height="74" rx="37"/><rect x="44" y="460" width="302" height="74" rx="37"/></g>'
                      f'<rect x="44" y="600" width="302" height="92" rx="46" fill="{RED}"/><text x="195" y="657" text-anchor="middle" font-family="IS" font-weight="600" font-size="28" letter-spacing="4" fill="#f7f5f1">RÉSERVER</text>',
@@ -440,7 +463,7 @@ class Ctx:
 
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-IMGDIRS = [os.path.join(_HERE, "edimg"), os.path.join(_HERE, "..", "serie_salon", "img")]
+IMGDIRS = [os.path.join(_HERE, "edimg"), os.path.join(_HERE, "..", "serie_salon", "img"), os.path.join(_HERE, "..", "vitrine", "cut")]
 
 
 def imgpath(f):
@@ -519,7 +542,7 @@ def hero(C, v, key, a, b, k, dk, ink):
 
 def build(sid, spec, durs, mots):
     C = Ctx(sum(map(ord, sid))); H, J = C.H, C.J
-    partner = sid.startswith("p"); salon = sid.startswith("s"); C.salon = salon; N = len(spec["lignes"])
+    partner = sid.startswith("p"); kc = sid.startswith("k"); salon = sid.startswith("s") or kc; C.salon = salon; C.kc = kc; N = len(spec["lignes"])
     S, t = [], .5
     for d in durs: S.append(round(t, 2)); t += d + .45
     TE = round(t + .1, 2); T = round(TE + 4.2, 2)
@@ -528,7 +551,7 @@ def build(sid, spec, durs, mots):
     g = 0; prev_push = False; nshots = 0
     for li, ((text, key), d) in enumerate(zip(spec["lignes"], durs)):
         la = 0 if li == 0 else round(S[li] - .22, 2); lb = round(S[li + 1] - .22, 2) if li + 1 < N else TE
-        v = dict(OVR.get((sid, key)) or (SKEYS.get(key) if salon else None) or KEYS[key])
+        v = dict(OVR.get((sid, key)) or (KCKEYS.get(key) if kc else None) or (SKEYS.get(key) if salon else None) or KEYS[key])
         ch = chunks(tokens(text, mots.get(f"{sid}_{li}", [])))
         # groupes de mots -> plans de 1,5 à 3 s
         shots, cur = [], [ch[0]]
@@ -552,7 +575,7 @@ def build(sid, spec, durs, mots):
             fs1 = 300 if len(w1) > 6 else 380
             C.bgt(w1, -40, 1170, fs1, a, b, dx=-(160 + 20 * len(w1)), ol=dk)
             C.bgt(w1, -600, 1170 + int(fs1 * .82), fs1, a, b, dx=160 + 20 * len(w1), ol=dk)
-            if dk: C.lab("Kadio Coiffure — Longueuil" if salon else "Kadio Network — " + ("partenaires" if partner else "clients"), 76, 250, a + .15)
+            if dk: C.lab("KadioCard — commerçants" if kc else "Kadio Coiffure — Longueuil" if salon else "Kadio Network — " + ("partenaires" if partner else "clients"), 76, 250, a + .15)
             else: C.header(a + .1, spec["titre"])
             C.lab(f"N°{vnum:02d} — {li + 1:02d}/{N:02d}", 76, 250, a + .2, al="right")
             C.lab(v["lab"], 76, 1520, a + .4)
@@ -578,9 +601,9 @@ def build(sid, spec, durs, mots):
     i = C.nid("lg"); H.append(f'<div class="ab" id="{i}" style="left:0;right:0;top:700px;text-align:center;font:700 200px ID;letter-spacing:-.06em">kadio<span style="color:{RED}">.</span></div>')
     J.append(f'fin("#{i}",{a + .5},.9,{{opacity:0,scale:.92,filter:"blur(14px)"}},{{opacity:1,scale:1,filter:"blur(0px)",ease:"expo.out"}});cue({a + .5},"cut_hit_sub.wav",.32);')
     if salon:
-        i = C.nid("sb"); H.append(f'<div class="ab" id="{i}" style="left:0;right:0;top:930px;text-align:center;font:600 40px IS;letter-spacing:.42em">COIFFURE</div>')
+        i = C.nid("sb"); H.append(f'<div class="ab" id="{i}" style="left:0;right:0;top:930px;text-align:center;font:600 40px IS;letter-spacing:.42em">{'CARD' if kc else 'COIFFURE'}</div>')
         J.append(f'fin("#{i}",{a + .9},.5,{{opacity:0,letterSpacing:"0.8em"}},{{opacity:1,letterSpacing:"0.42em",ease:"power3.out"}});')
-        tag = ("ta coiffure,", "à ta façon.")
+        tag = ("ta carte,", "dans leur téléphone.") if kc else ("ta coiffure,", "à ta façon.")
         ty = 1030
     else:
         tag = ("ton talent mérite", "d'être découvert.") if partner else ("votre coiffure,", "à votre façon.")
@@ -590,10 +613,14 @@ def build(sid, spec, durs, mots):
     i = C.nid("ul"); H.append(f'<div class="ab" id="{i}" style="left:440px;top:{ty + 100}px;width:200px;height:4px;background:{RED};transform-origin:0 50%"></div>')
     J.append(f'fin("#{i}",{a + 1.9},.6,{{scaleX:0}},{{scaleX:1,ease:"power3.inOut"}});')
     if partner or salon:
-        lbl = "Réserve ta place" if salon else "Devenir partenaire"; cy = 1210 if salon else 1140
+        lbl = "Crée ta carte" if kc else "Réserve ta place" if salon else "Devenir partenaire"; cy = 1210 if salon else 1140
         i = C.nid("cta"); H.append(f'<div class="ab" id="{i}" style="left:0;right:0;top:{cy}px;text-align:center"><span style="display:inline-block;padding:22px 54px;border-radius:999px;background:{RED};color:#f7f5f1;font:600 34px IS;letter-spacing:.12em;text-transform:uppercase">{lbl}</span></div>')
         J.append(f'fin("#{i}",{a + 2.2},.6,{{opacity:0,scale:.85}},{{opacity:1,scale:1,ease:"back.out(1.8)"}});cue({a + 2.2},"pop-bubble.wav",.2);')
-    if salon:
+    if kc:
+        C.lab("kadiocard.org", 0, 1370, a + 2.4, al="center", extra="letter-spacing:.32em;font-size:32px")
+        C.lab("1er mois clé en main dès 94 $ · puis dès 15 $ / mois", 0, 1430, a + 2.6, al="center", extra="letter-spacing:.12em;font-size:24px")
+        C.lab("KadioCard — 2026", 76, 250, a + .3); C.lab("Pour les commerçants", 76, 250, a + .4, al="right")
+    elif salon:
         C.lab("kadiocoiffure.com", 0, 1370, a + 2.4, al="center", extra="letter-spacing:.32em;font-size:28px")
         C.lab("514 919-5970", 0, 1420, a + 2.55, al="center", extra="letter-spacing:.32em;font-size:28px")
         C.lab("615 Antoinette-Robidoux · Longueuil", 0, 1470, a + 2.7, al="center", extra="letter-spacing:.2em;font-size:24px")

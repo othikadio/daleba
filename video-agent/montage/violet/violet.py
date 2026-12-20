@@ -32,6 +32,8 @@ body { background: #e9e8eb; }
 """
 
 ICON = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#5a2d6e" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg>'
+QR = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#5a2d6e"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="14" width="8" height="8" rx="1.5"/><rect x="4.5" y="4.5" width="3" height="3" fill="#fff"/><rect x="16.5" y="4.5" width="3" height="3" fill="#fff"/><rect x="4.5" y="16.5" width="3" height="3" fill="#fff"/><rect x="14" y="14" width="3" height="3"/><rect x="19" y="14" width="3" height="3"/><rect x="16.5" y="16.5" width="3" height="3"/><rect x="14" y="19" width="3" height="3"/><rect x="19" y="19" width="3" height="3"/></svg>'
+ICONS = {"ciseaux": ICON, "qr": QR}
 
 
 def build(spec, durs, mots):
@@ -59,6 +61,8 @@ def build(spec, durs, mots):
     W = lambda i: [(w, starts[i] + a, starts[i] + b) for w, a, b in mots[i]]   # mots en temps absolu
     def at(i, frac): return starts[i] + durs[i] * frac
     P = spec["photos"]
+    g = lambda k, d: spec.get(k, d)
+    E = spec.get("end", ["Kadio", "COIFFURE", "kadiocoiffure.com", "514 919-5970", "615 Antoinette-Robidoux · Longueuil"])
 
     H.append('<div id="bg" class="a"></div>')
     # lignes pointillées qui dérivent
@@ -68,7 +72,7 @@ def build(spec, durs, mots):
     T = round(tend + 2.6, 2)
     for j in range(3):
         J.append(f'tl.fromTo("#dl{j}",{{strokeDashoffset:0,x:0}},{{strokeDashoffset:{-600 - j * 200},x:{(-1) ** j * 60},duration:{T},ease:"none"}},0);')
-    H.append('<div class="wm" id="wm"><b>Kadio Coiffure</b>@kadiocoiffure</div>')
+    H.append(f'<div class="wm" id="wm"><b>{g("wm1", "Kadio Coiffure")}</b>{g("wm2", "@kadiocoiffure")}</div>')
 
     # ---------- ligne 0a : accroche (petits mots gris puis pastille violette)
     ws = W(0); split = at(0, .5)
@@ -97,7 +101,7 @@ def build(spec, durs, mots):
     H.append(f'<div class="card" id="{cd}" style="left:250px;top:620px;width:580px;height:780px"></div>')
     H.append(f'<div class="a" style="left:250px;top:0;width:580px;height:1130px;overflow:hidden"><img class="cut sil" id="{cd}s" src="cut/{P[0]}.png" style="left:-20px;top:330px;width:620px;height:900px"></div>')
     fz = 112 if len(spec["fix"]) <= 12 else 84
-    H.append(f'<div class="w" id="{cd}t" style="top:{1170 if fz == 112 else 1150}px;left:270px;right:270px;color:#fff"><div style="font:italic 700 40px InterD;color:#d9cce0">un seul salon peut</div><div style="font:italic 900 {fz}px InterD;letter-spacing:-.05em;line-height:.95">{spec["fix"]}</div></div>')
+    H.append(f'<div class="w" id="{cd}t" style="top:{1170 if fz == 112 else 1150}px;left:270px;right:270px;color:#fff"><div style="font:italic 700 40px InterD;color:#d9cce0">{g("pref", "un seul salon peut")}</div><div style="font:italic 900 {fz}px InterD;letter-spacing:-.05em;line-height:.95">{spec["fix"]}</div></div>')
     fin(f"#{cd}", a1, .5, 'scaleY:.15,scaleX:.6,opacity:0', 'scaleY:1,scaleX:1,opacity:1,ease:"expo.out"')
     fin(f"#{cd}s", a1 + .18, .7, 'y:420,opacity:0', 'y:0,opacity:1,ease:"expo.out"')
     pop(f"#{cd}t", a1 + .45, .45, True)
@@ -111,10 +115,10 @@ def build(spec, durs, mots):
     scene(a2, b2)
     nc = nid("nc")
     H.append(f'<div class="card" id="{nc}" style="left:110px;top:520px;width:860px;height:440px;overflow:hidden"></div>')
-    H.append(f'<div class="w" id="{nc}t1" style="top:610px;color:#fff;font-size:150px;text-align:left;left:150px">Kadio</div>')
+    H.append(f'<div class="w" id="{nc}t1" style="top:610px;color:#fff;font-size:150px;text-align:left;left:150px">{g("n1", "Kadio")}</div>')
     H.append(f'<img class="cut gray" id="{nc}p" src="cut/{P[1]}.png" style="left:560px;top:330px;width:400px;height:630px">')
-    H.append(f'<div class="w" id="{nc}t2" style="top:760px;color:#fff;font-size:118px;text-align:left;left:150px">Coiffure</div>')
-    H.append(f'<div class="a" id="{nc}u" style="left:156px;top:900px;font:700 32px InterD;color:#d9cce0">Longueuil · Rive-Sud</div>')
+    H.append(f'<div class="w" id="{nc}t2" style="top:760px;color:#fff;font-size:118px;text-align:left;left:150px">{g("n2", "Coiffure")}</div>')
+    H.append(f'<div class="a" id="{nc}u" style="left:156px;top:900px;font:700 32px InterD;color:#d9cce0">{g("sub", "Longueuil · Rive-Sud")}</div>')
     fin(f"#{nc}", a2, .5, 'scaleX:.2,scaleY:.3,opacity:0', 'scaleX:1,scaleY:1,opacity:1,ease:"expo.out"')
     fin(f"#{nc}t1", a2 + .15, .45, 'x:-80,opacity:0,filter:"blur(14px)"', 'x:0,opacity:1,filter:"blur(0px)",ease:"expo.out"')
     fin(f"#{nc}t2", a2 + .25, .45, 'x:-80,opacity:0,filter:"blur(14px)"', 'x:0,opacity:1,filter:"blur(0px)",ease:"expo.out"')
@@ -159,7 +163,7 @@ def build(spec, durs, mots):
     scene(s5, b5)
     bp = nid("bp")
     H.append(f'<img class="cut gray" id="{bp}" src="cut/{P[2]}.png" style="left:40px;top:620px;width:1000px;height:1300px">')
-    H.append(f'<div class="w" id="{bp}t" style="top:330px"><span class="pill" style="font:italic 900 56px InterD;padding:4px 26px 10px">KADIO</span> <span class="sm" style="color:{INK}">fait</span>'
+    H.append(f'<div class="w" id="{bp}t" style="top:330px"><span class="pill" style="font:italic 900 56px InterD;padding:4px 26px 10px">{g("pill", "KADIO")}</span> <span class="sm" style="color:{INK}">{g("big_s", "fait")}</span>'
              f'<div class="kin" id="{bp}b" style="font-size:150px;margin-top:6px">{spec["big"]}</div></div>')
     fin(f"#{bp}", s5, .7, 'scale:1.15,y:120,opacity:0,filter:"grayscale(1) contrast(1.12) blur(18px)"', 'scale:1,y:0,opacity:1,filter:"grayscale(1) contrast(1.12) blur(0px)",ease:"expo.out"')
     J.append(f'tl.to("#{bp}",{{scale:1.06,duration:{b5 - s5:.2f},ease:"none"}},{s5 + .7:.3f});')
@@ -172,9 +176,9 @@ def build(spec, durs, mots):
     a6, b6 = starts[6], starts[7] - .02
     scene(a6, b6)
     bx = nid("bx")
-    H.append(f'<div class="a" id="{bx}i" style="left:430px;top:640px;width:220px;height:220px">{ICON}</div>')
+    H.append(f'<div class="a" id="{bx}i" style="left:430px;top:640px;width:220px;height:220px">{ICONS[g("ic", "ciseaux")]}</div>')
     H.append(f'<div class="card" id="{bx}" style="left:300px;top:780px;width:480px;height:190px;border-radius:36px"></div>')
-    H.append(f'<div class="w" id="{bx}t" style="top:1040px"><div class="sm">c\'est notre</div><div class="kin" style="font-size:150px">métier</div></div>')
+    H.append(f'<div class="w" id="{bx}t" style="top:1040px"><div class="sm">{g("m1", "c\'est notre")}</div><div class="kin" style="font-size:150px">{g("m2", "métier")}</div></div>')
     fin(f"#{bx}", a6, .45, 'scaleX:.3,opacity:0', 'scaleX:1,opacity:1,ease:"expo.out"')
     J.append(f'tl.set("#{bx}i",{{filter:"drop-shadow(0 20px 30px rgba(74,34,89,.5))"}},0);')
     fin(f"#{bx}i", a6 + .15, .55, 'y:180,opacity:0,rotation:-30', 'y:0,opacity:1,rotation:0,ease:"back.out(1.6)"')
@@ -186,8 +190,8 @@ def build(spec, durs, mots):
     a7 = starts[7]; e7 = tend
     scene(a7, e7)
     fb = nid("fb")
-    H.append(f'<div class="w" style="top:780px"><div class="sm" id="{fb}a">on te fait</div><div class="kin" id="{fb}b" style="font-size:140px">quelque chose</div>'
-             f'<div style="margin-top:14px"><span class="pill" id="{fb}c" style="font:italic 900 58px InterD;padding:4px 30px 12px">de beau ?</span></div></div>')
+    H.append(f'<div class="w" style="top:780px"><div class="sm" id="{fb}a">{g("e1", "on te fait")}</div><div class="kin" id="{fb}b" style="font-size:140px">{g("e2", "quelque chose")}</div>'
+             f'<div style="margin-top:14px"><span class="pill" id="{fb}c" style="font:italic 900 58px InterD;padding:4px 30px 12px">{g("e3", "de beau ?")}</span></div></div>')
     w7 = W(7); n7 = len(w7)
     pop(f"#{fb}a", a7 + .05); pop(f"#{fb}b", w7[min(4, n7 - 1)][1] if n7 > 4 else at(7, .4), .45, True); pop(f"#{fb}c", w7[-2][1] if n7 > 2 else at(7, .75), .45, True)
     cue(a7 + .05, "type-click.wav", .15); cue(at(7, .4), "pop-bubble.wav", .22); cue(at(7, .78), "pop-bubble.wav", .25)
@@ -197,9 +201,9 @@ def build(spec, durs, mots):
     scene(e7, T + 1)
     lg = nid("lg")
     H.append(f'<div class="card" id="{lg}c" style="left:140px;top:640px;width:800px;height:560px"></div>'
-             f'<div class="w" id="{lg}" style="top:720px;color:#fff"><div style="font-size:170px">Kadio</div><div style="font:700 44px InterD;letter-spacing:.4em;color:#d9cce0;font-style:normal">COIFFURE</div>'
-             f'<div style="font:700 40px InterD;margin-top:60px;font-style:normal">kadiocoiffure.com</div><div style="font:900 52px InterD;margin-top:16px;font-style:normal">514 919-5970</div></div>'
-             f'<div class="a" id="{lg}a" style="left:0;right:0;top:1250px;text-align:center;font:700 34px InterD;color:#6b6371">615 Antoinette-Robidoux · Longueuil</div>')
+             f'<div class="w" id="{lg}" style="top:720px;color:#fff"><div style="font-size:170px">{E[0]}</div><div style="font:700 44px InterD;letter-spacing:.4em;color:#d9cce0;font-style:normal">{E[1]}</div>'
+             f'<div style="font:700 40px InterD;margin-top:60px;font-style:normal">{E[2]}</div><div style="font:900 52px InterD;margin-top:16px;font-style:normal">{E[3]}</div></div>'
+             f'<div class="a" id="{lg}a" style="left:0;right:0;top:1250px;text-align:center;font:700 34px InterD;color:#6b6371">{E[4]}</div>')
     fin(f"#{lg}c", e7, .5, 'scaleY:.2,scaleX:.5,opacity:0', 'scaleY:1,scaleX:1,opacity:1,ease:"expo.out"')
     pop(f"#{lg}", e7 + .15, .5, True); fin(f"#{lg}a", e7 + .5, .4, 'opacity:0,y:20', 'opacity:1,y:0')
     cue(e7, "cut_hit_sub.wav", .45); cue(e7 + .15, "sparkle.wav", .25)

@@ -1,0 +1,110 @@
+[
+{
+"text": "Ton client scanne le code, et entre son nom.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/kc1_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Ton client scanne le code, et entre son nom.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/kc1_2_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Un tampon à chaque visite.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/kc2_2_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Un tampon à chaque visite.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/kc2_2_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Puis dès quinze dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/k4_4_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Puis dès quinze dollars par mois.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/k4_4_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Crée ta carte sur Kadio Card point org.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/cta0_s31.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 31,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Crée ta carte sur Kadio Card point org.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/cta0_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Crée ta carte sur Kadio Card point org.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/cta0_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Crée ta carte, sur Kadyo Carde, point org.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/cta1_s31.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 31,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Crée ta carte, sur Kadyo Carde, point org.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/cta1_s7.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 7,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+},
+{
+"text": "Crée ta carte, sur Kadyo Carde, point org.",
+"out": "/home/user/daleba/video-agent/montage/kadiocard5/vo/alt/cta1_s11.wav",
+"ref": "/home/user/daleba/video-agent/montage/lancement/vo/ref_siwis_real.wav",
+"seed": 11,
+"ex": 0.55,
+"cfg": 0.45,
+"temp": 0.75
+}
+]

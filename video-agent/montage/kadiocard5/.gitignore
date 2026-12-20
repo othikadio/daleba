@@ -1,0 +1,5 @@
+__pycache__/
+vo/*.wav
+vo/*.txt
+couv/
+vo/alt/

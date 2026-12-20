@@ -3841,6 +3841,46 @@ elif F.startswith("vi_"):
     css, body, js, T = vitrine.build(spec)
     json.dump([], open(os.path.join(D, "vo.json"), "w"))
     open(os.path.join(D, "index.html"), "w").write(page("Kadio Coiffure — " + spec["titre"], css, body, js, T, ("m1068", 0.07)))
+elif F.startswith("kx_"):
+    # KadioCard « musique seule » : styles showreel / lecteur / assistant (montage/kcstyles)
+    import sys as _s
+    KX = os.path.join(R, "..", "kcstyles"); _s.path.insert(0, KX); import kcstyles, kc_spec
+    sid = F[3:]; spec = kc_spec.SPEC[sid]; fn, mus = kcstyles.BUILD[spec["style"]]
+    os.makedirs(os.path.join(D, "img"), exist_ok=True)
+    for pre, dd in (("kcv_", "kcviral/img"), ("kcs_", "kcserie/img")):
+        for f in os.listdir(os.path.join(R, "..", dd)):
+            if f.endswith(".png"): shutil.copy(os.path.join(R, "..", dd, f), os.path.join(D, "img", pre + f))
+    css, body, js, T = fn(spec)
+    json.dump([], open(os.path.join(D, "vo.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("KadioCard — " + spec["titre"], css, body, js, round(T, 2), mus))
+elif F.startswith("ke_"):
+    # KadioCard en style « éditorial / affiche » (moteur serie_network/edito.py, sid k3, k4)
+    import sys as _s, soundfile as sf
+    SN = os.path.join(R, "..", "serie_network"); KC = os.path.join(R, "..", "kadiocard5"); _s.path.insert(0, SN); _s.path.insert(0, KC)
+    import edito, scripts as kcs
+    sid = F[3:]; spec = kcs.E[sid]; durs = []
+    for i in range(len(spec["lignes"])):
+        w = os.path.join(KC, "vo", f"{sid}_{i}_v.wav"); shutil.copy(w, os.path.join(D, f"l{i}.wav")); durs.append(sf.info(w).duration)
+    for dd in (os.path.join(SN, "edimg"), os.path.join(R, "..", "vitrine", "cut")):
+        for f in os.listdir(dd):
+            if f.endswith((".png", ".jpg")) and (dd.endswith("edimg") or f.startswith("kc_")): shutil.copy(os.path.join(dd, f), os.path.join(D, f))
+    css, body, js, VO, T = edito.build(sid, spec, durs, json.load(open(os.path.join(KC, "mots.json"))))
+    json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
+    json.dump([[round(T - 4.3, 2), round(T - 3.4, 2)]], open(os.path.join(D, "drop.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("KadioCard — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
+elif F.startswith("kv_"):
+    # KadioCard en style « violet » (voix off + typo cinétique)
+    import sys as _s, soundfile as sf
+    PV = os.path.join(R, "..", "violet"); KC = os.path.join(R, "..", "kadiocard5"); _s.path.insert(0, PV); _s.path.insert(0, KC)
+    import violet, scripts as kcs
+    sid = F[3:]; spec = kcs.V[sid]; mo = json.load(open(os.path.join(KC, "mots.json"))); durs = []
+    for i in range(len(spec["l"])):
+        w = os.path.join(KC, "vo", f"{sid}_{i}_v.wav"); shutil.copy(w, os.path.join(D, f"l{i}.wav")); durs.append(sf.info(w).duration)
+    shutil.copytree(os.path.join(R, "..", "vitrine", "cut"), os.path.join(D, "cut"), dirs_exist_ok=True)
+    spec = dict(spec, wm1="KadioCard", wm2="kadiocard.org")
+    css, body, js, VO, T = violet.build(spec, durs, [mo[f"{sid}_{i}"] for i in range(len(durs))])
+    json.dump(VO, open(os.path.join(D, "vo.json"), "w"))
+    open(os.path.join(D, "index.html"), "w").write(page("KadioCard — " + spec["titre"], css, body, js, T, ("m699", 0.6)))
 elif F.startswith("pv_"):
     # Style « violet » (voix off + typographie cinétique, cartes violettes) : Kadio Coiffure
     import sys as _s, soundfile as sf
