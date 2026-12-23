@@ -89,3 +89,6 @@
 - Assistant (musique) : `kx_kc9` « Comment faire revenir mes clients ? », `kx_kc10` « Combien coûte KadioCard ? » (94 / 268 / 458 $ puis 15 / 39 / 79 $ par mois).
 - Fichiers : `exports/kadio-{kv_kc1,kv_kc2,ke_k3,ke_k4,kx_kc5..kx_kc10}-publication.mp4`. Voix SIWIS (CC BY 4.0).
 - Pas de publication sur les comptes Kadio Coiffure sans accord : demander où publier.
+
+## Pub « l'essentiel » (23 déc. 2026)
+- `montage/pub_essentiel/monter.py` → `exports/kadio-pub-essentiel.mp4` (18,4 s) : séquences du salon coupées sur le rythme, sans texte, sans voix ni son d'origine, musique trap m476 (Mixkit). Non programmée.
