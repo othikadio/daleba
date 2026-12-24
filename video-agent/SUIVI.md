@@ -92,3 +92,8 @@
 
 ## Pub « l'essentiel » (23 déc. 2026)
 - `montage/pub_essentiel/monter.py` → `exports/kadio-pub-essentiel.mp4` (18,4 s) : séquences du salon coupées sur le rythme, sans texte, sans voix ni son d'origine, musique trap m476 (Mixkit). Non programmée.
+
+## Style « prestation » : exemple twists (24 déc. 2026)
+- `montage/prestations/` → `exports/kadio-twists-prestation.mp4` (13,7 s, 123 BPM, m130). Texte derrière la tête (détourage RVM), trait lumineux, tuile, cercle avec fiches, réservation.
+- Étapes : images de la vidéo dans `A/` et `T/`, `mat.py` (rvm_resnet50_fp32.onnx), `prep.py`, copier `index.html` dans `W/` avec les polices, `rendre.cjs W out i/4`, `mixer.py out sortie.mp4`.
+- En attente de l'avis du client avant de décliner les autres prestations. Non programmée.
