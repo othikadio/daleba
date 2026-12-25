@@ -97,3 +97,6 @@
 - `montage/prestations/` → `exports/kadio-twists-prestation.mp4` (13,7 s, 123 BPM, m130). Texte derrière la tête (détourage RVM), trait lumineux, tuile, cercle avec fiches, réservation.
 - Étapes : images de la vidéo dans `A/` et `T/`, `mat.py` (rvm_resnet50_fp32.onnx), `prep.py`, copier `index.html` dans `W/` avec les polices, `rendre.cjs W out i/4`, `mixer.py out sortie.mp4`.
 - En attente de l'avis du client avant de décliner les autres prestations. Non programmée.
+
+## Récap Joyeux Noël (25 déc. 2026)
+- `montage/prestations/noel.html` + `noel_photos.py` + `mixer_noel.py` → `exports/kadio-joyeux-noel.mp4` (20 s, 120 BPM, christmas-dance). Style « prestation » : 10 coiffures en boules de Noël, puis sapin, puis néon du salon. Non publiée.
