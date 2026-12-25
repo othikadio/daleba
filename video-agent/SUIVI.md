@@ -100,3 +100,4 @@
 
 ## Récap Joyeux Noël (25 déc. 2026)
 - `montage/prestations/noel.html` + `noel_photos.py` + `mixer_noel.py` → `exports/kadio-joyeux-noel.mp4` (20 s, 120 BPM, christmas-dance). Style « prestation » : 10 coiffures en boules de Noël, puis sapin, puis néon du salon. Non publiée.
+- Publiée le 25 déc. 2026 vers 12 h 08 via Postiz (FB, IG, TikTok du salon) : `publication/calendrier-noel.json`.

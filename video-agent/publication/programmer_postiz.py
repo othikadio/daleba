@@ -12,7 +12,7 @@ TITLES = {"kadio-menu-v1-abonnements.mp4": "Club Kadio : tes abonnements coiffur
 for i in which:
     p = cal["posts"][i]; u = up[p["video"]]
     date = datetime.fromisoformat(p["date"]).replace(tzinfo=ZoneInfo(cal["fuseau"])).astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    media = [{"id": u["id"], "path": u["path"], "thumbnailTimestamp": 4000}]
+    media = [{"id": u["id"], "path": u["path"], "thumbnailTimestamp": p.get("couverture_ms", 4000)}]
     val = [{"content": p["texte"], "image": media}]
     if MODE == "now": date = datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     body = {"type": MODE, "date": date, "shortLink": False, "tags": [], "posts": [
