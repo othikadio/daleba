@@ -107,3 +107,9 @@
 - Vrai logo KADIO (mot en Cormorant 700, noir sur rond blanc), redessiné depuis la capture envoyée : `public/assets/logo-kadio-rond.png`. L'emblème au masque n'est plus à utiliser pour Network.
 - Musique Mixkit 614 dès 29,85 s (montée à 69,85 s = 40,00 s du film). Fauteuil : Mixkit 43236. Personnes générées par IA (`montage/lancement/vid`). Voix : base SIWIS (CC BY 4.0), prise 11, vitesse x1,1. Carte : Natural Earth (domaine public).
 - Non publié. À la publication : CONTENU_IA=1 et crédit de la voix.
+
+## Film KADIO Network v2 (29 déc. 2026) — remplace la version de 45 s
+- `exports/kadio-network-film-v2.mp4` : 74 s, 1080x1920, style « Noël / prestation », texte fourni par le client, site KADIO.CA. Sources : `montage/network_film/v2/` (mixer.py avec GAIN=5.7).
+- Logo = le mot KADIO seul, sans rond : `public/assets/logo-kadio-blanc.png` et `logo-kadio-noir.png`.
+- Clips IA : `lancement/vid` (a, d1, d2, e1, f), `kcviral/vid` (d3, d4, d5), `kcserie/vid/Q` ; photos réelles du salon et des coiffures. Voix base SIWIS (CC BY 4.0). Musique Mixkit 614.
+- Non publié. À la publication : CONTENU_IA=1 et crédit de la voix.
