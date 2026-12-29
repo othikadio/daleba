@@ -101,3 +101,9 @@
 ## Récap Joyeux Noël (25 déc. 2026)
 - `montage/prestations/noel.html` + `noel_photos.py` + `mixer_noel.py` → `exports/kadio-joyeux-noel.mp4` (20 s, 120 BPM, christmas-dance). Style « prestation » : 10 coiffures en boules de Noël, puis sapin, puis néon du salon. Non publiée.
 - Publiée le 25 déc. 2026 vers 12 h 08 via Postiz (FB, IG, TikTok du salon) : `publication/calendrier-noel.json`.
+
+## Film de lancement KADIO NETWORK (29 déc. 2026)
+- `exports/kadio-network-lancement.mp4` : 45 s, 1080x1920. Sources : `montage/network_film/` (index.html = scènes, voix.py = découpe et calage de la voix, mixer.py avec GAIN=2.2).
+- Vrai logo KADIO (mot en Cormorant 700, noir sur rond blanc), redessiné depuis la capture envoyée : `public/assets/logo-kadio-rond.png`. L'emblème au masque n'est plus à utiliser pour Network.
+- Musique Mixkit 614 dès 29,85 s (montée à 69,85 s = 40,00 s du film). Fauteuil : Mixkit 43236. Personnes générées par IA (`montage/lancement/vid`). Voix : base SIWIS (CC BY 4.0), prise 11, vitesse x1,1. Carte : Natural Earth (domaine public).
+- Non publié. À la publication : CONTENU_IA=1 et crédit de la voix.
