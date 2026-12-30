@@ -10,8 +10,8 @@ E+=[('cut_hit_sub',c(3)+.35,-14),('pop-hard',c(4),-20),('pop-hard',c(4,1),-20),(
 ('pop-hard',c(15),-20),('pop-hard',c(15,1),-20),('chime',c(15,2)+.4,-17),('whoosh-cine',S(16)-.5,-13),('cut_hit_sub',c(16)-.1,-13),('chime',V[16]['e']+.2,-15)]
 noir=im=='noir';A=['-f','lavfi','-i',f'color=black:s=108x192:r=30:d={END}'] if noir else ['-framerate','30','-i',im+'/%04d.jpg']
 a=['ffmpeg','-v','error','-y',*A,'-ss',str(round(69.85-K,2)),'-t',str(END),'-i',mu,'-i',vo]
-f=[f"[1:a]aresample=48000,volume='if(lt(t,{K-.1}),1.3,if(lt(t,{K+2.5}),1,.75))':eval=frame,afade=t=in:d=1,afade=t=out:st={END-1.6}:d=1.6[m]",
-"[2:a]aresample=48000,asplit[v0][k];[v0]aformat=channel_layouts=stereo,aecho=1:.18:38|61:.10|.06,volume=2.7[v];[m][k]sidechaincompress=threshold=.02:ratio=9:attack=40:release=500[md]"]
-for i,(n,t,g) in enumerate(E): a+=['-i',F+n+'.wav'];f.append(f'[{i+3}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g}dB,adelay={int(max(0,t)*1000)}:all=1[e{i}]')
+f=[f"[1:a]aresample=48000,volume='if(lt(t,{K-.1}),.62,if(lt(t,{K+1.2}),.55,.29))':eval=frame,afade=t=in:d=1,afade=t=out:st={END-1.6}:d=1.6[m]",
+"[2:a]aresample=48000,asplit[v0][k];[v0]aformat=channel_layouts=stereo,volume=3[v];[m][k]sidechaincompress=threshold=.015:ratio=10:attack=40:release=500[md]"]
+for i,(n,t,g) in enumerate(E): a+=['-i',F+n+'.wav'];f.append(f'[{i+3}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g-6 if n!='cut_hit_sub' or abs(t-K)>.1 else g-3}dB,adelay={int(max(0,t)*1000)}:all=1[e{i}]')
 f.append('[md][v]'+''.join(f'[e{i}]' for i in range(len(E)))+f"amix=inputs={len(E)+2}:normalize=0:duration=first,volume={os.environ.get('GAIN','0')}dB,alimiter=limit=.79:level=0:attack=3:release=80[a]")
-subprocess.run(a+['-filter_complex',';'.join(f),'-map','0:v','-map','[a]','-c:v','libx264','-crf','19','-preset','ultrafast' if noir else 'fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-t',str(END),'-movflags','+faststart',dst],check=True)
+subprocess.run(a+['-filter_complex',';'.join(f),'-map','0:v','-map','[a]','-c:v','libx264','-crf','15','-preset','ultrafast' if noir else 'fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','320k','-t',str(END),'-movflags','+faststart',dst],check=True)
