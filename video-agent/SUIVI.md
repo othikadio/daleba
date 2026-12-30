@@ -118,3 +118,6 @@
 - `exports/kadio-network-film-v3.mp4` : 75 s, 1440x2560. « Gardez 75 % de la prestation » (sans condition, à la demande du client). Musique environ 19 dB sous la voix dans les pauses. GAIN=-7.2.
 - Clips à vitesse réelle, une image source par image ; clips 24 i/s passés à 30 par interpolation ; gros plans 720p améliorés avec Real-ESRGAN (`sr.py`, mélange 68 %) ; photos de coiffures (`ph.py`).
 - Non publié. À la publication : CONTENU_IA=1 et crédit « Voix : base SIWIS (CC BY 4.0) ».
+
+## Film KADIO Network v4 (30 déc. 2026) — version à utiliser
+- `exports/kadio-network-film-v4.mp4` : identique à la v3, mais le site est kadiocoiffure.com (voix et écrans), à la demande du client. Non publié.
