@@ -124,3 +124,7 @@
 - 30 déc. : publication demandée (FB Kadio Coiffure, IG, TikTok), bloquée : Postiz répond « No subscription found » (401). Légende prête dans `publication/calendrier-network.json`, mode now, CONTENU_IA=1.
 - 30 déc. 05:57 UTC : **publié** (Postiz réactivé). FB https://www.facebook.com/reel/1124849520605627 · IG https://www.instagram.com/reel/Dhj9DSyCpZT/ · TikTok @kadiocoiffure.
 - À savoir : les 8 publications du salon prévues du 27 au 29 déc. (UTC) sont en ERROR sur les 3 comptes (abonnement Postiz expiré). Non relancées, en attente de la décision du client.
+
+## « Ce n'est pas de la magie » — aperçu visuel (30 déc. 2026)
+- `exports/kadio-pas-de-la-magie-apercu.mp4` : 28 s, 1080x1920, un seul plan. Sources dans `montage/pas_de_la_magie/` (Blender bpy 5.3 : `sc.py`, `anim.py` ; assemblage `film.py` ; son `son.py`).
+- Doublure IA (clip d6), cliente IA dans le miroir (clip d3), objets 3D, voix SIWIS (CC BY 4.0), musique Mixkit 168. Aperçu seulement, non publié : la version finale doit montrer le client et de vraies coiffures.
