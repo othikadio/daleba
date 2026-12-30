@@ -136,3 +136,4 @@
 ## Montage nattes collées (30 déc. 2026)
 - `montage/nattes/` → `exports/kadio-nattes-montage.mp4` (16,3 s, 1080x1920, 116 BPM, Mixkit 412 « OVO » dès 8,98 s). Travail en cours puis résultat avec perles ; sans écriture ni voix ; aucun visage visible (reflets du miroir recadrés). Clip 3 (720p) amélioré avec Real-ESRGAN.
 - Couverture approuvée : `exports/kadio-nattes-couverture.jpg`, aussi placée dans les 7 dernières images de la vidéo (vignette Postiz : `couverture_ms` 16150). Non publié.
+- **v2 dynamique** (demande du client : plus dynamique, montrer le travail) : `monte2.py` + `son2.py` → `exports/kadio-nattes-montage-v2.mp4` (13,6 s, 130 BPM, Mixkit 403 dès 13,86 s). 23 plans, 15 de travail puis 8 de résultat ; accélérés, zooms et rotations sur le temps. `couverture_ms` 13500. Non publié.
