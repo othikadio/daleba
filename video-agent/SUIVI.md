@@ -131,3 +131,4 @@
 
 ## Montage dégradé (30 déc. 2026)
 - `montage/degrade/` → `exports/kadio-degrade-montage.mp4` (16 s, 1080x1920, 135 BPM, Mixkit 445 « 21 » dès 12,46 s). Deux clips réels du client, sans écriture ni voix, logo KADIO à la fin. Personne en arrière-plan floutée. Non publié.
+- 30 déc. 19:29 UTC : **publié**. FB https://www.facebook.com/reel/2302702147314288 · IG https://www.instagram.com/reel/DhlZ-6DIZ1W/ · TikTok @kadiocoiffure (CONTENU_IA=0, images réelles).
