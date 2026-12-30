@@ -121,3 +121,4 @@
 
 ## Film KADIO Network v4 (30 déc. 2026) — version à utiliser
 - `exports/kadio-network-film-v4.mp4` : identique à la v3, mais le site est kadiocoiffure.com (voix et écrans), à la demande du client. Non publié.
+- 30 déc. : publication demandée (FB Kadio Coiffure, IG, TikTok), bloquée : Postiz répond « No subscription found » (401). Légende prête dans `publication/calendrier-network.json`, mode now, CONTENU_IA=1.
