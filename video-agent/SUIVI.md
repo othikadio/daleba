@@ -113,3 +113,8 @@
 - Logo = le mot KADIO seul, sans rond : `public/assets/logo-kadio-blanc.png` et `logo-kadio-noir.png`.
 - Clips IA : `lancement/vid` (a, d1, d2, e1, f), `kcviral/vid` (d3, d4, d5), `kcserie/vid/Q` ; photos réelles du salon et des coiffures. Voix base SIWIS (CC BY 4.0). Musique Mixkit 614.
 - Non publié. À la publication : CONTENU_IA=1 et crédit de la voix.
+
+## Film KADIO Network v3 (30 déc. 2026) — version à utiliser
+- `exports/kadio-network-film-v3.mp4` : 75 s, 1440x2560. « Gardez 75 % de la prestation » (sans condition, à la demande du client). Musique environ 19 dB sous la voix dans les pauses. GAIN=-7.2.
+- Clips à vitesse réelle, une image source par image ; clips 24 i/s passés à 30 par interpolation ; gros plans 720p améliorés avec Real-ESRGAN (`sr.py`, mélange 68 %) ; photos de coiffures (`ph.py`).
+- Non publié. À la publication : CONTENU_IA=1 et crédit « Voix : base SIWIS (CC BY 4.0) ».

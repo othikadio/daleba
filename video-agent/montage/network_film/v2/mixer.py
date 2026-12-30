@@ -14,4 +14,4 @@ f=[f"[1:a]aresample=48000,volume='if(lt(t,{K-.1}),.62,if(lt(t,{K+1.2}),.55,.29))
 "[2:a]aresample=48000,asplit[v0][k];[v0]aformat=channel_layouts=stereo,volume=3[v];[m][k]sidechaincompress=threshold=.015:ratio=10:attack=40:release=500[md]"]
 for i,(n,t,g) in enumerate(E): a+=['-i',F+n+'.wav'];f.append(f'[{i+3}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g-6 if n!='cut_hit_sub' or abs(t-K)>.1 else g-3}dB,adelay={int(max(0,t)*1000)}:all=1[e{i}]')
 f.append('[md][v]'+''.join(f'[e{i}]' for i in range(len(E)))+f"amix=inputs={len(E)+2}:normalize=0:duration=first,volume={os.environ.get('GAIN','0')}dB,alimiter=limit=.79:level=0:attack=3:release=80[a]")
-subprocess.run(a+['-filter_complex',';'.join(f),'-map','0:v','-map','[a]','-c:v','libx264','-crf','15','-preset','ultrafast' if noir else 'fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','320k','-t',str(END),'-movflags','+faststart',dst],check=True)
+subprocess.run(a+['-filter_complex',';'.join(f),'-map','0:v','-map','[a]','-c:v','libx264','-crf','18','-preset','ultrafast' if noir else 'fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','320k','-t',str(END),'-movflags','+faststart',dst],check=True)
