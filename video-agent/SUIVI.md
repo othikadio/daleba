@@ -128,3 +128,6 @@
 ## « Ce n'est pas de la magie » — aperçu visuel (30 déc. 2026)
 - `exports/kadio-pas-de-la-magie-apercu.mp4` : 28 s, 1080x1920, un seul plan. Sources dans `montage/pas_de_la_magie/` (Blender bpy 5.3 : `sc.py`, `anim.py` ; assemblage `film.py` ; son `son.py`).
 - Doublure IA (clip d6), cliente IA dans le miroir (clip d3), objets 3D, voix SIWIS (CC BY 4.0), musique Mixkit 168. Aperçu seulement, non publié : la version finale doit montrer le client et de vraies coiffures.
+
+## Montage dégradé (30 déc. 2026)
+- `montage/degrade/` → `exports/kadio-degrade-montage.mp4` (16 s, 1080x1920, 135 BPM, Mixkit 445 « 21 » dès 12,46 s). Deux clips réels du client, sans écriture ni voix, logo KADIO à la fin. Personne en arrière-plan floutée. Non publié.
