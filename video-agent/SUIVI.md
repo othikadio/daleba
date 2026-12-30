@@ -132,3 +132,7 @@
 ## Montage dégradé (30 déc. 2026)
 - `montage/degrade/` → `exports/kadio-degrade-montage.mp4` (16 s, 1080x1920, 135 BPM, Mixkit 445 « 21 » dès 12,46 s). Deux clips réels du client, sans écriture ni voix, logo KADIO à la fin. Personne en arrière-plan floutée. Non publié.
 - 30 déc. 19:29 UTC : **publié**. FB https://www.facebook.com/reel/2302702147314288 · IG https://www.instagram.com/reel/DhlZ-6DIZ1W/ · TikTok @kadiocoiffure (CONTENU_IA=0, images réelles).
+
+## Montage nattes collées (30 déc. 2026)
+- `montage/nattes/` → `exports/kadio-nattes-montage.mp4` (16,3 s, 1080x1920, 116 BPM, Mixkit 412 « OVO » dès 8,98 s). Travail en cours puis résultat avec perles ; sans écriture ni voix ; aucun visage visible (reflets du miroir recadrés). Clip 3 (720p) amélioré avec Real-ESRGAN.
+- Couverture approuvée : `exports/kadio-nattes-couverture.jpg`, aussi placée dans les 7 dernières images de la vidéo (vignette Postiz : `couverture_ms` 16150). Non publié.
